@@ -2,7 +2,7 @@
 pcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.coke-oven-products-refined-petroleum-products-nuclear-fuel.other-radioactive-elements-and-isotopes-and-compounds-alloys-dispersions-ceramic-produc-92e005c5
 language: zh-CN
 status: candidate
-translation_status: reviewed
+translation_status: aligned
 sync_with: pcr.en-US.md
 ---
 
@@ -58,7 +58,7 @@ NIST 证明真实铯-137校准溶液形态，并区分认证活度与未认证�
 | reference_mass | reference product | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 采用1 kg液体净湿质量，包含实际组分、排除容器皮重及另收固体。采用cp_release独立称量每个唯一首次接收准备完成放行事件，锁定其原液体湿质量kg及事件谱系形成Q。后续水分、组成或活度变化不改写该事件质量。 |
 | unit_basis | all inventory rows | 实际行属性 | row unit | 保留原数量；1 kWh = 3.6 MJ，1000 Bq = 1 kBq。体积转质量须有独立实际同基质密度和温度，不采用目录值。质量采用单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`；电力能量单位组 `93a60a57-a3c8-11da-a746-0800200c9a66` 参考单位为MJ。 |
 | activity_time | finished, cs_air, cs_water | 放射性活度 `93a60a56-a3c8-17da-a746-0800200c9a66` | kBq | 按核素保留活度及测量/参考时刻、时区和不确定度。单位组 `93a60a57-a3c8-16da-a746-0800200c9a66` 参考单位为kBq。不将母子核素活度之和当作铯-137，不由活度推断化学质量，不虚构半衰期数据。 |
-| one_normalization | all inventory rows | 实际行属性 | per reference flow | 先归属原交换负荷，再仅除以原正值Q一次。Q = sum(m_first,e)，按唯一首次接收准备完成放行事件e的液体净湿质量kg独立求和，禁止由发出或库存反推Q。另在同一原事件基准核对Q = D_new + FG_new + L_new；只有其他验收后去向有据为零才可用D_new + FG_new。旧成品、退回、复检和再次放行不新增Q。Q零或未知时保留原负荷，不给归一化结果。 |
+| one_normalization | all inventory rows | 实际行属性 | 每个参考流 | 先归属原交换负荷，再仅除以原正值Q一次。Q = sum(m_first,e)，按唯一首次接收准备完成放行事件e的液体净湿质量kg独立求和，禁止由发出或库存反推Q。另在同一原事件基准核对Q = D_new + FG_new + L_new；只有其他验收后去向有据为零才可用D_new + FG_new。旧成品、退回、复检和再次放行不新增Q。Q零或未知时保留原负荷，不给归一化结果。 |
 
 ## 5. 系统边界
 

@@ -3,7 +3,7 @@ pcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipm
 language: zh-CN
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 sync_with: pcr.en-US.md
 ---
 
@@ -105,7 +105,7 @@ Peerless Style 0001证明真实手动折叠产品具备钢伞骨、金属杆、�
 | --- | --- | --- | --- | --- | --- |
 | manufacture | 裁缝、连接、装配、检验/清理及首次整件放行 | required | 从供货制品接收起的真实工序 | foreground | 每 1 kg 参考流 |
 | fg_service | 已发生原批群仓储/包装/搬运/发运与真实修理 | conditional | H内全部真实服务及gross物流；无销售也保留真实包装 | foreground_service | 每 1 kg 参考流 |
-| factory_assets | 真实完整缝纫机器群及服务 | required | 仅实际配置独立单元，整线/提供者不与内含机器重复 | foreground | per 1 kg reference flow |
+| factory_assets | 真实完整缝纫机器群及服务 | required | 仅实际配置独立单元，整线/提供者不与内含机器重复 | foreground | 每 1 kg 参考流 |
 
 每卡描述一个真实交换。条件行仅凭物理事实证据判为不存在；真实未列投入、部件返还、处理出口或物种，须在完整数据集前新增原子卡。卡数量文本及协议aggregation标签标识第8节唯一归一化结果，不另作运算。
 

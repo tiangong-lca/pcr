@@ -4,7 +4,7 @@ language: zh-CN
 status: candidate
 sync_with: pcr.en-US.md
 content_maturity: authored_methodology
-translation_status: scaffold_pending_translation
+translation_status: aligned
 ---
 
 # 电视摄像机
@@ -37,16 +37,16 @@ translation_status: scaffold_pending_translation
 | How much | 出厂门 `1 kg` 未包装成品摄像机净质量 |
 | How well | 符合所声明分辨率、帧率、图像采集功能、接口、供电方式、随附附件配置、功能测试验收和适用市场要求 |
 | How long or cycle | 一次出厂门生产输出；使用寿命不嵌入质量参考量，供下游使用阶段建模时另行声明 |
-| reference_flow_link | 天工 Product flow `ce2c0eb5-09e4-487a-a0f9-0c8e9844f999` — Television cameras / 电视摄像机 |
+| reference_flow_link | `finished_television_camera_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | `1` |
+| 参考数量 | 1 |
 | 参考产品流 | Television cameras / 电视摄像机 `ce2c0eb5-09e4-487a-a0f9-0c8e9844f999` |
 | 参考流属性 | Mass / 质量（`93a60a56-a3c8-11da-a746-0800200b9a66`） |
 | 参考单位组 | Units of mass / 质量单位（`93a60a57-a4c8-11da-a746-0800200c9a66`） |
 | 参考单位 | `kg` |
-| 必需限定信息 | CPC 身份和产品名称；预期用途与摄像机形态；适用时的传感器技术、数量、格式/尺寸、快门及光谱或色彩特性；适用时的集成或可换光路、卡口、焦距/变焦/光圈/滤镜/防抖配置；适用时的分辨率、帧率、扫描方式、位深/色彩或 HDR 模式以及编码/输出模式；适用时的本地记录/存储、网络、音频、元数据、PTZ、分析和控制功能；AC/DC/PoE/电池供电方式；随附电源、电池、线缆、支架、控制器及其他附件；外壳、PCB/电子器件、散热硬件、包装、说明书和标签；生产路线、地理范围、参考期和市场状态 |
+| 必需限定信息 | CPC 身份和产品名称; 预期用途与摄像机形态; 适用时的传感器技术; 传感器数量; 传感器格式/尺寸; 快门及光谱或色彩特性; 适用时的集成或可换光路; 镜头卡口; 焦距/变焦/光圈/滤镜/防抖配置; 适用时的分辨率; 帧率; 扫描方式; 位深/色彩或 HDR 模式以及编码/输出模式; 适用时的本地记录/存储; 网络; 音频; 元数据; PTZ; 分析和控制功能; AC/DC/PoE/电池供电方式; 随附电源; 电池; 线缆; 支架; 控制器及其他附件; 外壳; PCB/电子器件; 散热硬件; 包装; 说明书和标签; 生产路线; 地理范围; 参考期和市场状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
@@ -104,11 +104,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：代表性传感器和光学子组件产品流；不规定类别通用 UUID
 - 流属性/单位：Mass / kg
-- 数量规则：按子组件采集供应商/BOM 数量和质量；不得用完整摄像机或单一型号估计替代。
+- 数量规则：按子组件采集供应商/BOM 数量和质量；不得用完整摄像机或单一型号估计替代。对应的工序核对对象为所代表摄像机输出的合格投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：所代表摄像机输出的合格投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_component_bom`
 - 来源：`ebu-tech-3335-2014`, `iec-62474-2018`
@@ -119,11 +119,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：代表性 PCB 与电子子组件产品流；不规定类别通用 UUID
 - 流属性/单位：Mass / kg
-- 数量规则：按线路板或电子子组件采集 BOM 数量和质量，并在适用时识别本地记录、网络、音频、元数据、PTZ、分析或控制功能。
+- 数量规则：按线路板或电子子组件采集 BOM 数量和质量，并在适用时识别本地记录、网络、音频、元数据、PTZ、分析或控制功能。对应的工序核对对象为所代表摄像机输出的合格投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：所代表摄像机输出的合格投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_component_bom`
 - 来源：`iec-62474-2018`, `onvif-profile-g`
@@ -134,11 +134,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：代表性材料与部件产品流；不规定类别通用 UUID
 - 流属性/单位：Mass / kg
-- 数量规则：按材料或部件族采集 BOM 数量和质量；适用时识别主动/被动散热及 PTZ 机械件。
+- 数量规则：按材料或部件族采集 BOM 数量和质量；适用时识别主动/被动散热及 PTZ 机械件。对应的工序核对对象为所代表摄像机输出的合格投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：所代表摄像机输出的合格投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_component_bom`
 - 来源：`pep-ecopassport-pcr-ed4-2021`, `axis-network-camera-types`
@@ -149,11 +149,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：代表性电源部件和附件产品流；不规定类别通用 UUID
 - 流属性/单位：Mass / kg
-- 数量规则：采集 BOM 与装箱单数量和质量；识别每一项目是否集成、随附、可选或排除于销售单元。
+- 数量规则：采集 BOM 与装箱单数量和质量；识别每一项目是否集成、随附、可选或排除于销售单元。对应的工序核对对象为所代表摄像机输出的合格投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：所代表摄像机输出的合格投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_component_bom`
 - 来源：`pep-ecopassport-pcr-ed4-2021`, `sony-brc-ptz-ip-camera-family`
@@ -172,11 +172,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：合格电视摄像机部件集；仅为编制时角色
 - 流属性/单位：Mass / kg
-- 数量规则：在单独记录供应商不合格品或损耗后，汇总转入装配的合格部件投入。
+- 数量规则：在单独记录供应商不合格品或损耗后，汇总转入装配的合格部件投入。对应的工序核对对象为所代表摄像机输出的部件集。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：所代表摄像机输出的部件集
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_component_bom`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -197,11 +197,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：合格电视摄像机部件集；链接 `qualified_component_set_output`
 - 流属性/单位：Mass / kg
-- 数量规则：从上一过程转入实测的合格部件集质量。
+- 数量规则：从上一过程转入实测的合格部件集质量。对应的工序核对对象为未包装合格摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：未包装合格摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_assembly_inputs_outputs`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -212,11 +212,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：与实际供应相符的场址电力或其他能源载体产品流
 - 流属性/单位：Energy / kWh
-- 数量规则：直接计量，或根据可审计场址/分表记录核对；共享用能按第 7 节处理。
+- 数量规则：直接计量，或根据可审计场址/分表记录核对；共享用能按第 7 节处理。对应的工序核对对象为未包装合格摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：未包装合格摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_assembly_energy`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -227,11 +227,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：与采购记录相符的代表性耗材产品流
 - 流属性/单位：Mass / kg
-- 数量规则：采集领用、采购减库存变化或过程记录，并核对回收与处置。
+- 数量规则：采集领用、采购减库存变化或过程记录，并核对回收与处置。对应的工序核对对象为未包装合格摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：未包装合格摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_assembly_inputs_outputs`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -248,11 +248,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：未包装测试合格电视摄像机；编制时中间产品角色
 - 流属性/单位：Mass / kg
-- 数量规则：称量或核对合格未包装输出，并记录配置特定合格数量。
+- 数量规则：称量或核对合格未包装输出，并记录配置特定合格数量。对应的工序核对对象为未包装合格摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：未包装合格摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_assembly_inputs_outputs`
 - 来源：`ebu-tech-3335-2014`, `basler-camera-selection-guide-2023`, `onvif-profile-g`
@@ -265,11 +265,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：按材料和处理去向选择代表性废物流
 - 流属性/单位：Mass / kg
-- 数量规则：采集废物转移、不合格品和返工记录；内部返工材料不得计为最终废物。
+- 数量规则：采集废物转移、不合格品和返工记录；内部返工材料不得计为最终废物。对应的工序核对对象为未包装合格摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：未包装合格摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_waste_rework`
 - 来源：`pep-ecopassport-pcr-ed4-2021`, `eu-weee-2012-19-eu`
@@ -288,11 +288,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：未包装测试合格电视摄像机；链接 `unpackaged_tested_camera_output`
 - 流属性/单位：Mass / kg
-- 数量规则：从装配与测试过程转入实测合格摄像机质量。
+- 数量规则：从装配与测试过程转入实测合格摄像机质量。对应的工序核对对象为成品电视摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：成品电视摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_packaging_release`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -303,11 +303,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：与实际采购记录相符的代表性包装材料产品流
 - 流属性/单位：Mass / kg
-- 数量规则：采集包装规范、BOM 或领用记录，并单独识别可重复使用或可回收包装。
+- 数量规则：采集包装规范、BOM 或领用记录，并单独识别可重复使用或可回收包装。对应的工序核对对象为成品电视摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：成品电视摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_packaging_release`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -325,12 +325,12 @@ translation_status: scaffold_pending_translation
 参考输出采用 CPC 47213 的精确天工 Product flow，并代表功能验收合格且未包装摄像机的净质量。
 
 - 选定流：Television cameras / 电视摄像机 `ce2c0eb5-09e4-487a-a0f9-0c8e9844f999`
-- 流属性/单位：Mass / 质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）/ Units of mass / 质量单位（`93a60a57-a4c8-11da-a746-0800200c9a66`）中的 kg
-- 数量规则：定量参考严格设为未包装摄像机净质量 `1 kg`；所有其他记录缩放至相同合格输出基准。
+- 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`），质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：出厂门 `1 kg` 未包装电视摄像机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_packaging_release`
 - 来源：`unstats-cpc-3-0`, `pep-ecopassport-pcr-ed4-2021`
@@ -343,11 +343,11 @@ translation_status: scaffold_pending_translation
 
 - 选定流：按材料和处理去向选择代表性废物流
 - 流属性/单位：Mass / kg
-- 数量规则：采集包装领用和废物转移记录，并与包装投入及已发运包装核对。
+- 数量规则：采集包装领用和废物转移记录，并与包装投入及已发运包装核对。对应的工序核对对象为成品电视摄像机输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：成品电视摄像机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`collect_packaging_release`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -369,17 +369,17 @@ translation_status: scaffold_pending_translation
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `collect_component_bom` | `component_and_subassembly_supply` | 外购部件、材料、电源部件及附件 | 供应商声明、批准 BOM、采购/收货记录、部件质量 | 料号；功能；供应商；数量；质量；材料/物质声明；传感器/光学/电子/机械/散热/电源角色；随附附件状态 | 将批准配置 BOM 与收货及合格部件核对；保留供应商与材料声明 | kg, item | 每配置和报告期 | 与所代表生产同期，或声明供应商数据年份 | 所有代表性供应商与生产场址 | 数量乘以核实部件质量，单独处理不合格品和库存变化 | 已批准 BOM；称量记录；供应商声明；CPC/产品身份记录 |
-| `collect_assembly_inputs_outputs` | `camera_assembly_configuration_test` | 部件、耗材、合格摄像机和不合格输出 | 工单、领料、称量、测试与验收记录 | 配置；投入数量/质量；耗材；输出数量/质量；传感器/光学设置；分辨率；帧率；接口；记录/网络功能；供电模式；测试结果 | 按配置核对工单、领料、合格输出和不合格品 | kg, item | 每批或可审计报告期 | 代表性生产期 | 每个代表性装配/测试场址 | 汇总合格记录；系列合并前保留配置分层 | 工单核对；测试规范与结果；校准称量记录 |
-| `collect_assembly_energy` | `camera_assembly_configuration_test` | 装配、配置、校准和测试用能 | 电表、分表、设备日志或核对后的公用工程记录 | 表计 ID；始末读数；能源载体；过程时间；分配动因；场址；期间 | 优先直接计量；否则按第 7 节核对可审计共享记录 | kWh | 表计间隔或报告期 | 代表性生产期 | 每个代表性装配/测试场址 | 汇总计量用能；仅以披露的因果动因分配共享用能 | 表计校准/状态；公用工程账单核对；分配工作表 |
-| `collect_waste_rework` | `camera_assembly_configuration_test` | 废料、不合格品、返工、回收部件和处理 | 不合格品日志、返工单、废物转移联单、回收商记录 | 材料/部件；质量；原因；返工返回；回收；去向；处理 | 将不合格品与返工返回、回收部件和输出废物核对 | kg | 每批或报告期 | 代表性生产期 | 每个代表性场址 | 内部返工只计一次，仅报告最终输出废物 | 质量平衡表；签署的废物转移/处理证据 |
-| `collect_packaging_release` | `packaging_and_release` | 摄像机净输出、包装、说明书、标签和包装废物 | 包装规范、BOM、称量、发运与废物记录 | 摄像机净质量；包装材料/质量；说明书/标签；随附附件；包装数量；重复使用状态；废物 | 核对产品净质量、包装规范、发运单元和包装废料 | kg, item | 每配置或报告期 | 代表性生产期 | 每个代表性包装/交付场址 | 将摄像机净质量、随附附件和包装保持为独立数量 | 批准包装规范；发运记录；称量记录；废物核对 |
+| `collect_component_bom` | `component_and_subassembly_supply` | 外购部件、材料、电源部件及附件 | 供应商声明、批准 BOM、采购/收货记录、部件质量 | 料号；功能；供应商；数量；质量；材料/物质声明；传感器/光学/电子/机械/散热/电源角色；随附附件状态 | 将批准配置 BOM 与收货及合格部件核对；保留供应商与材料声明。汇总时，数量乘以核实部件质量，单独处理不合格品和库存变化。 | kg, item | 每配置和报告期 | 与所代表生产同期，或声明供应商数据年份 | 所有代表性供应商与生产场址 | 每 1 kg 参考流 | 已批准 BOM；称量记录；供应商声明；CPC/产品身份记录 |
+| `collect_assembly_inputs_outputs` | `camera_assembly_configuration_test` | 部件、耗材、合格摄像机和不合格输出 | 工单、领料、称量、测试与验收记录 | 配置；投入数量/质量；耗材；输出数量/质量；传感器/光学设置；分辨率；帧率；接口；记录/网络功能；供电模式；测试结果 | 按配置核对工单、领料、合格输出和不合格品。汇总合格记录；系列合并前保留配置分层。 | kg, item | 每批或可审计报告期 | 代表性生产期 | 每个代表性装配/测试场址 | 每 1 kg 参考流 | 工单核对；测试规范与结果；校准称量记录 |
+| `collect_assembly_energy` | `camera_assembly_configuration_test` | 装配、配置、校准和测试用能 | 电表、分表、设备日志或核对后的公用工程记录 | 表计 ID；始末读数；能源载体；过程时间；分配动因；场址；期间 | 优先直接计量；否则按第 7 节核对可审计共享记录。汇总计量用能；仅以披露的因果动因分配共享用能。 | kWh | 表计间隔或报告期 | 代表性生产期 | 每个代表性装配/测试场址 | 每 1 kg 参考流 | 表计校准/状态；公用工程账单核对；分配工作表 |
+| `collect_waste_rework` | `camera_assembly_configuration_test` | 废料、不合格品、返工、回收部件和处理 | 不合格品日志、返工单、废物转移联单、回收商记录 | 材料/部件；质量；原因；返工返回；回收；去向；处理 | 将不合格品与返工返回、回收部件和输出废物核对。汇总时，内部返工只计一次，仅报告最终输出废物。 | kg | 每批或报告期 | 代表性生产期 | 每个代表性场址 | 每 1 kg 参考流 | 质量平衡表；签署的废物转移/处理证据 |
+| `collect_packaging_release` | `packaging_and_release` | 摄像机净输出、包装、说明书、标签和包装废物 | 包装规范、BOM、称量、发运与废物记录 | 摄像机净质量；包装材料/质量；说明书/标签；随附附件；包装数量；重复使用状态；废物 | 核对产品净质量、包装规范、发运单元和包装废料。汇总时，将摄像机净质量、随附附件和包装保持为独立数量。 | kg, item | 每配置或报告期 | 代表性生产期 | 每个代表性包装/交付场址 | 每 1 kg 参考流 | 批准包装规范；发运记录；称量记录；废物核对 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_reference_normalization` | 全部清单记录 | 归一化量 = 期间数量 / 合格摄像机净质量（kg） | 期间投入/输出量；合格未包装摄像机净质量 | 每 `1 kg` 参考产品的数量 | `pep-ecopassport-pcr-ed4-2021` |
+| `calc_reference_normalization` | 全部清单记录 | 归一化量 = 期间数量 / 合格摄像机净质量（kg）。将合格投入及转交的部件集与同一配置、同期验收合格的未包装摄像机匹配。核对中间转移量，以出厂门摄像机净产出质量为分母折算一次。包装单独核算。 | 期间投入/输出量；合格未包装摄像机净质量 | 每 `1 kg` 参考产品的数量 | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_component_mass` | BOM 部件与附件 | 部件质量 = 合格数量 × 核实的单件质量；与实测摄像机质量、过程损耗和单独供应附件核对 | 合格数量；核实单件质量；产品净质量；损耗 | 配置特定部件质量 | `iec-62474-2018`, `pep-ecopassport-pcr-ed4-2021` |
 | `calc_packaging_mass` | 随产品交付的包装 | 每参考量包装质量 = 发运包装质量 / 发运摄像机净质量；可重复使用包装分开 | 包装领用/发运质量；发运摄像机净质量 | 每 `1 kg` 摄像机净质量对应包装 kg | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_family_weighting` | 所声明产品系列数据集 | 系列结果 = 各配置归一化记录 × 披露的产量或销量权重之和；只使用同质系列规则覆盖的配置 | 配置结果；代表性数量；资格矩阵 | 加权系列数据集及覆盖披露 | `pep-ecopassport-pcr-ed4-2021`, `ebu-tech-3335-2014` |

@@ -4,7 +4,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 单根枫木树墩桌制造

@@ -464,8 +464,8 @@ S_asset为每个资产行按命名规则asset_service和cp_assets得出的、兼
 | `physical_ledgers` | compression-station | 分别核对空气干组分、水、油及滤芯质量与库存；完整未分配站控制体能量账须覆盖实测电能及全部进出气／液、热、功与能量库存变化；采用经验证实际状态焓，包括水蒸气／冷凝及实际回用。披露残差和不确定性，不把差额强塞入未知排放 | cp_air; cp_materials; cp_wastes; cp_energy |
 | `provider_basis` | all product inputs | 流身份、参考属性／单位、实际供货状态与背景数量定义分别验证；相同名字不是背景兼容证明 | 实际供货／背景原件和计量说明 |
 | `emission_completeness` | all elementary outputs | 检出限不等于零；正排放须真实物种／介质；总PM与油气溶胶不重复；未发生项须记录调查范围而非虚构调查结果 | cp_emissions; cp_wastes |
-| `asset_dimension_review` | compressor_asset, receiver_asset | 采用可复现量纲和库存算例独立核对完整命名asset_service公式、精确资产／供应单位、实测期间分子、正Q、因果寿命份额及批次历史。有限共同参考计量通过只证明显式期间基准，不证明资产服务归属的通用公式类型、物理有效性或科学审批。 | cp_assets; cp_delivery; cp_cohorts; actual provider originals; independent review |
-| `cohort_numerator` | all inventory rows | 所选普通新产品量均为实际Qb_i/Q，资产量为S_asset/Q。计算前核查实测当前接收方和已消耗先前前景未嵌入向量；保留完整原始Qt_i及全部实物输出，不按环境负荷份额缩减。旧验收库存服务沿用原Q。归属或验收后去向/状态桥缺少支持时不能宣称完整数据集。 | cp_cohorts; cp_delivery; all linked row protocols; original provider/source/stock records |
+| `asset_dimension_review` | compressor_asset, receiver_asset | 采用可复现量纲和库存算例独立核对完整命名asset_service公式、精确资产／供应单位、实测期间分子、正Q、因果寿命份额及批次历史。有限共同参考计量通过只证明显式期间基准，不证明资产服务归属的通用公式类型、物理有效性或科学审批。 | cp_assets、cp_delivery、cp_cohorts、实际供应方原始资料及独立复核记录 |
+| `cohort_numerator` | all inventory rows | 所选普通新产品量均为实际Qb_i/Q，资产量为S_asset/Q。计算前核查实测当前接收方和已消耗先前前景未嵌入向量；保留完整原始Qt_i及全部实物输出，不按环境负荷份额缩减。旧验收库存服务沿用原Q。归属或验收后去向/状态桥缺少支持时不能宣称完整数据集。 | cp_cohorts、cp_delivery、全部关联清单行的采集协议及供应方、来源和存量原始记录 |
 
 ## 9. 校验规则
 

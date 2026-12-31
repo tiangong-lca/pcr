@@ -650,10 +650,10 @@ sync_with: pcr.en-US.md
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| scope_native | 参考及每个实际批次 | 建立实际完整产品/几何/路线/清洗后整理关口匹配，不用组分代理或隐藏硬字段覆盖。 | cp_acceptance; complete native admission in section9 |
+| scope_native | 参考及每个实际批次 | 建立实际完整产品/几何/路线/清洗后整理关口匹配，不用组分代理或隐藏硬字段覆盖。 | cp_acceptance 及第 9 节完整的原生数据准入条件 |
 | whole_route | 全部实际生产者 | 不遗漏已知设备、回收、化学品、处理或公用工程；全部真实交换须完整链接及补充原子行。 | cp_materials; cp_utilities; cp_recovery; cp_species |
 | three_ledgers | 存量、Q及服务向量 | 独立保持全部实物存量/交接、原验收事件及非重叠可归属环境/提供者服务向量。 | cp_acceptance; cp_cohorts; cp_assets |
-| source_limits | 来源及数量 | 保留全部来源限定及反向证据；专利/报告/BREF数值不得成为配方、收率、系数、清单默认或提供者可用证明。 | section9; source originals; actual methods/provider records |
+| source_limits | 来源及数量 | 保留全部来源限定及反向证据；专利/报告/BREF数值不得成为配方、收率、系数、清单默认或提供者可用证明。 | 第 9 节、原始来源文件、实际方法及供应方记录 |
 
 ## 9. 校验规则
 

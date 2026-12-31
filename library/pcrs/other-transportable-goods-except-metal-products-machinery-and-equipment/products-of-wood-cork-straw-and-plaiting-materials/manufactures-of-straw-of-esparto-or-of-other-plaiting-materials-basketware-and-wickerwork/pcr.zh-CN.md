@@ -3,7 +3,7 @@ pcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipm
 language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 手工编织无涂层一体编口竹篮
@@ -43,7 +43,7 @@ translation_status: reviewed
 | 参考流属性 | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` |
 | 参考单位组 | 体积单位 `93a60a57-a3c8-12da-a746-0800200c9a66` |
 | 参考单位 | m3 |
-| 必需限定信息 | 完整竹篮身份；竹种、供应商处理、实际物料表；一体编口和无提手构造；规格/变体；工厂、年度、验收规则；含水状态及调湿终点；净竹构件几何体积定义、测量和不确定度；抽样、首次验收队列、上游和废物去向 |
+| 必需限定信息 | 完整竹篮身份; 竹种; 供应商处理方式; 实际物料清单; 一体编口和无提手构造; 规格/变体; 生产场址; 核算期及验收规则; 含水状态及调湿终点; 净竹构件几何体积定义; 测量和不确定度; 抽样; 首次验收批次; 上游来源及废物去向 |
 
 必需限定信息应写入数据集元数据、过程说明、参考流备注或等效字段；缺失则该数据包参考流不完整。体积是完整成品的定量基准，并非以原料竹替代成品，也不要求存在一只体积为一立方米的大篮。
 

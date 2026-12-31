@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net finished television receiver, excluding distribution packaging"
   how_well: "Conforms to the declared display technology, viewable screen dimensions, native resolution, receiver/smart functions, included accessories, and power-state test configuration"
   how_long_or_cycle: "One production output at factory gate; service life and use pattern shall be declared separately when the use module is included"
-  reference_flow_link: "Output of television_final_assembly_and_test"
+  reference_flow_link: "finished_television_receiver"
 system_boundary:
   rules:
     - rule_id: include_manufacturing_chain
@@ -166,8 +166,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom_mass
@@ -186,8 +186,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom_mass
@@ -206,8 +206,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom_mass
@@ -226,8 +226,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom_mass
@@ -246,8 +246,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom_mass
@@ -266,8 +266,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_bom_mass
@@ -285,8 +285,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom_mass
@@ -304,8 +304,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_energy
@@ -323,8 +323,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_test_energy
@@ -346,12 +346,12 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record only conforming finished consumer television receivers meeting the declared category and qualifier set. The output amount is net product mass before distribution packaging."
           amount:
-            expression: "Net mass of conforming receiver output"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finished_product_mass
@@ -369,8 +369,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished television receiver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_manufacturing_waste
@@ -407,48 +407,48 @@ dataset_production:
       flow_role: "Display module, backlight, electronic assemblies, enclosure/stand/hardware, loudspeakers, accessories, and auxiliaries"
       record_type: "BOM, supplier specification, receiving record, verified disassembly"
       raw_fields: "part number; supplier; quantity; unit mass; material; display technology; included subassemblies; effective dates"
-      collection_method: "Export the released BOM for each included model family, verify high-mass and critical electronic/display assemblies against supplier or receiving data, and reconcile substitutions"
+      collection_method: "Export the released BOM for each included model family, verify high-mass and critical electronic/display assemblies against supplier or receiving data, and reconcile substitutions. Production- or sales-weight included model families; retain model-level records and avoid unweighted averaging."
       unit: "kg"
       frequency: "Each BOM revision and at least annually"
       temporal_coverage: "Representative production period, normally 12 consecutive months"
       site_scope: "Each included final-assembly site and supplier configuration"
-      aggregation_rule: "Production- or sales-weight included model families; retain model-level records and avoid unweighted averaging"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM; supplier declarations; receiving measurements; mass reconciliation"
     - protocol_id: cp_packaging_bom_mass
       process_id: "television_final_assembly_and_test"
       flow_role: "Packaging by material and component"
       record_type: "Packaging specification, receiving and reuse records"
       raw_fields: "component; material; unit mass; units per product; recycled content if evidenced; reuse cycles; loss rate"
-      collection_method: "Weigh or obtain supplier mass for each packaging component and reconcile to packed units; document reusable packaging circulation"
+      collection_method: "Weigh or obtain supplier mass for each packaging component and reconcile to packed units; document reusable packaging circulation. Production- or sales-weight configurations; allocate reusable packaging over evidenced cycles."
       unit: "kg"
       frequency: "Each packaging revision and at least annually"
       temporal_coverage: "Same period as product output"
       site_scope: "Each packaging configuration and site"
-      aggregation_rule: "Production- or sales-weight configurations; allocate reusable packaging over evidenced cycles"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packaging drawing/BOM; scale records; supplier specification; reuse logs"
     - protocol_id: cp_assembly_energy
       process_id: "television_final_assembly_and_test"
       flow_role: "Assembly and facility electricity"
       record_type: "Revenue-grade or calibrated meter, invoice with submeter allocation"
       raw_fields: "meter start/end; kWh; line/site; products; output mass; downtime; allocation driver; electricity supplier/mix"
-      collection_method: "Prefer line/process submeters; otherwise reconcile site invoices and exclude or allocate unrelated operations using the declared rule"
+      collection_method: "Prefer line/process submeters; otherwise reconcile site invoices and exclude or allocate unrelated operations using the declared rule. Sum period energy and divide by conforming net output after documented allocation."
       unit: "kWh"
       frequency: "Monthly or finer"
       temporal_coverage: "At least 12 consecutive representative months"
       site_scope: "Each included assembly site"
-      aggregation_rule: "Sum period energy and divide by conforming net output after documented allocation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoices; production logs; reconciliation"
     - protocol_id: cp_product_test_energy
       process_id: "television_final_assembly_and_test"
       flow_role: "Burn-in and release-test electricity"
       record_type: "Test-station meter or validated power-time record"
       raw_fields: "test type; power; duration; configuration; units tested; retests"
-      collection_method: "Measure representative test stations or multiply validated configuration-specific power by logged duration; include retests and rejects consistently"
+      collection_method: "Measure representative test stations or multiply validated configuration-specific power by logged duration; include retests and rejects consistently. Sum test energy for conforming and consistently assigned rejected output, then normalize to net output."
       unit: "kWh"
       frequency: "Continuous logs or representative campaign per configuration"
       temporal_coverage: "Same period as product output"
       site_scope: "Each test route"
-      aggregation_rule: "Sum test energy for conforming and consistently assigned rejected output, then normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter record; test log; sampling plan; instrument calibration"
     - protocol_id: cp_finished_product_mass
       process_id: "television_final_assembly_and_test"
@@ -467,17 +467,17 @@ dataset_production:
       flow_role: "Scrap and rejected assemblies by material and route"
       record_type: "Waste dispatch, recycler receipt, internal scrap ledger"
       raw_fields: "material; mass; hazardous status; origin; treatment route; recovered quantity; date"
-      collection_method: "Reconcile dispatched and internally reused waste with stock changes and production rejects; preserve treatment route"
+      collection_method: "Reconcile dispatched and internally reused waste with stock changes and production rejects; preserve treatment route. Sum by material and treatment route; no netting against inputs without allocation disclosure."
       unit: "kg"
       frequency: "Monthly or finer"
       temporal_coverage: "Same period as product output"
       site_scope: "Each included site"
-      aggregation_rule: "Sum by material and treatment route; no netting against inputs without allocation disclosure"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Weighbridge tickets; recycler certificates; scrap ledger; balance check"
   calculation_rules:
     - id: normalize_to_reference_mass
       applies_to: "All manufacturing exchanges"
-      rule: "Divide the exchange total assigned to conforming production by net finished-receiver output mass for the same sites and period."
+      rule: "Divide the exchange total assigned to conforming production by net finished-receiver output mass for the same sites and period. Use conforming receiver mass before distribution packaging. Retain the model-level amounts and apply the declared weighting rule only when combining models. Do not normalize an exchange already reported per kg of finished receivers a second time."
       inputs:
         - "Assigned exchange"
         - "conforming units"
@@ -622,18 +622,18 @@ data_sources:
     used_for: "Qualitative, technology-specific decomposition of LCD panel/module, backlight, controller/electronic boards, power supply, enclosure, and stand manufacturing; not used as a quantitative television profile"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a99a9874bb1b6b23fe26e140dfbddb0d3402c919823c18603a9fb28b9d586f7f"
+  source_sha256: "sha256:0bebffb04d12c9bfe1b336c1a1e74b14c0186ca373aa42034742ad02c4f36d60"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7547"
+    - unit_id: "normative_7531"
       family: "system_boundary"
       span:
         start:
-          offset: 7547
+          offset: 7531
           line: 62
           column: 1
         end:
-          offset: 11064
+          offset: 11048
           line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials and components delivered to the television final-assembly site, including the display panel/module, backlight where present, electronic assemblies, enclosure/stand, loudspeakers, hardware, accessories, and packaging |\n| starting_condition_role | These are foreground assembly inputs; their upstream manufacture is represented by supplier-specific or suitable secondary product datasets rather than recursively reconstructed inside the assembly process |\n| product_classification_scope | Finished consumer television receivers defined by the product function, not professional displays, monitors, projectors, or individual television components |\n| recursive_input_rule | If a complete television receiver is consumed as an input, record it as an externally supplied product flow with its own upstream dataset and disclose the reuse, refurbishment, or integration purpose; do not recursively apply this PCR inside the same assembly record |\n| upstream_dataset_requirement | Prefer supplier-specific data for the panel/module, backlight, electronic boards, power supply, enclosure/stand, loudspeakers, and packaging; otherwise use technology-, geography-, and period-representative secondary datasets and disclose substitutions |\n| disclosure | Declare included manufacturing sites and processes, component dataset provenance, display architecture, packaging boundary, electricity mixes, transport assumptions, allocation, cut-offs, and any excluded accessories or modules |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `include_manufacturing_chain` | Cradle-to-gate manufacturing model | Include raw-material and component supply through transport to final assembly, assembly/programming/testing, manufacturing energy and waste, packaging supply, and the finished receiver; state any life-cycle modules omitted from the declared study. | `epd-international-pcr-2024-06` |\n| `declare_display_architecture` | Product and inventory boundary | Declare whether the display is LCD with LED or other backlight, OLED or another emissive technology, or another documented architecture; include the technology-specific panel/module, optical layers, drivers, and backlight components that are physically present. | `eu-2019-2021-electronic-displays`; `us-epa-display-lca-vol1-ch1` |\n| `model_use_when_in_scope` | Conditional use module | When use is included, calculate electricity from separately declared power states, duty cycles, service life, and market electricity; preserve on, standby, off, and networked-standby measurements and disclose automatic state transitions. | `eu-2019-2021-electronic-displays`; `energy-star-tv-9-1`; `epd-international-pcr-2024-06` |\n| `model_end_of_life_when_in_scope` | Conditional end-of-life module | When end of life is included, model collection, dismantling, treatment, recycling, recovery, and disposal scenarios for the declared market, maintaining explicit treatment of the display module, electronic boards, enclosure, speakers, and packaging. | `eu-2019-2021-electronic-displays`; `epd-international-pcr-2024-06` |\n| `exclude_adjacent_display_products` | Dataset eligibility | Reject projectors and any professional display, monitor, digital-signage unit, panel, or component that lacks the defining consumer television receiver scope; do not combine those products into the category average. | `energy-star-tv-9-1` |\n\n"
@@ -653,11 +653,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7547
+              offset: 7531
               line: 62
               column: 1
             end:
-              offset: 7568
+              offset: 7552
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -673,15 +673,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22117"
+    - unit_id: "normative_21873"
       family: "allocation"
       span:
         start:
-          offset: 22117
+          offset: 21873
           line: 277
           column: 1
         end:
-          offset: 23494
+          offset: 23250
           line: 286
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `avoid_allocation_by_subdivision` | Shared manufacturing operations | Avoid allocation by separating lines, process steps, meters, batches, and records wherever technically feasible; preserve directly measured relationships. | `epd-international-pcr-2024-06` |\n| `physical_allocation` | Residual shared inputs, energy, emissions, and waste | If subdivision is not possible and a physical relationship represents causality, allocate using a documented physical driver such as machine time, test time, units, or mass; justify the selected driver and test sensitivity where it affects results. | `epd-international-pcr-2024-06` |\n| `economic_allocation_last_resort` | Residual multifunctional operations without a defensible physical driver | Use economic allocation only as a last resort, based on representative market values for the same period; disclose price sources and perform a sensitivity check for material results. | `epd-international-pcr-2024-06` |\n| `waste_point_of_substitution` | Manufacturing and end-of-life wastes | Treat material as waste at the documented point of substitution or loss of product status; state the cut-off/recycling convention and do not double count recycling benefits or recycled inputs. | `epd-international-pcr-2024-06` |\n\n"
@@ -701,11 +701,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22117
+              offset: 21873
               line: 277
               column: 1
             end:
-              offset: 22157
+              offset: 21913
               line: 277
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -721,15 +721,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31994"
+    - unit_id: "normative_32127"
       family: "validation"
       span:
         start:
-          offset: 31994
+          offset: 32127
           line: 320
           column: 1
         end:
-          offset: 34537
+          offset: 34670
           line: 333
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_scope` | Dataset identity | Confirm CPC 3.0 47313 semantics and the presence of a television receiver/tuner; fail eligibility if professional displays, monitors, digital signage, projectors, or components are mixed into the declared product average. | `energy-star-tv-9-1` |\n| `validate_reference_mass` | Quantitative reference | Confirm the reference product uses UUID `7ee7acef-9633-4d5f-9b53-20641c3b9b65`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, and that packaging is excluded from the net reference mass. |  |\n| `validate_required_qualifiers` | Dataset metadata | Confirm display technology, diagonal/area, native resolution, receiver/smart functions, power states, panel/backlight, electronic boards/power supply, enclosure/stand, loudspeakers, packaging, accessories, market, period, and aggregation method are declared. | `eu-2019-2021-electronic-displays`; `energy-star-tv-9-1` |\n| `validate_bom_reconciliation` | Product inventory | Confirm component/material totals reconcile to measured net product mass and that display, backlight, electronic boards, enclosure/stand, and loudspeakers are explicit rather than hidden in one unsupported aggregate. | `epd-international-pcr-2024-06`; `us-epa-display-lca-vol1-ch1` |\n| `validate_power_states` | Power and conditional use modelling | Confirm each supported state is separately measured with configuration, method, and automatic transition assumptions; reject an unqualified single power value as the use profile. | `eu-2019-2021-electronic-displays`; `energy-star-tv-9-1` |\n| `validate_packaging` | Packaging inventory | Confirm packaging is separate from net product mass, material-resolved, and reconciled to packed output, with reuse assumptions evidenced. | `epd-international-pcr-2024-06` |\n| `validate_boundary_and_sources` | System model | Confirm component supply, assembly/programming/testing, energy, waste, packaging supply, and output are covered, and that technology-, geography-, and time-representative upstream datasets or disclosed proxies are used. | `epd-international-pcr-2024-06` |\n| `validate_allocation` | Shared operations and waste | Confirm subdivision was attempted before allocation, the residual driver is justified, economic allocation is last resort, and waste/recycling conventions do not double count burdens or benefits. | `epd-international-pcr-2024-06` |\n\n"
@@ -749,11 +749,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31994
+              offset: 32127
               line: 320
               column: 1
             end:
-              offset: 32016
+              offset: 32149
               line: 320
               column: 23
           text: "## 9. Validation Rules"
@@ -773,271 +773,271 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "include_manufacturing_chain"
       identity_kind: "explicit"
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 9225
+          offset: 9209
           line: 77
           column: 1
         end:
-          offset: 9579
+          offset: 9563
           line: 77
           column: 355
     - pointer: "/system_boundary/rules/1"
       rule_id: "declare_display_architecture"
       identity_kind: "explicit"
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 9580
+          offset: 9564
           line: 78
           column: 1
         end:
-          offset: 9979
+          offset: 9963
           line: 78
           column: 400
     - pointer: "/system_boundary/rules/2"
       rule_id: "model_use_when_in_scope"
       identity_kind: "explicit"
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 9980
+          offset: 9964
           line: 79
           column: 1
         end:
-          offset: 10366
+          offset: 10350
           line: 79
           column: 387
     - pointer: "/system_boundary/rules/3"
       rule_id: "model_end_of_life_when_in_scope"
       identity_kind: "explicit"
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 10367
+          offset: 10351
           line: 80
           column: 1
         end:
-          offset: 10759
+          offset: 10743
           line: 80
           column: 393
     - pointer: "/system_boundary/rules/4"
       rule_id: "exclude_adjacent_display_products"
       identity_kind: "explicit"
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 10760
+          offset: 10744
           line: 81
           column: 1
         end:
-          offset: 11062
+          offset: 11046
           line: 81
           column: 303
     - pointer: "/allocation_rules/0"
       rule_id: "avoid_allocation_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_22117"
+      unit_id: "normative_21873"
       source_span:
         start:
-          offset: 22230
+          offset: 21986
           line: 281
           column: 1
         end:
-          offset: 22492
+          offset: 22248
           line: 281
           column: 263
     - pointer: "/allocation_rules/1"
       rule_id: "physical_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_22117"
+      unit_id: "normative_21873"
       source_span:
         start:
-          offset: 22493
+          offset: 22249
           line: 282
           column: 1
         end:
-          offset: 22858
+          offset: 22614
           line: 282
           column: 366
     - pointer: "/allocation_rules/2"
       rule_id: "economic_allocation_last_resort"
       identity_kind: "explicit"
-      unit_id: "normative_22117"
+      unit_id: "normative_21873"
       source_span:
         start:
-          offset: 22859
+          offset: 22615
           line: 283
           column: 1
         end:
-          offset: 23190
+          offset: 22946
           line: 283
           column: 332
     - pointer: "/allocation_rules/3"
       rule_id: "waste_point_of_substitution"
       identity_kind: "explicit"
-      unit_id: "normative_22117"
+      unit_id: "normative_21873"
       source_span:
         start:
-          offset: 23191
+          offset: 22947
           line: 284
           column: 1
         end:
-          offset: 23492
+          offset: 23248
           line: 284
           column: 302
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 32089
+          offset: 32222
           line: 324
           column: 1
         end:
-          offset: 32383
+          offset: 32516
           line: 324
           column: 295
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 32384
+          offset: 32517
           line: 325
           column: 1
         end:
-          offset: 32700
+          offset: 32833
           line: 325
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 32701
+          offset: 32834
           line: 326
           column: 1
         end:
-          offset: 33074
+          offset: 33207
           line: 326
           column: 374
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 33075
+          offset: 33208
           line: 327
           column: 1
         end:
-          offset: 33412
+          offset: 33545
           line: 327
           column: 338
     - pointer: "/validation_rules/4"
       rule_id: "validate_power_states"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 33413
+          offset: 33546
           line: 328
           column: 1
         end:
-          offset: 33718
+          offset: 33851
           line: 328
           column: 306
     - pointer: "/validation_rules/5"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 33719
+          offset: 33852
           line: 329
           column: 1
         end:
-          offset: 33940
+          offset: 34073
           line: 329
           column: 222
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary_and_sources"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 33941
+          offset: 34074
           line: 330
           column: 1
         end:
-          offset: 34247
+          offset: 34380
           line: 330
           column: 307
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 34248
+          offset: 34381
           line: 331
           column: 1
         end:
-          offset: 34535
+          offset: 34668
           line: 331
           column: 288
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 7547
+          offset: 7531
           line: 62
           column: 1
         end:
-          offset: 7568
+          offset: 7552
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7547"
+      unit_id: "normative_7531"
       source_span:
         start:
-          offset: 7596
+          offset: 7580
           line: 66
           column: 1
         end:
-          offset: 9152
+          offset: 9136
           line: 73
           column: 245
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22117"
+      unit_id: "normative_21873"
       source_span:
         start:
-          offset: 22117
+          offset: 21873
           line: 277
           column: 1
         end:
-          offset: 22157
+          offset: 21913
           line: 277
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31994"
+      unit_id: "normative_32127"
       source_span:
         start:
-          offset: 31994
+          offset: 32127
           line: 320
           column: 1
         end:
-          offset: 32016
+          offset: 32149
           line: 320
           column: 23
 projection_metadata:
@@ -1047,5 +1047,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a99a9874bb1b6b23fe26e140dfbddb0d3402c919823c18603a9fb28b9d586f7f"
-  generated_content_sha256: "sha256:8c97652554a2ccbb604775af597147d01ab08dd221369a444ac4ff8837e042e0"
+    sha256: "sha256:0bebffb04d12c9bfe1b336c1a1e74b14c0186ca373aa42034742ad02c4f36d60"
+  generated_content_sha256: "sha256:c9826b0db5014fcdb6e4fda5dea529d575c799ed751de9a9e304af4194ac9b3d"

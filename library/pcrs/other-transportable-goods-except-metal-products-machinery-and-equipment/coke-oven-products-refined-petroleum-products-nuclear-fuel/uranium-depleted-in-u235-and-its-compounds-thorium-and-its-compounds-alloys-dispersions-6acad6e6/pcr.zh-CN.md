@@ -3,7 +3,7 @@ pcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipm
 language: zh-CN
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 sync_with: pcr.en-US.md
 ---
 
@@ -274,7 +274,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | identity_quality | all inventory rows | 化学物种、CAS、组成、名称、实际路线和供货状态一致；支持引用按真实属性/单位链核验，身份不证明背景基准兼容。 | 商品/批次原件、实测组成、提供方定义和原始数据库元数据 |
 | measurement_quality | gate | Q独立按事件实测且为正，具备互斥完整同基准D_new/FG_new/L_new去向及显式实测转换。保留原Q0及范围内实际失败返工负荷，产品整体质量、元素量、逐核素活度、容器及水分原始记录分别保留。不设通用纯度、收率、消耗、清洁效率、排放量、活度或剂量。 | cp_reference_product; cp_site; epa-marlap19-2004 |
-| coverage_quality | gate | 期间/场址/储存时长与全部相关收发存及监测对应；漏测、低于检出、无流和零值分别披露。存在实际其他核素、颗粒物、清洁物、容器废物时增加独立行；颗粒物粒径嵌套不重复合计；不因温室气体口径删除实际生物CO2。 | cp_site; actual stream and monitoring register |
+| coverage_quality | gate | 期间/场址/储存时长与全部相关收发存及监测对应；漏测、低于检出、无流和零值分别披露。存在实际其他核素、颗粒物、清洁物、容器废物时增加独立行；颗粒物粒径嵌套不重复合计；不因温室气体口径删除实际生物CO2。 | cp_site、实际物料流及监测台账 |
 
 ## 9. 校验规则
 

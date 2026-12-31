@@ -46,7 +46,7 @@ sync_with: pcr.en-US.md
 | Reference flow property | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66`；计量为皮下木材实积 |
 | Reference unit group | 体积 `93a60a57-a3c8-12da-a746-0800200c9a66` |
 | Reference unit | m3 |
-| Required qualifiers | 树种或树种组合；地区及林分类型；采伐系统；原木等级及用途；长度与径级计量约定；去皮体积换算；树皮及含水状态；采伐批次/年份；集材点 gate；副产品分配方法 |
+| Required qualifiers | 树种或树种组合; 地区及林分类型; 采伐系统; 原木等级及用途; 长度与径级计量约定; 去皮体积换算; 树皮及含水状态; 采伐批次/年份; 集材点 gate; 副产品分配方法 |
 
 前景数据包必须携带上述限定信息。产品流 UUID 仍未解决。已核实的体积属性及体积单位组仅确认物理属性和单位，不代表产品状态、交付点或产品流身份已匹配。
 
@@ -59,7 +59,7 @@ sync_with: pcr.en-US.md
 | `fuel_basis` | 移动设备及集材点设备 | 燃料体积或能量；UUID 未解 | L 或 MJ | 保留燃料种类及低位热值方法；现场燃烧只表征一次，不与上游燃料生产重复。 |
 | `period_basis` | 抚育及共用道路 | 实际服务量或面积 | ha、h、km 或 m3 | 仅分摊有日期记录且使采伐批次受益的活动，不假设通用轮伐期。 |
 
-| rule_id | 适用于 | 必需属性 | 必需单位 | 规则 |
+| rule_id | 适用于 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `provisional_range_evidence_policy` | 所有 Range 及实际交换 | 各实际交换的相容属性 | 各实际交换的原生单位 | 所有 reasoned_estimate Range 仅为候选方法的暂定复核提示，不是实测分布、允许损失率、默认用量或排放因子。不得截断、回填或强制拟合实际数据；超界须核对状态、单位、边界、库存和证据。完成数据包前，须用可追溯实测记录或适用且已审查的定量来源逐项确定实际量和不确定性。缺失量、因子或流身份必须保留为缺口并阻止完整性声明，不能用通过范围筛查代替证据。 |
 
@@ -212,7 +212,7 @@ sync_with: pcr.en-US.md
 
 按本过程实际用能，分别为电力、各燃料及外购热量列条件卡；每卡仅代表一个具体身份的交换。建模时依据记录展开各实际能源交换，分别核实 UUID、供应规格及计量单位；计入承包服务或现场发电的能源负担不得重复计算。
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性 / 单位：能源 / kWh
@@ -229,7 +229,7 @@ sync_with: pcr.en-US.md
 
 ###### 供应设备的柴油（`stand_energy_diesel`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性 / 单位：质量 / kg
@@ -306,7 +306,7 @@ sync_with: pcr.en-US.md
 
 按本过程实际用能，分别为电力、各燃料及外购热量列条件卡；每卡仅代表一个具体身份的交换。建模时依据记录展开各实际能源交换，分别核实 UUID、供应规格及计量单位；计入承包服务或现场发电的能源负担不得重复计算。
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性 / 单位：能源 / kWh
@@ -323,7 +323,7 @@ sync_with: pcr.en-US.md
 
 ###### 供应设备的柴油（`felling_energy_diesel`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性 / 单位：质量 / kg
@@ -423,7 +423,7 @@ sync_with: pcr.en-US.md
 
 按本过程实际用能，分别为电力、各燃料及外购热量列条件卡；每卡仅代表一个具体身份的交换。建模时依据记录展开各实际能源交换，分别核实 UUID、供应规格及计量单位；计入承包服务或现场发电的能源负担不得重复计算。
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性 / 单位：能源 / kWh
@@ -440,7 +440,7 @@ sync_with: pcr.en-US.md
 
 ###### 供应设备的柴油（`extraction_energy_diesel`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性 / 单位：质量 / kg
@@ -517,7 +517,7 @@ sync_with: pcr.en-US.md
 
 按本过程实际用能，分别为电力、各燃料及外购热量列条件卡；每卡仅代表一个具体身份的交换。建模时依据记录展开各实际能源交换，分别核实 UUID、供应规格及计量单位；计入承包服务或现场发电的能源负担不得重复计算。
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性 / 单位：能源 / kWh
@@ -534,7 +534,7 @@ sync_with: pcr.en-US.md
 
 ###### 供应设备的柴油（`preparation_energy_diesel`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性 / 单位：质量 / kg
@@ -659,7 +659,7 @@ sync_with: pcr.en-US.md
 
 按本过程实际用能，分别为电力、各燃料及外购热量列条件卡；每卡仅代表一个具体身份的交换。建模时依据记录展开各实际能源交换，分别核实 UUID、供应规格及计量单位；计入承包服务或现场发电的能源负担不得重复计算。
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性 / 单位：能源 / kWh
@@ -676,7 +676,7 @@ sync_with: pcr.en-US.md
 
 ###### 供应设备的柴油（`grading_energy_diesel`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。电力记录供应点；燃料保留品种、密度和热值口径；外购热量与本地燃料产热互斥核算，禁止把供热燃料再计一次。
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性 / 单位：质量 / kg
@@ -886,7 +886,7 @@ sync_with: pcr.en-US.md
 | `cp_direct_release_forest_extraction` | `forest_extraction` | 逐节点实际直接释放及覆盖判定 | 活动、测量及方法证据台账 | site; process_id; lot/cohort; period; event_id; activation/evidence; carrier/formulation; activity_amount/unit; substance/species/particle_basis; receiving_medium; fossil/biogenic_origin; method/source/version/applicability; factor/value/unit; conversion; abatement_scope; measured_release; supplier_service_coverage; existing_row_id; shared_event_owner; allocation_state; reference_total | 将本节点输入/施用/设备日志逐项匹配排放事件；以实测或有适用性证据的方法和因子确定每一物质/介质的量。保留因子来源、单位换算、治理设备及不确定性；因子已含治理时不得再扣减。核对现有排放卡和承包服务，仅计一次；对未覆盖事件生成具体输出基本流，保留具体 UUID 核实证据。缺方法、量或身份时不能把数据包称为完整。 | 每种物质/介质的 kg；保留活动原单位 | 每次事件及批次/报告期核对 | 与节点活动及最终参考批次匹配的期间 | 实际活动场址；共用事件唯一归属 | 每 1 m3 参考流 | 仪表/测试；活动记录；方法和因子原始出处；服务范围；去重及完整性表 |
 | `cp_direct_release_log_preparation` | `log_preparation` | 逐节点实际直接释放及覆盖判定 | 活动、测量及方法证据台账 | site; process_id; lot/cohort; period; event_id; activation/evidence; carrier/formulation; activity_amount/unit; substance/species/particle_basis; receiving_medium; fossil/biogenic_origin; method/source/version/applicability; factor/value/unit; conversion; abatement_scope; measured_release; supplier_service_coverage; existing_row_id; shared_event_owner; allocation_state; reference_total | 将本节点输入/施用/设备日志逐项匹配排放事件；以实测或有适用性证据的方法和因子确定每一物质/介质的量。保留因子来源、单位换算、治理设备及不确定性；因子已含治理时不得再扣减。核对现有排放卡和承包服务，仅计一次；对未覆盖事件生成具体输出基本流，保留具体 UUID 核实证据。缺方法、量或身份时不能把数据包称为完整。 | 每种物质/介质的 kg；保留活动原单位 | 每次事件及批次/报告期核对 | 与节点活动及最终参考批次匹配的期间 | 实际活动场址；共用事件唯一归属 | 每 1 m3 参考流 | 仪表/测试；活动记录；方法和因子原始出处；服务范围；去重及完整性表 |
 | `cp_direct_release_grade_handover` | `grade_handover` | 逐节点实际直接释放及覆盖判定 | 活动、测量及方法证据台账 | site; process_id; lot/cohort; period; event_id; activation/evidence; carrier/formulation; activity_amount/unit; substance/species/particle_basis; receiving_medium; fossil/biogenic_origin; method/source/version/applicability; factor/value/unit; conversion; abatement_scope; measured_release; supplier_service_coverage; existing_row_id; shared_event_owner; allocation_state; reference_total | 将本节点输入/施用/设备日志逐项匹配排放事件；以实测或有适用性证据的方法和因子确定每一物质/介质的量。保留因子来源、单位换算、治理设备及不确定性；因子已含治理时不得再扣减。核对现有排放卡和承包服务，仅计一次；对未覆盖事件生成具体输出基本流，保留具体 UUID 核实证据。缺方法、量或身份时不能把数据包称为完整。 | 每种物质/介质的 kg；保留活动原单位 | 每次事件及批次/报告期核对 | 与节点活动及最终参考批次匹配的期间 | 实际活动场址；共用事件唯一归属 | 每 1 m3 参考流 | 仪表/测试；活动记录；方法和因子原始出处；服务范围；去重及完整性表 |
-| `cp_forest_carbon_land` | `stand_management` | land and forest-carbon coverage | stand/method coverage ledger | area; dates; land history; pool inventory; growth; removals; carbon transfer; slash fate; method; owner; exclusions; uncertainty; reference output | 记录面积和日期、转化前后土地利用、地上和地下生物量、枯木、枯落物及土壤证据、适用干质量和碳分数、生长和采出、采伐剩余物去向、采出产品碳转移、库存和期间、适用 LCA 方法、上游覆盖或排除及不确定性。占用按面积时间，转化按前后状态面积事件，碳按声明干基 kg C 记录。留置采伐剩余物保留为源碳库及去向记录，不自动成为外运产品或废物；披露相关后续分解的核算责任。 | ha; ha-year; kg dry matter; kg C | inventory and event; period reconciliation | full declared accounting period | represented stand/source | attribute compatible totals once, then normalize to declared reference output | source maps; compatible pool records; original method; allocation and coverage ledger |
+| `cp_forest_carbon_land` | `stand_management` | land and forest-carbon coverage | stand/method coverage ledger | area; dates; land history; pool inventory; growth; removals; carbon transfer; slash fate; method; owner; exclusions; uncertainty; reference output | 记录面积和日期、转化前后土地利用、地上和地下生物量、枯木、枯落物及土壤证据、适用干质量和碳分数、生长和采出、采伐剩余物去向、采出产品碳转移、库存和期间、适用 LCA 方法、上游覆盖或排除及不确定性。占用按面积时间，转化按前后状态面积事件，碳按声明干基 kg C 记录。留置采伐剩余物保留为源碳库及去向记录，不自动成为外运产品或废物；披露相关后续分解的核算责任。 | ha; ha-year; kg dry matter; kg C | inventory and event; period reconciliation | full declared accounting period | represented stand/source | 将口径一致的总量归属一次，再按声明的参考产出归一化 | 来源地图、口径相符的碳库记录、原始方法、分配及覆盖台账 |
 
 ### 计算规则
 

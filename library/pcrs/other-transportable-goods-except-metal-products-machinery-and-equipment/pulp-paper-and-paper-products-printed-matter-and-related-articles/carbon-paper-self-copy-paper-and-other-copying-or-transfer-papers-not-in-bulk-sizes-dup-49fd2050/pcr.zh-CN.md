@@ -4,7 +4,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 购入CB无碳复写母卷干式裁切为未印刷小规格散张纸
@@ -47,7 +47,7 @@ CB上联纸单独不能构成完整复写系统。供方须提供牌号、涂层
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | CB类型及单面涂层；供方牌号和涂层证据；尺寸与非大规格判据；定量；含水率及基准；颜色；微胶囊完好性；复写质量及相容接收纸；包装排除；工厂、时期和电力供应点 |
+| 必需限定信息 | CB类型及单面涂层; 供方牌号和涂层证据; 尺寸与非大规格判据; 定量; 含水率及基准; 颜色; 微胶囊完好性; 复写质量及相容接收纸; 包装排除; 生产场址; 核算期和电力供应点 |
 
 构建数据包必须声明全部限定信息。选定UUID识别包含既有涂层的整件涂布纸大类。`cb_reel`限定为购入且背面已有微胶囊涂层的CB母卷；`cb_sheet_output`限定为转换厂门首次验收的未印刷、未配页、未胶合非大规格CB散张纸。两个行身份和实物状态保持不同，不能因共用大类UUID而合并。原生名称和厂门状态未指定尺寸、CB功能、微胶囊化学组成或相容制造供方。整件母卷上游须一次包含实际供方CB涂层；装饰／保护清漆或普通涂布纸数据集不能代替CB制造。通用身份说明中的涂层示例不提供配方、额外涂布工序或生产数量。`koehler-reacto-cb`。
 
@@ -299,9 +299,9 @@ CB上联纸单独不能构成完整复写系统。供方须提供牌号、涂层
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| dq_supplier | cb_reel; cb_sheet_output | 母卷及成品状态可追溯；上游已包含实际涂层，不能用未涂布纸或普通复印纸替代。 | supplier declaration and upstream compatibility |
-| dq_time | all inventory rows | 清单、产出、库存与负荷分摊采用同一工厂及活动时期；覆盖停机、废品、换批和辅助设备。 | complete primary campaign records |
-| dq_completeness | all inventory rows | 未知配方、排放或供应方基准为未决，不是零。未测的碳形态不能等同缺省生物CO2为零；若后续路线发生燃烧或降解，分别增加实际生物/化石CO2物种行和碳平衡，完整记录LCI。 | route audit, mass/water/carbon reconciliation |
+| dq_supplier | cb_reel; cb_sheet_output | 母卷及成品状态可追溯；上游已包含实际涂层，不能用未涂布纸或普通复印纸替代。 | 供应商声明和上游适配性证据 |
+| dq_time | all inventory rows | 清单、产出、库存与负荷分摊采用同一工厂及活动时期；覆盖停机、废品、换批和辅助设备。 | 完整的生产批次原始记录 |
+| dq_completeness | all inventory rows | 未知配方、排放或供应方基准为未决，不是零。未测的碳形态不能等同缺省生物CO2为零；若后续路线发生燃烧或降解，分别增加实际生物/化石CO2物种行和碳平衡，完整记录LCI。 | 路线审核及质量、水量、碳量平衡核对记录 |
 | dq_stock_provider | all inventory rows | 每个whole CB母卷的制造provider一次包含纸、真实囊壁、囊内液、粘结剂及其他已有涂层。组成化学／分析为子账，不增加第二次制造交换。未知组成、密度、水分／固含、物种／相态、retention、yield、价格或provider scope须真实证据；纯纸、木或聚合物不代整个涂层成品。原料／WIP／FG中的成品组件及全部实物损失保留库存及净量基检查。 | 供方整物覆盖、配方／SDS或分析、阶段库存、真实rate／单位及provider交换账 |
 | dq_packaging | convert | 包装每次首次外来收货与实际外发／返回／废物腿、所有权和采购包含关系分别记录。完成数据集前核实未知既有负荷向量及provider覆盖；无单独组件发票不等于未采购。 | cp_packaging闭合及cp_transport各gross腿证据 |
 

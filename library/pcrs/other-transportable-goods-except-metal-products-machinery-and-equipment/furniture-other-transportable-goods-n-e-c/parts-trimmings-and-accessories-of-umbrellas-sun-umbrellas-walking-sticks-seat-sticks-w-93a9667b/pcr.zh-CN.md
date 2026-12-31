@@ -4,7 +4,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 完整直杆自动开钢伞架制造

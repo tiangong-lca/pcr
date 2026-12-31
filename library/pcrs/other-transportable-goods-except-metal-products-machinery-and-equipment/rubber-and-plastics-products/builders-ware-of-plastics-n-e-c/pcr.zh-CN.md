@@ -874,10 +874,10 @@ sync_with: pcr.en-US.md
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| identity_gate | 参考及实际批次 | 真实完整热固玻璃/聚酯成形物品及原生/完工阶段匹配，明确实际牌号/图纸/几何/嵌入组成，不用组分或无关产品代理。 | cp_acceptance; fullnative/source context |
+| identity_gate | 参考及实际批次 | 真实完整热固玻璃/聚酯成形物品及原生/完工阶段匹配，明确实际牌号/图纸/几何/嵌入组成，不用组分或无关产品代理。 | cp_acceptance、完整的原生数据及来源上下文 |
 | complete_manufacture | 实际生产者及材料路线 | 完整模型/模具/加料/胶衣/喷制/辊压/固化/脱模/整理/测试，以及实际公用/清洁/处理/特定化学；全部真实新增材料或排放研究前须原子身份。 | cp_materials; cp_utilities; cp_species; cp_recovery; cp_assets |
 | three_ledgers | 全部实际历史 | 完整实物存量/交接、唯一原Q及非重叠提供者/环境归属向量分别完整；保留未知份额/单位及接收全部实际组成。 | cp_cohorts; cp_assets; cp_pack |
-| source_limits | 来源及数量 | 全部完整来源限定/选项/矛盾保留于两种规范投影，不默认来源比例/密度/质量/寿命/系数/认证或提供者可用性。 | section9 complete units; original sources; actual studyrecords |
+| source_limits | 来源及数量 | 全部完整来源限定/选项/矛盾保留于两种规范投影，不默认来源比例/密度/质量/寿命/系数/认证或提供者可用性。 | 第 9 节完整规则单元、原始来源及实际研究记录 |
 
 ## 9. 校验规则
 

@@ -3,7 +3,7 @@ pcr_id: pcr.agriculture-forestry-and-fishery-products.forestry-and-logging-produ
 language: zh-CN
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 sync_with: pcr.en-US.md
 ---
 
@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | `moisture_basis` | 木料平衡 | 质量与含水率 | kg; moisture fraction | 声明含水率约定。湿基比例 w：干质量=m_wet*(1-w)；干基比 r：干质量=m_wet/(1+r)。不得互换。 |
 | `input_units` | 能源、肥料和服务 | 实际兼容属性 | kg; kWh; h; count | 分别记录具体载能体/物料/服务；燃料 kg 与电力 kWh 不得混加。肥料产品质量及养分组成需分别记录。 |
 
-| rule_id | 适用于 | 必需属性 | 必需单位 | 规则 |
+| rule_id | 适用于 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `provisional_range_evidence_policy` | 所有 Range 及实际交换 | 各实际交换的相容属性 | 各实际交换的原生单位 | 所有 reasoned_estimate Range 仅为候选方法的暂定复核提示，不是实测分布、允许损失率、默认用量或排放因子。不得截断、回填或强制拟合实际数据；超界须核对状态、单位、边界、库存和证据。完成数据包前，须用可追溯实测记录或适用且已审查的定量来源逐项确定实际量和不确定性。缺失量、因子或流身份必须保留为缺口并阻止完整性声明，不能用通过范围筛查代替证据。 |
 

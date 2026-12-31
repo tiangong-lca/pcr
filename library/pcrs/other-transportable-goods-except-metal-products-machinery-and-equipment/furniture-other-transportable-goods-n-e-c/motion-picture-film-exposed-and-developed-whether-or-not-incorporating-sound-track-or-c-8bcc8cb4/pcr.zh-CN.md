@@ -5,7 +5,7 @@ language: zh-CN
 status: candidate
 content_maturity: authored_methodology
 sync_with: pcr.en-US.md
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 已曝光并冲洗的35毫米黑白醋酸酯电影摄影负片

@@ -5,7 +5,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 光学曝光后尚未显影的黑白银盐聚酯散页胶片

@@ -30,10 +30,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 功能 | 供应作为化工原料的商品甲苯 |
-| 数量 | 1 kg |
-| 质量 | 按实际商品等级验收，有甲苯含量、水和指定杂质的测量；不默认通用纯度 |
-| 周期 | 一次工厂门交付；不包含下游使用寿命 |
+| 参考对象 | 供应作为化工原料的商品甲苯 |
+| 数量要求 | 1 kg |
+| 性能要求 | 按实际商品等级验收，有甲苯含量、水和指定杂质的测量；不默认通用纯度 |
+| 使用寿命或周期 | 一次工厂门交付；不包含下游使用寿命 |
 | reference_flow_link | accepted_toluene |
 
 | 字段 | 值 |
@@ -561,7 +561,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_period | all inventory rows | 归属于新首次验收队列的各累计实物交换数量，包括继承上游在制项、实际失败返工活动及声明范围内验收后服务和损失，除以锁定的正首次验收Q；accepted_toluene为1千克参考核算坐标，不是新增外部实物输出。继承向量仅结转一次，增量工序仅加入一次。保留未分配实物台账及单位。另用细分及有记录共用份额计算归属负荷向量，再各除以自身队列原验收量Q或Q0。不得删除共产品质量、因后续损失缩减Q、重复计入再验收或把期初成品服务移入当前Q。 | cp_reference; period records; cohort ledger | per 1 kg reference flow | `jrc-ilcd-general-2010` |
+| normalize_period | all inventory rows | 归属于新首次验收队列的各累计实物交换数量，包括继承上游在制项、实际失败返工活动及声明范围内验收后服务和损失，除以锁定的正首次验收Q；accepted_toluene为1千克参考核算坐标，不是新增外部实物输出。继承向量仅结转一次，增量工序仅加入一次。保留未分配实物台账及单位。另用细分及有记录共用份额计算归属负荷向量，再各除以自身队列原验收量Q或Q0。不得删除共产品质量、因后续损失缩减Q、重复计入再验收或把期初成品服务移入当前Q。 | cp_reference; period records; cohort ledger | 每 1 kg 参考流 | `jrc-ilcd-general-2010` |
 | acceptance_event_bridge | recovery_unit | Q = 声明商品整料验收基准下唯一首次验收事件实测质量之和；Q = D_new + FG_new + L_new是同基准完整去向核对，不是替代分母。从D_new扣除的关联净退回须按剩余去向仅记入FG_new或实际L_new去向一次；跟踪内部转移及再验收，不加总毛经过量。须显式核对实测组成、水分及基准变化。首次验收100千克、净发运60千克、期末成品30千克、验收后损失10千克时，Q=100千克，归属负荷100单位的结果为100/100=1单位每千克；不完整90千克分母会得到100/90=1.111...，不得使用。未知残差保留为未解决问题，不得推定零损失或改写Q来强制闭合。 | cp_reference; event ledger; same-basis destination and stock records | locked Q and complete destination bridge | `jrc-ilcd-general-2010` |
 | component_balance | recovery_unit | 各整股流按实测组分千克=整料千克乘实测质量分数计算。对总质量及守恒元素碳氢硫，核对外部输入加期初原料在制成品库存等于实际外部输出加期末原料在制成品库存，净元素生成量为零。此含储存的实物边界中，净外部发运及实际损失废物排放各计一次；Q及内部验收返工转移均不是新增外部输出。实际期间实物数量与同首次验收基准D_new/FG_new/L_new分开，并显式核对转换。对各反应物种X，包括环丁砜降解及水，采用期初X + 外部输入X + 实际G_X = 期末X + 外部输出X + 实际C_X；用匹配分析或有依据化学计量乘实测反应程度确定实际生成消耗。物种转化未知时保持未解决，不强制物种守恒或假定完全降解。保留实测损失和不确定性。原料在制成品负荷向量与实物质量分开。未知残差为问题，不能虚构产品或当作零。 | cp_reference; cp_material; cp_outputs; cp_wastes; cp_releases; stocks | unallocated component and water balances | `jrc-lvoc-2017`; `jrc-ilcd-general-2010` |
 | heat_check | indirect_steam; direct_steam; condensate_return | 用实测千克及同一基准状态计算输入减返还净焓，千焦除以1000为兆焦。追踪直接蒸汽进入工艺水并区分清洁间接回水。内部回收热水不是新的供应输入或避免热力收益。 | cp_utility; measured mass; specific enthalpy; states | physical heat and water check | `jrc-lvoc-2017` |

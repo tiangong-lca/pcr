@@ -4,7 +4,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 水性二氧化硅洁牙凝胶真空批式制造与软管灌装
@@ -1140,8 +1140,8 @@ KF选择性依真实化学。专著7.1–7.8完整保留碳酸盐/氢氧化物/�
 | cp_residue | gel_manufacture | gel_reject | segregated_wet_residue | 父批验收状态; 真实独立残渣重; 组成水; 捕集回用留存外运; 样品; 整股接收嵌套组分  完整湿质量；代表性保全样；真实KF分支及基质限制; | 仅称真实独立游离湿凝胶外运，内部回用膏保留配对转移库存；不重复管布部件废物已含膏，保留真实来源接收服务。  完整采用第5节相关实际程序及适用/限制，未知必要分支不得出依赖量。 | kg | 每次残渣事件库存变更 | 全生产期及原验收批群 | 真实独立残渣接收界面 | 每 1 kg参考流 | 磅单; 组成取样证据; 验收谱系; 不重复伴随废物 |
 | cp_air | gel_manufacture | water_vapour; gel_aerosol; actual individual volatile species | phase_specific_outlet | 排口无组织旁路; 实际相物种; 浓度气流时间温压湿度; 取样回收质量; 冷凝捕集; 程序版本范围; 空白回收检出不确定度; 真实介质  真实最终接口；目标物种；Method320参比/验证；适用时的原相湿滴hold;  301真实版本/六组配对差/参考分母与保存分支； | 保留完整独立支持的真实基质适用取样分析及分相气态积分，覆盖代表工况全部出口；湿真空雾不是干烟道PM，先确认各真实挥发物再增精确物种卡；必要程序或排口测量缺失保持未决，不是零。  完整采用第5节相关实际程序及适用/限制，未知必要分支不得出依赖量。 | kg | 代表工况及全部异常排口时段 | 全生产期含真空灌装清洁储存 | 真实空气出口；冷凝收集废水另记 | 每 1 kg参考流 | 完整程序适用性; 相物种回收; 空白; 状态流量; 覆盖; 无VOC/COD/PM代理 |
 | cp_history | gel_manufacture | all inventory rows | physical_stock_and_burden_vector | 全部原料在制成品包装资产期初期末实物库存; 配对转移; 自有继承工作; 供方汇总拆分; 新工作; 原Q0; 全终端归属  真正未用非在制品独立库存/向量；正原Q0与零当期产出分开； | 归一化前核对实物库存桥及独立不重叠负荷向量，自有继承工作仅结转一次，保留真实供方及排他汇总拆分史原批群后续服务。 | kg; MJ | 每次库存边界转移及服务归属 | 完整继承历史及生产期 | 完整真实前景及兼容上游供方 | 每 1 kg参考流 | 配对库存证据; 谱系; 供方单位地域; 自有嵌入负荷不重复; 保留未决归属 |
-| cp_kf | gel_manufacture | kf_methanol; kf_formamide; kf_titrant; kf_standard  kf_foil; | foreground_record | 实际身份/等级/配置；整供/接收质量；库存；独立单位桥；原Q0；自有/供方历史；方法基质；标准/空白/回收；实际操作和接收者 | 按第5节完整程序记录真实QA/实验消耗或完整供方，密封代表整样、认证标准、实测滴定度及直接/稀释/萃取分支和限制。 | kg | 每次真实事件及库存边界 | 全部原批及实际服务期 | 真实现场/供方和物理接收边界 | per 1 kg reference flow | 真实完整记录、校准、选择性/回收及互斥历史 |
-| cp_waste_kf | gel_manufacture | kf_spent; retired_vacuum_mixer; retired_vacuum_pump; retired_tube_filler; retired_balance_asset; retired_kf_system  kf_foil_waste; | foreground_record | 实际身份/等级/配置；整供/接收质量；库存；独立单位桥；原Q0；自有/供方历史；方法基质；标准/空白/回收；实际操作和接收者 | 真实分离整湿接收量Qt、供方Ut和互斥原批A/Q0；实际混合事件一次，不重复内含物。 | kg | 每次真实事件及库存边界 | 全部原批及实际服务期 | 真实现场/供方和物理接收边界 | per 1 kg reference flow | 真实完整记录、校准、选择性/回收及互斥历史 |
+| cp_kf | gel_manufacture | kf_methanol; kf_formamide; kf_titrant; kf_standard  kf_foil; | foreground_record | 实际身份/等级/配置；整供/接收质量；库存；独立单位桥；原Q0；自有/供方历史；方法基质；标准/空白/回收；实际操作和接收者 | 按第5节完整程序记录真实QA/实验消耗或完整供方，密封代表整样、认证标准、实测滴定度及直接/稀释/萃取分支和限制。 | kg | 每次真实事件及库存边界 | 全部原批及实际服务期 | 真实现场/供方和物理接收边界 | 每 1 kg 参考流 | 真实完整记录、校准、选择性/回收及互斥历史 |
+| cp_waste_kf | gel_manufacture | kf_spent; retired_vacuum_mixer; retired_vacuum_pump; retired_tube_filler; retired_balance_asset; retired_kf_system  kf_foil_waste; | foreground_record | 实际身份/等级/配置；整供/接收质量；库存；独立单位桥；原Q0；自有/供方历史；方法基质；标准/空白/回收；实际操作和接收者 | 真实分离整湿接收量Qt、供方Ut和互斥原批A/Q0；实际混合事件一次，不重复内含物。 | kg | 每次真实事件及库存边界 | 全部原批及实际服务期 | 真实现场/供方和物理接收边界 | 每 1 kg 参考流 | 真实完整记录、校准、选择性/回收及互斥历史 |
 
 ### 计算规则
 

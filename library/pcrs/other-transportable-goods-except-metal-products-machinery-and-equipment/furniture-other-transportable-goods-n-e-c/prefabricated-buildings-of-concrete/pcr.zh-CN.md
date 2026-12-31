@@ -4,7 +4,7 @@ language: zh-CN
 sync_with: pcr.en-US.md
 status: candidate
 content_maturity: authored_methodology
-translation_status: reviewed
+translation_status: aligned
 ---
 
 # 完整工厂装配焊接连接混凝土储物建筑
@@ -56,7 +56,7 @@ translation_status: reviewed
 | --- | --- | --- | --- | --- |
 | `m_reference` | reference product | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 用 cp_release 实测整栋新增唯一首次放行净质量 Q。内含混凝土钢件门通风器涂层及真实滞留水只计一次，包装排除。参考表示为 1 千克；发运数量及期末已放行成品不另造制造。 |
 | `m_native` | all inventory rows | 真实原生广延属性 | 逐行单位 | 保留逐行原生单位及独立完整湿质量。kWh * 3.6 = MJ 仅一次；仅对真实速率按实测时间积分，不再对累计体积乘时间。体积质量换算须该物质在实测温度压力组成下独立密度。件数质量换算用独立实测配置质量 M，附校准和范围；Item(s) 与 item 为系数一的计数别名。不从次级系数推房屋件重楼面面积层高厚度密度或寿命。 |
-| `m_once` | all inventory rows | 声明的逐行原生量 | per reference flow | 采集保存未除原始记录。raw_units 和 attribute_vector 在归一化前准备广延 A_i 及完整物理 V_i。normalize_once 执行 A_i/Q_i 或 V_i/Q_i 一次，卡片及聚合仅引用该同一操作。制造 Q_i=Q，实际原批次服务 Q_i=Qc；Q_i=0 保留全部负荷但不出单位结果。 |
+| `m_once` | all inventory rows | 声明的逐行原生量 | 每个参考流 | 采集保存未除原始记录。raw_units 和 attribute_vector 在归一化前准备广延 A_i 及完整物理 V_i。normalize_once 执行 A_i/Q_i 或 V_i/Q_i 一次，卡片及聚合仅引用该同一操作。制造 Q_i=Q，实际原批次服务 Q_i=Qc；Q_i=0 保留全部负荷但不出单位结果。 |
 
 ## 5. 系统边界
 

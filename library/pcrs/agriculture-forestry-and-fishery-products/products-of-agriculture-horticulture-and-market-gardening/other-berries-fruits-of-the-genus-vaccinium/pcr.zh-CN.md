@@ -8,7 +8,7 @@ sync_with: pcr.en-US.md
 # 其他浆果；越橘属水果
 
 ## 1. 适用范围
-覆盖在农场出场或第一调理出口销售的栽培鲜果或冷藏越橘属水果，包括蓝莓、越橘和蔓越莓等。加工品、冷冻后产品、苗木和野生采集产品不适用。
+覆盖在农场出场或第一调理交付点销售的栽培鲜果或冷藏越橘属水果，包括蓝莓、越橘和蔓越莓等。加工品、冷冻后产品、苗木和野生采集产品不适用。
 
 ## 2. 产品类别身份
 | Field | Value |
@@ -18,15 +18,15 @@ sync_with: pcr.en-US.md
 | covered_products | 栽培鲜果或冷藏越橘属水果 |
 | excluded_products | 加工、冷冻、苗木和野生采集产品 |
 | representative_product | 可销售栽培蓝莓或蔓越莓 |
-| production_route | 经营性生产；栽培；采收；分选；初级调理；出口 |
-| market_state | 指定出口处可销售果实 |
+| production_route | 经营性生产；栽培；采收；分选；初级调理；交付点 |
+| market_state | 指定交付点处可销售果实 |
 
 ## 3. 参考流
 | Field | Value |
 | --- | --- |
-| What | 指定出口处可销售栽培越橘属水果 |
+| What | 指定交付点处可销售栽培越橘属水果 |
 | How much | 1 kg |
-| How well | 声明的种/品种、等级、成熟度、状态和出口 |
+| How well | 声明的种/品种、等级、成熟度、状态和交付点 |
 | How long or cycle | 一个生产年度或作物周期；适用时分摊多年生建园 |
 | reference_flow_link | `reference_product_at_declared_handoff` |
 
@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | species/cultivar; fresh or chilled state; grade; maturity; production year; outlet; fruit mass basis; irrigation status |
+| Required qualifiers | 物种/品种; 鲜果或冷藏状态; 等级; 成熟度; 生产年份; 交付点; 果实质量基准; 灌溉情况 |
 
 本参考 UUID 表示新鲜、未加工的农场门产品。使用该绑定前须核对实际物种、产品状态及交接门；独立包装站、进一步加工或不兼容状态的输出必须单独核实身份，不得直接继承此 UUID。身份核实不改变本 PCR 的实际系统边界或数量归一化要求。
 
@@ -46,7 +46,7 @@ sync_with: pcr.en-US.md
 ## 4. 计量与单位规则
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `measure_reference_mass` | reference product | Mass | kg | 按出口可销售果实质量归一化，不含包装。 |
+| `measure_reference_mass` | reference product | Mass | kg | 按交付点可销售果实质量归一化，不含包装。 |
 | `measure_fertilizer_n_basis` | fertilizer inputs | Product and nutrient mass | kg product; kg N/P2O5/K2O | 记录实际产品和供应商养分基准，不得自行推断。 |
 | `measure_irrigation_water` | irrigation input | Volume or mass | m3 or kg | 使用水表或供水记录；仅凭有记录的密度换算。 |
 | `measure_perennial_allocation` | perennial establishment | Area, productive years, yield | ha, year, kg | 按有记录的生产年限和产量分摊建园。 |
@@ -60,11 +60,11 @@ sync_with: pcr.en-US.md
 | product_classification_scope | CPC 01355 栽培越橘属水果；分类仅作映射语境 |
 | recursive_input_rule | 同类产品投入处停止递归并引用上游数据集。 |
 | upstream_dataset_requirement | 对跨边界的种苗、肥料、改良剂、能源、水、包装和服务提供上游数据集。 |
-| disclosure | 披露种/品种、系统、面积、建园、期间、出口、等级、灌溉、投入、产量、次品和分配。 |
+| disclosure | 披露种/品种、系统、面积、建园、期间、交付点、等级、灌溉、投入、产量、次品和分配。 |
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `boundary_declared_outlet` | all datasets | 从经营地块到声明农场出场/第一调理出口；披露采后步骤。 | `iso-14044-2006` |
+| `boundary_declared_outlet` | all datasets | 从经营地块到声明农场出场/第一调理交付点；披露采后步骤。 | `iso-14044-2006` |
 | `boundary_recursive_same_category` | recursive product inputs | 在同类声明投入处停止追溯并引用上游数据集。 | `iso-14044-2006` |
 | `boundary_establishment_disclosure` | perennial systems | 仅按记录将建园投入分摊到报告周期。 | `iso-14044-2006` |
 
@@ -75,7 +75,7 @@ sync_with: pcr.en-US.md
 | `p_establishment` | 地块建园 | conditional | 多年生地块 | managed biological production | site-specific records |
 | `p_cultivation` | 栽培与作物保护 | required | 全部作物周期作业 | managed biological production | site-specific records |
 | `p_harvest` | 采收与捕获 | required | 人工或机械采收 | harvest capture | site-specific records |
-| `p_conditioning` | 分选与初级调理 | conditional | 出口前发生 | grading and conditioning | site-specific records |
+| `p_conditioning` | 分选与初级调理 | conditional | 交付点前发生 | grading and conditioning | site-specific records |
 | `p_rejects` | 次品去向 | conditional | 次品离开系统 | reject routing | mass balance |
 | `declared_reference_handoff` | 声明交接点合格产品计量 | required | 每条实际选定路线，包括条件处理/包装/储存的旁路 | 仅计量及核对，不新增实体加工 | 1 kg 同一声明交接点净合格产品 |
 
@@ -89,7 +89,7 @@ sync_with: pcr.en-US.md
 逐一采集每种肥料产品。保留每种实际产品的身份、数量、配方、养分组成、施用事件和分配关系；复合产品不得重复计数。
 原始活动或阶段基准：每 1 kg 可销售果实.
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 按产品实物质量计一次，并保留含水率、N/P/K 配方及施用事件；养分量是计算属性，不得另计同一产品。未列出的复合肥和有机肥须按配方或原料单独建卡。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。按产品实物质量计一次，并保留含水率、N/P/K 配方及施用事件；养分量是计算属性，不得另计同一产品。未列出的复合肥和有机肥须按配方或原料单独建卡。
 
 - 选定流：尿素 `3f8850c0-f718-4c4b-8fcb-8fd42e03aa8e`
 - 流属性 / 单位：质量 / kg
@@ -115,7 +115,7 @@ sync_with: pcr.en-US.md
 
 ###### 硫酸铵肥料（`p_cultivation_agricultural_nutrient_inputs_ammonium_sulfate`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 按产品实物质量计一次，并保留含水率、N/P/K 配方及施用事件；养分量是计算属性，不得另计同一产品。未列出的复合肥和有机肥须按配方或原料单独建卡。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。按产品实物质量计一次，并保留含水率、N/P/K 配方及施用事件；养分量是计算属性，不得另计同一产品。未列出的复合肥和有机肥须按配方或原料单独建卡。
 
 - 选定流：硫酸铵 `8c6f0cbb-16d7-4dc9-8d55-e8dea17d7faf`
 - 流属性 / 单位：质量 / kg
@@ -165,7 +165,7 @@ sync_with: pcr.en-US.md
 
 ###### 氯化钾肥料（`p_cultivation_agricultural_nutrient_inputs_potassium_chloride`）
 
-用设备、供应商及同期计量记录确认身份、等级、状态和单位；UUID 尚未确认。 按产品实物质量计一次，并保留含水率、N/P/K 配方及施用事件；养分量是计算属性，不得另计同一产品。未列出的复合肥和有机肥须按配方或原料单独建卡。
+用设备、供应商及同期计量记录确认身份、等级、状态和单位；仅凭产品 UUID 无法证明实际使用情况或上游供应方的适配性。按产品实物质量计一次，并保留含水率、N/P/K 配方及施用事件；养分量是计算属性，不得另计同一产品。未列出的复合肥和有机肥须按配方或原料单独建卡。本行对应颗粒状氯化钾肥，按质量计的 K₂O 当量不低于 60.0%。
 
 - 选定流：氯化钾肥 `c8585965-5595-48da-9260-2970ed1905cb`
 - 流属性 / 单位：质量 / kg
@@ -523,7 +523,7 @@ sync_with: pcr.en-US.md
 
 按实际产品状态、作业、设备及供能记录选择能源交换。下列条件式卡片不是必用或穷尽的燃料清单。逐项记录适用性、所用载能体、供应商、服务期间、原生数量及分配；对于尚未表示的实际投入，须另建物理身份具体的卡片并核验UUID。未识别投入仍是明确的完整性缺口，不得记为零或笼统能源交换。人工、环境干燥或绕过某节点的证据，仅能支持相应作业的未使用结论。即使未列示例卡，也须保留全部必需作业的调查。
 
-区分外购供能与现场转换。自产电力通过内部连接衔接前景发电过程，其实际燃料及排放只在发电节点计入一次；同一内部转移不得再计外购电力供应。外购热亦不得重复计入供应商侧燃料。将共用电表、承包服务已含能耗与现有卡片对账，同一物理数量仅归属一次。保留原始量、输出吞吐、共用服务分配及出口后活动排除要求。逐载能体仅进行一次期间与输出归属，以相同产品单位下匹配的最终合格产出缩放至声明参考数量，不再次归一化已归一化数量。过程原生强度须通过实测吞吐衔接最终产出。这些要求不设用量默认值，也不证明数据集完整。
+区分外购供能与现场转换。自产电力通过内部连接衔接前景发电过程，其实际燃料及排放只在发电节点计入一次；同一内部转移不得再计外购电力供应。外购热亦不得重复计入供应商侧燃料。将共用电表、承包服务已含能耗与现有卡片对账，同一物理数量仅归属一次。保留原始量、输出吞吐、共用服务分配及交付点后活动排除要求。逐载能体仅进行一次期间与输出归属，以相同产品单位下匹配的最终合格产出缩放至声明参考数量，不再次归一化已归一化数量。过程原生强度须通过实测吞吐衔接最终产出。这些要求不设用量默认值，也不证明数据集完整。
 
 | requirement_id | collection_protocol_id | 必需作业及证据 |
 | --- | --- | --- |
@@ -544,17 +544,17 @@ sync_with: pcr.en-US.md
 ### 数据采集协议
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cultivation_inputs` | `p_cultivation` | inputs | invoices, logs, meters | product; nutrient; amount; water; date; area | record reconciliation；原始汇总与分配：sum by plot/product | kg; kg nutrient; m3 | per operation | full crop cycle | each plot | 每声明的参考流 | supplier declaration; meter check |
-| `cp_harvest_records` | `p_harvest` | harvest energy | logs and invoices | equipment; energy; hours; crates | log/invoice reconciliation；原始汇总与分配：sum by operation 按路线确认要求：`harvest_energy_identification`: 越橘属采收须区分人工采摘、机械采收及实际蔓越莓采收与水处理路线。先确认机械或泵及承包覆盖再选能源，不对不同路线统一指定燃料。 原始活动或阶段基准：每 1 kg 采收果实. (`route-energy-fao`) 对每项适用投入核验实际使用、设备及供能，完成数据集前须按每种实际载能体分别建立具体交换。身份或数量证据缺失仍为待补证，不记为零。区分外购供应、内部发电及承包服务包含项，仅计入一次能耗；不以条件式示例替代未核实路线。 | kWh; L; h; kg | per event | harvest season | each line | 每声明的参考流 | scale ticket; invoice |
-| `cp_harvest_mass_balance` | `p_harvest,p_conditioning,p_rejects` | outputs | scale and destination records | input; saleable; reject; loss; destination | lot weighing；原始汇总与分配：input = outputs + loss | kg | per lot | harvest and conditioning | each lot | 每声明的参考流 | calibrated scale; reconciliation |
+| `cp_cultivation_inputs` | `p_cultivation` | inputs | invoices, logs, meters | product; nutrient; amount; water; date; area | record reconciliation；原始汇总与分配：sum by plot/product | kg; kg nutrient; m3 | per operation | full crop cycle | each plot | 每声明的参考流 | 供应商声明和计量表核查记录 |
+| `cp_harvest_records` | `p_harvest` | harvest energy | logs and invoices | equipment; energy; hours; crates | log/invoice reconciliation；原始汇总与分配：sum by operation 按路线确认要求：`harvest_energy_identification`: 越橘属采收须区分人工采摘、机械采收及实际蔓越莓采收与水处理路线。先确认机械或泵及承包覆盖再选能源，不对不同路线统一指定燃料。 原始活动或阶段基准：每 1 kg 采收果实. (`route-energy-fao`) 对每项适用投入核验实际使用、设备及供能，完成数据集前须按每种实际载能体分别建立具体交换。身份或数量证据缺失仍为待补证，不记为零。区分外购供应、内部发电及承包服务包含项，仅计入一次能耗；不以条件式示例替代未核实路线。 | kWh; L; h; kg | per event | harvest season | each line | 每声明的参考流 | 称重单、发票 |
+| `cp_harvest_mass_balance` | `p_harvest,p_conditioning,p_rejects` | outputs | scale and destination records | input; saleable; reject; loss; destination | lot weighing；原始汇总与分配：input = outputs + loss | kg | per lot | harvest and conditioning | each lot | 每声明的参考流 | 经校准的秤和核对记录 |
 | `cp_establishment_records` | `p_establishment` | establishment | land and planting register | area; year; plants; productive years | register and supplier records；原始汇总与分配：allocate by output | ha; year; kg/item | annual | establishment onward | each plot | 每声明的参考流 | invoice; register |
 | `cp_conditioning_records` | `p_conditioning` | utilities | meter and production log | utility; lot; time | meter or documented allocation；原始汇总与分配：allocate by output | kWh; m3; h | lot/month | conditioning period | site | 每声明的参考流 | meter; log |
-| `cp_managed_soil_nitrogen` | `p_cultivation` | direct and indirect soil emissions | nitrogen activity and method ledger | N sources and amounts; amendments; residue N and fate; area; dates; climate; soil; volatilisation; leaching; precursor; factors and units; receiving medium; upstream owner; stocks; accepted output | 按路径核对兼容氮活动，保留原始工作表和方法适用性，再归属并归一化一次。 逐条氮路径记录：本地量化、由具名兼容上游过程覆盖一次、有证据不适用或尚未解决。先选择IPCC层级及适用气候、土壤和投入类别，再选择因子；保留氮活动量、因子单位、不确定性及分子换算。NH3与NOx、硝酸盐与其他淋失物种须有依据地拆分，不把总前体氮视作单一化合物。另核对实际尿素和石灰施用的CO2，与制造及N2O区分，并记录方法、碳基准及上游归属。其他适用的土地利用、土壤碳、农药、磷、燃烧及水管理排放须采用兼容且有记录的方法；仅有四张氮排放卡不证明排放覆盖完整。实质性路径未量化时不得声明数据集完整。 | kg N; kg compound | application and period close | complete represented plot/season | actual plot | per declared reference flow | activity records; original factor source; precursor balance; uncertainty |
-| `cp_species_route_evidence` | `p_cultivation`; `p_harvest`; `p_conditioning` | 路线及参数适用性 | 田间台账及来源评估 | 物种；品种；地理；土壤；水管理；用途；作业；参数来源；兼容性；产出 | 区分蓝莓灌木生产与蔓越莓种植床生产。记录物种、基质或土壤、酸度管理、灌溉及实际采用的淹水或干湿采收。不将蓝莓营养或灌溉假设套用于蔓越莓，也不假定每次蔓越莓采收均淹水。记录物种、品种、地点、相关土壤及叶片证据、株龄、实际作业、产量、损失及报告期。每项采用的农艺参数须保留原始或地区来源，并解释产品、气候、土壤、技术及期间兼容性。所引地区指南支持路线调查，不提供通用用量。数据缺口限制相关数据集的结论，本PCR不虚构现场实测值。 | 原生单位及明确换算 | 每路线或季节及重大变化 | 完整所代表期间 | 实际来源地块 | per declared reference flow | 农场记录；来源适用性判定；不确定性及缺失数据台账 |
+| `cp_managed_soil_nitrogen` | `p_cultivation` | direct and indirect soil emissions | nitrogen activity and method ledger | N sources and amounts; amendments; residue N and fate; area; dates; climate; soil; volatilisation; leaching; precursor; factors and units; receiving medium; upstream owner; stocks; accepted output | 按路径核对兼容氮活动，保留原始工作表和方法适用性，再归属并归一化一次。 逐条氮路径记录：本地量化、由具名兼容上游过程覆盖一次、有证据不适用或尚未解决。先选择IPCC层级及适用气候、土壤和投入类别，再选择因子；保留氮活动量、因子单位、不确定性及分子换算。NH3与NOx、硝酸盐与其他淋失物种须有依据地拆分，不把总前体氮视作单一化合物。另核对实际尿素和石灰施用的CO2，与制造及N2O区分，并记录方法、碳基准及上游归属。其他适用的土地利用、土壤碳、农药、磷、燃烧及水管理排放须采用兼容且有记录的方法；仅有四张氮排放卡不证明排放覆盖完整。实质性路径未量化时不得声明数据集完整。 | kg N; kg compound | application and period close | complete represented plot/season | actual plot | 每个声明的参考流 | 活动记录、因子原始来源、前体物质平衡及不确定性 |
+| `cp_species_route_evidence` | `p_cultivation`; `p_harvest`; `p_conditioning` | 路线及参数适用性 | 田间台账及来源评估 | 物种；品种；地理；土壤；水管理；用途；作业；参数来源；兼容性；产出 | 区分蓝莓灌木生产与蔓越莓种植床生产。记录物种、基质或土壤、酸度管理、灌溉及实际采用的淹水或干湿采收。不将蓝莓营养或灌溉假设套用于蔓越莓，也不假定每次蔓越莓采收均淹水。记录物种、品种、地点、相关土壤及叶片证据、株龄、实际作业、产量、损失及报告期。每项采用的农艺参数须保留原始或地区来源，并解释产品、气候、土壤、技术及期间兼容性。所引地区指南支持路线调查，不提供通用用量。数据缺口限制相关数据集的结论，本PCR不虚构现场实测值。 | 原生单位及明确换算 | 每路线或季节及重大变化 | 完整所代表期间 | 实际来源地块 | 每个声明的参考流 | 农场记录；来源适用性判定；不确定性及缺失数据台账 |
 ### 计算规则
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_normalize_saleable_mass` | all flow rows | 期间量 / 出口可销售果实质量。 | quantity; saleable mass | per kg saleable fruit | `iso-14040-2006` |
+| `calc_normalize_saleable_mass` | all flow rows | 期间量 / 交付点可销售果实质量。 | quantity; saleable mass | per kg saleable fruit | `iso-14040-2006` |
 | `calc_establishment_allocation` | `p_establishment` | 建园负荷 × 报告份额 / 年度可销售产量。 | burden; years; output | allocated burden | `iso-14044-2006` |
 | `calc_mass_balance` | harvest and conditioning | 在称量不确定度内核对投入、可销售产出、次品和损失。 | lot records | reconciled totals | `fao-gap-framework-2003` |
 | `calc_nutrient_basis` | fertilizer and amendments | 产品量 × 供应商养分比例，并保留两种量。 | product; declaration | product and nutrient mass | `fao-gap-framework-2003` |
@@ -564,11 +564,11 @@ sync_with: pcr.en-US.md
 ### 数据质量要求
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `dq_identity` | all rows | 声明种/品种、状态、等级、出口和路线；未解析身份阻塞审查。 | lot and supplier records |
-| `dq_completeness` | all processes | 覆盖生产周期并核对投入、产出、次品和损失。 | protocol records |
-| `dq_temporal` | all rows | 声明报告期、作物周期和多年生分摊。 | farm register |
-| `dq_measurement` | quantitative rows | 优先校准秤/表计并保留假设和不确定度。 | calibration records |
-| `dq_disclosure` | published datasets | 披露缺失数据、估算、灌溉、改良剂、次品和分配。 | quality statement |
+| `dq_identity` | all rows | 声明种/品种、状态、等级、交付点和路线；未解析身份阻塞审查。 | 批次和供应商记录 |
+| `dq_completeness` | all processes | 覆盖生产周期并核对投入、产出、次品和损失。 | 采集协议记录 |
+| `dq_temporal` | all rows | 声明报告期、作物周期和多年生分摊。 | 农场登记簿 |
+| `dq_measurement` | quantitative rows | 优先校准秤/表计并保留假设和不确定度。 | 校准记录 |
+| `dq_disclosure` | published datasets | 披露缺失数据、估算、灌溉、改良剂、次品和分配。 | 质量声明 |
 
 ### 数据采集协议
 
@@ -585,10 +585,10 @@ sync_with: pcr.en-US.md
 ## 9. 验证规则
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `validation_reference_mass` | reference flow | 参考量为 1 kg 可销售果实并匹配出口和质量基准。 | `iso-14040-2006` |
+| `validation_reference_mass` | reference flow | 参考量为 1 kg 可销售果实并匹配交付点和质量基准。 | `iso-14040-2006` |
 | `validation_mass_balance` | harvest and conditioning | 投入、可销售产出、次品和损失必须平衡，差额形成发现项。 | `fao-gap-framework-2003` |
 | `validation_nutrient_declaration` | fertilizer and amendments | 产品量和养分基准可追溯至供应商或原始记录。 | `fao-gap-framework-2003` |
-| `validation_boundary_disclosure` | all datasets | 检查起始条件、出口、纳入、递归、建园和排除项。 | `iso-14044-2006` |
+| `validation_boundary_disclosure` | all datasets | 检查起始条件、交付点、纳入、递归、建园和排除项。 | `iso-14044-2006` |
 | `validation_quality_disclosure` | all datasets | 报告时间、地域、完整性、计量、估算和分配限制。 | `iso-14040-2006` |
 | `validation_managed_soil_coverage` | nitrogen inputs, residues and emissions | 每个适用氮路径须按声明方法定量，或由具名兼容上游数据集覆盖一次。有依据的不适用应记录；缺少活动、因子、物种拆分、介质或归属仍是完整性阻断缺口。拒绝自动置零或重复直接、间接组分。 | `ipcc-managed-soils-2019` |
 | `validation_species_route_evidence` | 全部所代表过程 | 区分蓝莓灌木生产与蔓越莓种植床生产。记录物种、基质或土壤、酸度管理、灌溉及实际采用的淹水或干湿采收。不将蓝莓营养或灌溉假设套用于蔓越莓，也不假定每次蔓越莓采收均淹水。记录物种、品种、地点、相关土壤及叶片证据、株龄、实际作业、产量、损失及报告期。每项采用的农艺参数须保留原始或地区来源，并解释产品、气候、土壤、技术及期间兼容性。所引地区指南支持路线调查，不提供通用用量。数据缺口限制相关数据集的结论，本PCR不虚构现场实测值。 | `osu-blueberry-route`; `umass-cranberry-route` |
@@ -605,11 +605,11 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | dataset_role | secondary_dataset；上游链接完整时为 background_dataset |
 | downstream_use | 栽培越橘属水果的前景过程和生命周期模型构建 |
-| allowed_use | 在声明的种/系统、出口、期间和分配范围内建模 |
+| allowed_use | 在声明的种/系统、交付点、期间和分配范围内建模 |
 | excluded_use | 不得替代加工、冷冻、野生、苗木或不同系统 |
-| required_metadata | species/cultivar; geography; system; period; outlet; grade; irrigation; inputs; yield; rejects; allocation; upstream links |
+| required_metadata | 物种/品种; 地域; 生产系统; 核算期; 交付点; 等级; 灌溉; 投入; 产量; 不合格品; 分配; 上游关联 |
 | required_quality_disclosure | 完整性、代表性、计量、估算、不确定度、分配和未解析 UUID |
-| update_trigger | 系统、灌溉、投入、出口、等级、分配或原始数据发生实质变化 |
+| update_trigger | 系统、灌溉、投入、交付点、等级、分配或原始数据发生实质变化 |
 
 证据适用性：引用的一般农场记录和采后框架不提供作物特定的产量、寿命、交接截止点或 LCA 分配默认值。这些属于本 PCR 的方法选择，应按实际物种、路线和期间限定，取得兼容的农艺证据后才能声称完整。不采用通用数值筛查区间；保留实物平衡、声明参考数量及有记录的不确定性要求。
 

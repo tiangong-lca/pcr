@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品电视接收机净质量，不含分销包装 |
 | How well | 符合所声明的显示技术、可视屏幕尺寸、原生分辨率、接收器/智能功能、随附附件及功率状态测试配置 |
 | How long or cycle | 工厂门口的一次生产输出；纳入使用模块时另行声明使用寿命和使用模式 |
-| reference_flow_link | `television_final_assembly_and_test` 的输出 |
+| reference_flow_link | `finished_television_receiver` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -44,7 +44,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 显示技术及自发光/背光架构；可视对角线和屏幕面积；原生水平与垂直分辨率；电视接收/调谐器配置；智能操作系统与网络功能；受支持的功率状态曲线（开机 / 待机 / 关机 / 网络待机）；面板/模组和背光类型；电子板与电源范围；机壳/支架材料；扬声器配置；随附附件；产品净质量；包装质量与材料构成；地理区域/市场；生产期；型号族和销量加权方法 |
+| 必需限定信息 | 显示技术及自发光/背光架构; 可视对角线和屏幕面积; 原生水平与垂直分辨率; 电视接收/调谐器配置; 智能操作系统与网络功能; 受支持的功率状态曲线（开机 / 待机 / 关机 / 网络待机）; 面板/模组和背光类型; 电子板与电源范围; 机壳/支架材料; 扬声器配置; 随附附件; 产品净质量; 包装质量与材料构成; 地理区域/市场; 生产期; 型号族和销量加权方法 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
@@ -86,10 +86,10 @@ sync_with: pcr.en-US.md
 
 | process_id | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
 | --- | --- | --- | --- | --- | --- |
-| `television_final_assembly_and_test` | 电视最终装配、程序加载、测试与包装 | 必需 | 始终纳入 | 将外购零部件和材料连接到成品接收机的前景门到门过程 | 1 kg 成品电视接收机净质量 |
-| `distribution` | 分销至市场 | 条件性 | 声明研究延伸至工厂门口之后时纳入 | 运输与仓储模块 | 每 1 kg 接收机净质量，加上单独记录的包装 |
-| `use` | 电视使用 | 条件性 | 研究纳入消费者使用时纳入 | 按已测运行状态和声明占空时间计算用电 | 每个声明使用寿命和市场使用模式 |
-| `end_of_life` | 寿命终结处理 | 条件性 | 研究纳入处置/回收时纳入 | 收集、拆解、再循环、回收和处置模块 | 每 1 kg 接收机净质量，包装单独处理 |
+| `television_final_assembly_and_test` | 电视最终装配、程序加载、测试与包装 | `required` | 始终纳入 | 将外购零部件和材料连接到成品接收机的前景门到门过程 | 1 kg 成品电视接收机净质量 |
+| `distribution` | 分销至市场 | `conditional` | 声明研究延伸至工厂门口之后时纳入 | 运输与仓储模块 | 每 1 kg 接收机净质量，加上单独记录的包装 |
+| `use` | 电视使用 | `conditional` | 研究纳入消费者使用时纳入 | 按已测运行状态和声明占空时间计算用电 | 每个声明使用寿命和市场使用模式 |
+| `end_of_life` | 寿命终结处理 | `conditional` | 研究纳入处置/回收时纳入 | 收集、拆解、再循环、回收和处置模块 | 每 1 kg 接收机净质量，包装单独处理 |
 
 ### 过程：电视最终装配、程序加载、测试与包装（`television_final_assembly_and_test`）
 
@@ -106,8 +106,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按合格电视输出分配的供应商 BOM 或收货质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
 - 来源：`epd-international-pcr-2024-06`; `us-epa-display-lca-vol1-ch1`
@@ -121,8 +121,8 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商 BOM 质量；避免重复计算已包含在显示模组内的部件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
 - 来源：`eu-2019-2021-electronic-displays`; `us-epa-display-lca-vol1-ch1`
@@ -136,8 +136,8 @@ sync_with: pcr.en-US.md
 - 数量规则：每单位合格输出的供应商 BOM 或经核验的拆解质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
 - 来源：`epd-international-pcr-2024-06`; `us-epa-display-lca-vol1-ch1`
@@ -151,8 +151,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按组件和材料牌号的 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
 - 来源：`eu-2019-2021-electronic-displays`; `us-epa-display-lca-vol1-ch1`
@@ -166,8 +166,8 @@ sync_with: pcr.en-US.md
 - 数量规则：每单位合格输出的供应商 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
 - 来源：`eu-2019-2021-electronic-displays`; `epd-international-pcr-2024-06`
@@ -181,8 +181,8 @@ sync_with: pcr.en-US.md
 - 数量规则：每单位已包装合格输出的包装 BOM 和收货记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom_mass`
 - 来源：`epd-international-pcr-2024-06`
@@ -196,8 +196,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按库存变化和制造废物调整的采购/领料记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
 - 来源：`epd-international-pcr-2024-06`
@@ -211,8 +211,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用有文件支持的细分或分配方法将计量用电分配给合格产量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_energy`
 - 来源：`epd-international-pcr-2024-06`
@@ -226,8 +226,8 @@ sync_with: pcr.en-US.md
 - 数量规则：测试仪/产品的计量需求，或经验证功率乘以记录的测试时长
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_test_energy`
 - 来源：`epd-international-pcr-2024-06`
@@ -246,11 +246,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：电视接收机，不论是否有无线电广播接收机或录音、录像、重放装置 `7ee7acef-9633-4d5f-9b53-20641c3b9b65`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：合格接收机输出净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_product_mass`
 - 来源：
@@ -266,8 +266,8 @@ sync_with: pcr.en-US.md
 - 数量规则：与生产相核对的实测废物外运和内部废料记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品电视接收机净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_waste`
 - 来源：`epd-international-pcr-2024-06`
@@ -289,18 +289,18 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom_mass` | `television_final_assembly_and_test` | 显示模组、背光、电子组件、机壳/支架/五金件、扬声器、附件和辅助材料 | BOM、供应商规格、收货记录、经核验的拆解 | 部件号；供应商；数量；单位质量；材料；显示技术；包含的子组件；生效日期 | 导出每个纳入型号族的已发布 BOM，依据供应商或收货数据核验高质量和关键电子/显示组件，并核对替换件 | kg | 每次 BOM 修订且至少每年一次 | 有代表性的生产期，通常连续 12 个月 | 每个纳入的最终装配场址和供应商配置 | 按产量或销量加权所纳入型号族；保留型号级记录，避免无权重平均 | 已批准 BOM；供应商声明；收货测量；质量核对 |
-| `cp_packaging_bom_mass` | `television_final_assembly_and_test` | 按材料和组件划分的包装 | 包装规格、收货和复用记录 | 组件；材料；单位质量；每产品件数；有证据时的再生含量；复用次数；损耗率 | 称量各包装组件或获取供应商质量并与包装产品数量核对；记录可复用包装周转 | kg | 每次包装修订且至少每年一次 | 与产品输出相同的时期 | 每个包装配置和场址 | 按产量或销量加权配置；按有证据的循环次数分配可复用包装 | 包装图纸/BOM；称量记录；供应商规格；复用日志 |
-| `cp_assembly_energy` | `television_final_assembly_and_test` | 装配和设施用电 | 结算级或经校准电表、带分表分配的账单 | 表头/表尾；kWh；生产线/场址；产品；输出质量；停机时间；分配驱动因素；电力供应商/结构 | 优先采用生产线/工序分表；否则核对场址账单，并按所声明规则排除或分配无关作业 | kWh | 每月或更高频率 | 至少连续 12 个有代表性的月份 | 每个纳入装配场址 | 汇总期间用电，并在有文件支持的分配后除以合格净输出 | 电表校准；账单；生产日志；核对记录 |
-| `cp_product_test_energy` | `television_final_assembly_and_test` | 老化和放行测试用电 | 测试工位电表或经验证的功率—时间记录 | 测试类型；功率；时长；配置；测试台数；重测 | 测量有代表性的测试工位，或用经验证的配置特定功率乘以记录时长；一致纳入重测和不合格品 | kWh | 连续日志或每配置有代表性的测量活动 | 与产品输出相同的时期 | 每条测试路线 | 汇总合格产品的测试用电及一致分配的不合格输出用电，再按净输出归一化 | 电表记录；测试日志；抽样计划；仪器校准 |
+| `cp_component_bom_mass` | `television_final_assembly_and_test` | 显示模组、背光、电子组件、机壳/支架/五金件、扬声器、附件和辅助材料 | BOM、供应商规格、收货记录、经核验的拆解 | 部件号；供应商；数量；单位质量；材料；显示技术；包含的子组件；生效日期 | 导出每个纳入型号族的已发布 BOM，依据供应商或收货数据核验高质量和关键电子/显示组件，并核对替换件。汇总时，按产量或销量加权所纳入型号族；保留型号级记录，避免无权重平均。 | kg | 每次 BOM 修订且至少每年一次 | 有代表性的生产期，通常连续 12 个月 | 每个纳入的最终装配场址和供应商配置 | 每 1 kg 参考流 | 已批准 BOM；供应商声明；收货测量；质量核对 |
+| `cp_packaging_bom_mass` | `television_final_assembly_and_test` | 按材料和组件划分的包装 | 包装规格、收货和复用记录 | 组件；材料；单位质量；每产品件数；有证据时的再生含量；复用次数；损耗率 | 称量各包装组件或获取供应商质量并与包装产品数量核对；记录可复用包装周转。汇总时，按产量或销量加权配置；按有证据的循环次数分配可复用包装。 | kg | 每次包装修订且至少每年一次 | 与产品输出相同的时期 | 每个包装配置和场址 | 每 1 kg 参考流 | 包装图纸/BOM；称量记录；供应商规格；复用日志 |
+| `cp_assembly_energy` | `television_final_assembly_and_test` | 装配和设施用电 | 结算级或经校准电表、带分表分配的账单 | 表头/表尾；kWh；生产线/场址；产品；输出质量；停机时间；分配驱动因素；电力供应商/结构 | 优先采用生产线/工序分表；否则核对场址账单，并按所声明规则排除或分配无关作业。汇总期间用电，并在有文件支持的分配后除以合格净输出。 | kWh | 每月或更高频率 | 至少连续 12 个有代表性的月份 | 每个纳入装配场址 | 每 1 kg 参考流 | 电表校准；账单；生产日志；核对记录 |
+| `cp_product_test_energy` | `television_final_assembly_and_test` | 老化和放行测试用电 | 测试工位电表或经验证的功率—时间记录 | 测试类型；功率；时长；配置；测试台数；重测 | 测量有代表性的测试工位，或用经验证的配置特定功率乘以记录时长；一致纳入重测和不合格品。汇总合格产品的测试用电及一致分配的不合格输出用电，再按净输出归一化。 | kWh | 连续日志或每配置有代表性的测量活动 | 与产品输出相同的时期 | 每条测试路线 | 每 1 kg 参考流 | 电表记录；测试日志；抽样计划；仪器校准 |
 | `cp_finished_product_mass` | `television_final_assembly_and_test` | 合格接收机净输出 | 生产放行和经校准秤记录 | 型号；台数；单位净质量；随附附件；排除包装；日期；场址 | 称量有代表性的成品，并将台数与已放行产量核对 | kg | 每次型号引入/变更及每月产量 | 与清单投入相同的时期 | 每个纳入场址和型号族 | 汇总合格净输出质量；按产量或销量进行类别聚合 | 秤校准；放行记录；输出核对 |
-| `cp_manufacturing_waste` | `television_final_assembly_and_test` | 按材料和路线划分的废料与不合格组件 | 废物外运、回收商凭证、内部废料台账 | 材料；质量；危险属性；来源；处理路线；回收量；日期 | 将外运和内部再用废物与库存变化及生产不合格品核对；保留处理路线 | kg | 每月或更高频率 | 与产品输出相同的时期 | 每个纳入场址 | 按材料和处理路线汇总；未经分配披露不得与投入净额抵销 | 地磅单；回收商凭证；废料台账；平衡检查 |
+| `cp_manufacturing_waste` | `television_final_assembly_and_test` | 按材料和路线划分的废料与不合格组件 | 废物外运、回收商凭证、内部废料台账 | 材料；质量；危险属性；来源；处理路线；回收量；日期 | 将外运和内部再用废物与库存变化及生产不合格品核对；保留处理路线。汇总时，按材料和处理路线汇总；未经分配披露不得与投入净额抵销。 | kg | 每月或更高频率 | 与产品输出相同的时期 | 每个纳入场址 | 每 1 kg 参考流 | 地磅单；回收商凭证；废料台账；平衡检查 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_to_reference_mass` | 所有制造交换 | 将分配给合格生产的交换总量除以相同场址和时期的成品接收机净输出质量。 | 已分配交换；合格台数；型号净质量 | 每 1 kg 成品接收机净质量的交换 | `epd-international-pcr-2024-06` |
+| `normalize_to_reference_mass` | 所有制造交换 | 将分配给合格生产的交换总量除以相同场址和时期的成品接收机净输出质量。以计入分销包装前的合格接收机净质量为分母。保留各型号数据，仅在合并型号时按声明的规则加权。已按每 kg 成品接收机报告的交换量不重复归一化。 | 已分配交换；合格台数；型号净质量 | 每 1 kg 成品接收机净质量的交换 | `epd-international-pcr-2024-06` |
 | `screen_area` | 可视显示区域 | 用实测有效水平宽度乘以有效垂直高度计算可视屏幕面积，转换为 m2 并保留尺寸。非矩形有效区域采用有文件支持的有效面积几何方法。 | 有效宽度；有效高度；几何形状 | m2 可视屏幕面积 | `eu-2019-2021-electronic-displays`; `energy-star-tv-9-1` |
 | `component_mass_reconciliation` | 产品 BOM | 汇总产品零部件质量并排除分销包装，与实测成品净质量比较。调查并披露残余质量，不得强行使用无法解释的平衡项。 | 零部件质量；产品净质量 | 经核对的 BOM 和残差 | `epd-international-pcr-2024-06` |
 | `packaging_intensity` | 包装 | 在应用有证据的复用次数后汇总包装组件质量，并除以成品净输出质量；单独报告各材料总量。 | 包装组件质量；台数；复用次数；输出质量 | 按材料划分的 kg 包装/kg 接收机净质量 | `epd-international-pcr-2024-06` |

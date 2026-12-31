@@ -1,7 +1,7 @@
 ---
 pcr_id: pcr.other-transportable-goods-except-metal-products-machinery-and-equipment.products-of-wood-cork-straw-and-plaiting-materials.veneered-panels-and-similar-laminated-wood-with-at-least-one-outer-ply-of-non-coniferou-3a167710
 language: zh-CN
-translation_status: reviewed
+translation_status: aligned
 status: candidate
 sync_with: pcr.en-US.md
 ---
@@ -43,7 +43,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 工厂及期间；芯材树种；每张单板植物学树种及采伐来源；五层及纹理轴；干料含水率；外购 PVAc 及 UF 组成；尺寸；最终含水率及测法；净验收质量；唯一首次验收批群；等级／胶合试验；供电电压及供应方；净热界面；存量／负荷历史；包装／处理范围 |
+| 必需限定信息 | 工厂及期间; 芯材树种; 每张单板植物学树种及采伐来源; 五层及纹理轴; 干料含水率; 外购 PVAc 及 UF 组成; 尺寸; 最终含水率及测法; 净验收质量; 唯一首次验收批群; 等级／胶合试验; 供电电压及供应方; 净热界面; 存量／负荷历史; 包装／处理范围 |
 
 每项限定信息均须在数据包中明确。参考 UUID 是更宽的本地产品身份，不能证明较窄构造或供应者。其真实类型为 Product flow，支持 Mass／kg，分类为 3142／31423。备注重复官方交错单板措辞；原生 3142／31423 标签不是分类裁决。官方 31413 说明也包含细木工板及其他中央芯材料，11 月 10 日的暂缓记录保留了该反证。后续限定范围裁定结合联合国统计司部门扩展的独立证据，见 docs/adr/2026-11-21-accept-cpc-31423-retained-birch-faced-strip-core-blockboard.md。实木条芯不自动排除 31413，也不据此改归 31413。来源：un-cpc-3-2025；un-cpc-31413-2025。仅在四张单板加实木条芯、两面植物学身份、实际胶及状态均证明且供应者兼容时使用；无可用匹配保持缺口。标题相似或该定位符均不建立映射接受。
 
