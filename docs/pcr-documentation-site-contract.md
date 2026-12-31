@@ -1,6 +1,6 @@
 ---
 lastReviewedAt: 2026-12-31
-lastReviewedNote: "Synced documentation-site worker/batch/heap ceilings (1..12 workers; self-hosted PCR_DOCS_GENERATE_WORKERS=6, PCR_SOURCE_VERIFY_WORKERS=6, PCR_NEXT_CPUS=4), LAN handoff GET telemetry fields (sha256/run_id/run_attempt), and verified 6 GB RSS guard unchanged."
+lastReviewedNote: "Synced documentation-site worker/batch/heap ceilings (1..12 workers; self-hosted PCR_DOCS_GENERATE_WORKERS=6, PCR_SOURCE_VERIFY_WORKERS=4, PCR_NEXT_CPUS=4), LAN handoff GET telemetry fields (sha256/run_id/run_attempt), and verified 6 GB RSS guard unchanged."
 lastReviewedCommit: 0b5e8ea0e79d394c3c140abc20f21cbdb76d4677
 title: Generated PCR Documentation Site Contract
 docType: contract
@@ -487,11 +487,11 @@ uses a 2-worker pool (`search-layout-pool.ts` / `search-layout-worker.ts`, `--ma
 after generation workers exit for parallel per-language FlexSearch/Brotli search-pack planning, applying
 bounded per-worker heap limits (`--max-old-space-size=640` for 6 or more generation workers, `768` for
 4–5, `1024` for 3, `1536` for 2) while preserving byte-for-byte identical outputs to serial mode. It
-also sets `PCR_SOURCE_VERIFY_WORKERS=4` on hosted runners and `6` on self-hosted runners (supported
-values `1` through `12`) for verification of independent source documents and, after source-worker
-shutdown, per-page exported HTML verification (`verify-page-pool.ts` / `verify-page-worker.ts`, bounded
-at `--max-old-space-size=512` for 6 or more workers and `1024` for 3–5 workers), alongside
-`PCR_NEXT_CPUS=4` on self-hosted (`2` on hosted). Each admitted document and exported
+also sets `PCR_SOURCE_VERIFY_WORKERS=4` (supported values `1` through `12`; keeping >1 GB RSS
+headroom under the 6 GB guard on 2,877+ PCRs) for verification of independent source documents and,
+after source-worker shutdown, per-page exported HTML verification (`verify-page-pool.ts` /
+`verify-page-worker.ts`, bounded at `--max-old-space-size=512` for 6 or more workers and `1024` for
+3–5 workers), alongside `PCR_NEXT_CPUS=4` on self-hosted (`2` on hosted). Each admitted document and exported
 page still undergoes the complete Markdown inventory, rendered-block, link, source-marker, structured-rule,
 and ordering checks. Worker Node child processes inherit the build environment and the existing 6 GB
 process-tree RSS check includes the parent and all active children. Both verifiers wait for all assigned
