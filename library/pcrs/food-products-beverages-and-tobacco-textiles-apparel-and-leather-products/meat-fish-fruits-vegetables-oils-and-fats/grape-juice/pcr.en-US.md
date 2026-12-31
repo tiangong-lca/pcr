@@ -35,11 +35,11 @@ Product identity, composition, permitted processing, preservation, and safety co
 | How much | 1 kg net grape juice, excluding packaging mass |
 | How well | Conforming released product with declared route, soluble-solids basis, clear/cloudy state, preservation method, packaging format and storage condition |
 | How long or cycle | One production and release cycle ending at the factory gate; no service duration is assigned to the beverage |
-| reference_flow_link | `rf_grape_juice` |
+| reference_flow_link | `released_grape_juice_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net as-received grape juice at the factory gate |
+| Reference amount | 1 |
 | Reference product flow | Grape juice `d030caf4-ad0f-4371-8e04-b15ce67cc4fb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Product identity, composition, permitted processing, preservation, and safety co
 | Required qualifiers | directly expressed or from concentrate; fraction from concentrate if blended; clear or cloudy; grape species or declared product specification; soluble-solids or concentration basis; preservation method; packaging format; ambient, chilled or frozen state; factory location; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `rf_grape_juice`
+
+Quantity basis — 1 kg net as-received grape juice at the factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +113,7 @@ Record accepted and rejected grape lots at the facility gate, including origin, 
 - Amount rule: measured as-received grape mass allocated to conforming grape-juice production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -132,7 +136,7 @@ Record metered water used for grape washing and preparation separately from sani
 - Amount rule: measured water supplied to grape preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -155,7 +159,7 @@ Record metered or sub-metered electricity for receiving, conveying, washing, sor
 - Amount rule: measured electricity attributable to grape preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -185,13 +189,15 @@ Record direct resource withdrawals only when they cross from the environment; pu
 
 Measure the mass transferred after sorting and preparation and retain the link to the receiving lot.
 
+Source basis — per kg accepted grapes or per 1 kg released net grape juice, with basis declared.
+
 - Selected flow: Prepared grapes for extraction (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted grapes or per 1 kg released net grape juice, with basis declared
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources:
@@ -207,7 +213,7 @@ Record rejected grapes, stems, leaves and foreign material by destination and by
 - Amount rule: measured mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_wastewater_records`
@@ -230,7 +236,7 @@ Measure wastewater sent to on-site treatment, sewer, off-site treatment or anoth
 - Amount rule: measured or calculated discharge mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_wastewater_records`
@@ -258,13 +264,15 @@ Record direct emissions only when measured or calculated for this step and not a
 
 Link the measured prepared-grape transfer from the preceding process and preserve lot identity.
 
+Source basis — per kg extracted juice intermediate.
+
 - Selected flow: Prepared grapes for extraction (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass entering extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg extracted juice intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources: `codex-cxs-247-2005`
@@ -278,7 +286,7 @@ Record water by use and do not merge it with water used for concentrate reconsti
 - Amount rule: measured water supplied to extraction and conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -301,7 +309,7 @@ Record each enzyme, clarifying, filtration, stabilization or other aid actually 
 - Amount rule: measured as-used mass of each processing aid
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -324,7 +332,7 @@ Record electricity for pressing, pumping, settling, separation, filtration and s
 - Amount rule: measured electricity attributable to extraction and conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -354,13 +362,15 @@ Record direct resource withdrawals only when they cross from the environment.
 
 Measure intermediate juice mass and concentration after the declared extraction and conditioning steps.
 
+Source basis — per extraction batch and per 1 kg released net grape juice.
+
 - Selected flow: Grape juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured intermediate mass with separately recorded soluble-solids or concentration result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per extraction batch and per 1 kg released net grape juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources: `codex-cxs-247-2005`
@@ -376,7 +386,7 @@ Record each stream by measured wet or dry mass, moisture basis, composition cate
 - Amount rule: measured mass by stream, state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_wastewater_records`
@@ -399,7 +409,7 @@ Record wastewater by treatment destination and avoid double counting water retai
 - Amount rule: measured or water-balance-derived discharge mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residue_wastewater_records`
@@ -427,13 +437,15 @@ Record only direct releases not already represented through a waste or wastewate
 
 Record feed mass and concentration immediately before concentration.
 
+Source basis — per kg concentrate produced.
+
 - Selected flow: Grape juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured feed mass with measured soluble-solids or concentration result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg concentrate produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources: `codex-cxs-247-2005`
@@ -447,7 +459,7 @@ Record metered steam, fuel or heat by carrier and preserve the carrier-specific 
 - Amount rule: measured carrier use or calculated delivered heat from metered carrier records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -477,13 +489,15 @@ Record direct fuel combustion emissions only when combustion occurs inside the f
 
 Measure concentrate mass and final concentration; record recovered aroma or components separately where relevant.
 
+Source basis — per concentration batch and per 1 kg released net grape juice.
+
 - Selected flow: Grape-juice concentrate (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured concentrate mass with measured concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per concentration batch and per 1 kg released net grape juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources: `codex-cxs-247-2005`; `eu-directive-2001-112-ec`
@@ -499,7 +513,7 @@ Record recovered condensate, discharged condensate and uncollected water loss se
 - Amount rule: measured condensate plus mass-balance-derived uncollected water loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_batch_records`
@@ -532,7 +546,7 @@ Record supplier, origin, mass, concentration and linked upstream dataset for eac
 - Amount rule: measured concentrate mass used in each reconstitution batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -555,7 +569,7 @@ Record water mass and the applicable chemical, microbiological and organoleptic 
 - Amount rule: measured batch water added for reconstitution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -585,13 +599,15 @@ No routine elementary input is expected; disclose direct resource withdrawal if 
 
 Measure output mass and verify the route-specific product specification without assuming a fixed formulation across concentrate lots.
 
+Source basis — per reconstitution batch.
+
 - Selected flow: Reconstituted grape juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculated batch mass reconciled to measured transfer mass and concentration result
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reconstitution batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources: `codex-cxs-247-2005`; `eu-directive-2001-112-ec`
@@ -607,7 +623,7 @@ Record spills, line losses, cleaning wastewater and off-spec batches by destinat
 - Amount rule: measured or mass-balance-derived loss by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residue_wastewater_records`
@@ -635,13 +651,15 @@ Record only direct releases not represented through waste treatment.
 
 Record the mass, route, concentration, clear/cloudy state and transfer source of juice entering the final preservation and filling system.
 
+Source basis — per filling batch.
+
 - Selected flow: Grape juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per filling batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_batch_records`
 - Sources: `codex-cxs-247-2005`
@@ -655,7 +673,7 @@ Record electricity and each thermal carrier separately for pasteurization or oth
 - Amount rule: measured carrier-specific use attributable to preservation and filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -678,7 +696,7 @@ Record primary, secondary and transport packaging by material, component and act
 - Amount rule: measured or bill-of-material mass by packaging material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -701,7 +719,7 @@ Record cleaning water and each cleaning or sanitation chemical separately; do no
 - Amount rule: measured as-used material mass allocated by documented cleaning campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -731,12 +749,14 @@ Record direct fuel combustion or refrigerant releases only where they occur insi
 
 This is the reference product. Record accepted net product mass after all in-scope losses and keep packaging mass separate.
 
+Output measurement — exactly 1 kg net released grape juice after normalization.
+
 - Selected flow: Grape juice `d030caf4-ad0f-4371-8e04-b15ce67cc4fb`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net released grape juice after normalization
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -753,7 +773,7 @@ Record off-spec product, spills, start-up or changeover losses, packaging scrap 
 - Amount rule: measured or reconciled mass by stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net grape juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_wastewater_records`
@@ -781,13 +801,15 @@ Record direct emissions only when they cross the environment boundary and are no
 
 Record product mass, packaging configuration, storage temperature class and storage duration before factory-gate dispatch.
 
+Source basis — per 1 kg grape juice dispatched.
+
 - Selected flow: Grape juice `d030caf4-ad0f-4371-8e04-b15ce67cc4fb`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net product entering storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg grape juice dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
 - Sources:
@@ -796,12 +818,14 @@ Record product mass, packaging configuration, storage temperature class and stor
 
 Record metered or allocated electricity for chilled or frozen storage and material-handling equipment before dispatch.
 
+Source basis — per 1 kg grape juice dispatched.
+
 - Selected flow: Electricity supplied at facility gate (Tiangong UUID unresolved)
 - Flow property / unit: Energy / kWh (Tiangong flow-property UUID unresolved)
 - Amount rule: measured electricity multiplied by documented storage allocation share
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg grape juice dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -836,7 +860,7 @@ Record accepted net mass leaving storage and any storage loss before the declare
 - Amount rule: measured dispatch mass normalized to 1 kg reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -866,13 +890,13 @@ Record direct releases only when supported by foreground evidence.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch_records` | `grape_receipt_preparation`; `juice_extraction_conditioning`; `juice_reconstitution`; `preservation_filling` | Grapes, concentrate, processing aids and cleaning materials | Weighbridge, receiving, formulation, stock issue and lot records | material identity; supplier; lot; origin; route; gross/tare/net mass; concentration; moisture or active basis; timestamp; batch | Calibrated scale or verified inventory issue reconciled to production batch | kg and declared concentration basis | Each lot or batch | Entire representative production period | Each foreground facility and outsourced operation included in scope | Sum net material by batch and route; subtract documented returns; normalize to released net product mass | Scale calibration; supplier certificate where relevant; lot traceability; reconciliation sign-off |
-| `cp_water_records` | all applicable processes | Ingredient, reconstitution, process, cleaning and utility water | Meter, batch formulation and quality-test records | meter start/end; water use; batch; source; treatment; quality result; timestamp | Calibrated meter preferred; batch tank or engineering calculation only when documented | kg or m3 with measured density/conversion | Each batch or meter interval | Entire representative production period | Each facility; separate major use and reconstitution water | Convert to mass with documented density when needed; allocate shared use by a recorded causal driver | Meter calibration; water-quality result; completeness reconciliation |
-| `cp_energy_records` | all applicable processes | Electricity, fuels, steam, heat, cooling and compressed utilities | Meter, sub-meter, invoice and equipment-log records | carrier; meter start/end; quantity; unit; heating-value basis; batch or period; equipment; allocation driver | Direct metering preferred; documented allocation from facility meter where sub-metering is unavailable | carrier unit, kWh or MJ | Continuous, batch or billing interval | Entire representative production period including seasonal operation | Each facility and in-scope utility system | Preserve carriers; subtract unrelated loads; allocate shared utilities by metered time, mass throughput or documented engineering driver | Meter calibration; invoice reconciliation; conversion-factor source; allocation review |
-| `cp_intermediate_batch_records` | `grape_receipt_preparation`; `juice_extraction_conditioning`; `juice_concentration`; `juice_reconstitution`; `preservation_filling` | Prepared grapes, juice, concentrate, condensate and transfers | Batch sheet, tank level, scale, flow meter and laboratory records | batch; input/output mass or volume; density; soluble solids or concentration; route; tank; timestamp; recovered components | Calibrated mass or flow measurement linked to representative sampling | kg plus declared analytical unit | Each batch and transfer | Entire representative production period | Each relevant process line | Reconcile transfers and calculate route-specific yields from measured states | Calibration; sampling method; laboratory QA; batch sign-off |
-| `cp_residue_wastewater_records` | all applicable processes | Rejects, pomace, lees, off-spec product, packaging scrap, wastewater and treatment outputs | Scale, container, manifest, meter, treatment and destination records | stream; mass or volume; density; moisture; composition; destination; waste/co-product status; date; batch | Direct weighing or metering; documented water balance only for unmetered wastewater | kg or m3 with conversion | Each shipment, batch or meter interval | Entire representative production period | Each facility and destination | Aggregate separately by stream, state and destination; do not net co-products against inputs | Scale/meter calibration; transfer document; treatment record; destination confirmation |
-| `cp_packaging_release_records` | `preservation_filling` | Packaging and released product | Packaging bill of materials, filling counter, net-content, scale, QA release and rejection records | SKU; packaging component; material; component mass; units filled; net content; accepted/rejected quantity; batch; release status | Verified bill of materials plus calibrated net-mass and line-count records | kg and item count | Each SKU and batch | Entire representative production period | Each filling line and product configuration | Convert counts to mass by verified component mass; normalize accepted net juice separately from packaging | Scale calibration; bill-of-material revision; release certificate; reconciliation |
-| `cp_storage_dispatch_records` | `finished_storage` | Stored product, storage energy, loss and dispatch | Warehouse inventory, temperature, time, meter and dispatch records | batch; mass; entry/exit time; temperature class; meter quantity; loss; destination | Inventory transaction linked to monitored storage condition and meter period | kg, h or day, temperature and kWh | Each lot and meter interval | Entire in-scope storage period | Each ambient, chilled or frozen zone | Allocate energy by occupied mass-time or another documented causal driver; reconcile entry, dispatch and loss | Temperature log; meter evidence; inventory reconciliation; dispatch record |
+| `cp_material_batch_records` | `grape_receipt_preparation`; `juice_extraction_conditioning`; `juice_reconstitution`; `preservation_filling` | Grapes, concentrate, processing aids and cleaning materials | Weighbridge, receiving, formulation, stock issue and lot records | material identity; supplier; lot; origin; route; gross/tare/net mass; concentration; moisture or active basis; timestamp; batch | Calibrated scale or verified inventory issue reconciled to production batch. Sum net material by batch and route; subtract documented returns; normalize to released net product mass | kg and declared concentration basis | Each lot or batch | Entire representative production period | Each foreground facility and outsourced operation included in scope | per 1 kg reference flow | Scale calibration; supplier certificate where relevant; lot traceability; reconciliation sign-off |
+| `cp_water_records` | all applicable processes | Ingredient, reconstitution, process, cleaning and utility water | Meter, batch formulation and quality-test records | meter start/end; water use; batch; source; treatment; quality result; timestamp | Calibrated meter preferred; batch tank or engineering calculation only when documented. Convert to mass with documented density when needed; allocate shared use by a recorded causal driver | kg or m3 with measured density/conversion | Each batch or meter interval | Entire representative production period | Each facility; separate major use and reconstitution water | per 1 kg reference flow | Meter calibration; water-quality result; completeness reconciliation |
+| `cp_energy_records` | all applicable processes | Electricity, fuels, steam, heat, cooling and compressed utilities | Meter, sub-meter, invoice and equipment-log records | carrier; meter start/end; quantity; unit; heating-value basis; batch or period; equipment; allocation driver | Direct metering preferred; documented allocation from facility meter where sub-metering is unavailable. Preserve carriers; subtract unrelated loads; allocate shared utilities by metered time, mass throughput or documented engineering driver | carrier unit, kWh or MJ | Continuous, batch or billing interval | Entire representative production period including seasonal operation | Each facility and in-scope utility system | per 1 kg reference flow | Meter calibration; invoice reconciliation; conversion-factor source; allocation review |
+| `cp_intermediate_batch_records` | `grape_receipt_preparation`; `juice_extraction_conditioning`; `juice_concentration`; `juice_reconstitution`; `preservation_filling` | Prepared grapes, juice, concentrate, condensate and transfers | Batch sheet, tank level, scale, flow meter and laboratory records | batch; input/output mass or volume; density; soluble solids or concentration; route; tank; timestamp; recovered components | Calibrated mass or flow measurement linked to representative sampling. Reconcile transfers and calculate route-specific yields from measured states | kg plus declared analytical unit | Each batch and transfer | Entire representative production period | Each relevant process line | per 1 kg reference flow | Calibration; sampling method; laboratory QA; batch sign-off |
+| `cp_residue_wastewater_records` | all applicable processes | Rejects, pomace, lees, off-spec product, packaging scrap, wastewater and treatment outputs | Scale, container, manifest, meter, treatment and destination records | stream; mass or volume; density; moisture; composition; destination; waste/co-product status; date; batch | Direct weighing or metering; documented water balance only for unmetered wastewater. Aggregate separately by stream, state and destination; do not net co-products against inputs | kg or m3 with conversion | Each shipment, batch or meter interval | Entire representative production period | Each facility and destination | per 1 kg reference flow | Scale/meter calibration; transfer document; treatment record; destination confirmation |
+| `cp_packaging_release_records` | `preservation_filling` | Packaging and released product | Packaging bill of materials, filling counter, net-content, scale, QA release and rejection records | SKU; packaging component; material; component mass; units filled; net content; accepted/rejected quantity; batch; release status | Verified bill of materials plus calibrated net-mass and line-count records. Convert counts to mass by verified component mass; normalize accepted net juice separately from packaging | kg and item count | Each SKU and batch | Entire representative production period | Each filling line and product configuration | per 1 kg reference flow | Scale calibration; bill-of-material revision; release certificate; reconciliation |
+| `cp_storage_dispatch_records` | `finished_storage` | Stored product, storage energy, loss and dispatch | Warehouse inventory, temperature, time, meter and dispatch records | batch; mass; entry/exit time; temperature class; meter quantity; loss; destination | Inventory transaction linked to monitored storage condition and meter period. Allocate energy by occupied mass-time or another documented causal driver; reconcile entry, dispatch and loss | kg, h or day, temperature and kWh | Each lot and meter interval | Entire in-scope storage period | Each ambient, chilled or frozen zone | per 1 kg reference flow | Temperature log; meter evidence; inventory reconciliation; dispatch record |
 
 ### Calculation Rules
 
@@ -886,6 +910,7 @@ Record direct releases only when supported by foreground evidence.
 | `calc_route_weighted_result` | Multi-route dataset | total normalized inventory = sum(route normalized inventory × route released-mass share) | route inventories; released product mass by route | production-weighted dataset inventory | `iso-14044-2006` |
 | `calc_packaging_mass` | Packaging | packaging mass = verified component mass × accepted packed units, reconciled to issued and scrapped packaging | component mass; accepted units; issued material; scrap | packaging mass per kg net juice |  |
 | `calc_storage_energy` | In-scope storage | storage energy allocated to product = metered zone energy × documented product mass-time share | zone meter; product mass; residence time; total occupied mass-time | storage electricity per kg dispatched product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

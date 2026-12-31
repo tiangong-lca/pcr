@@ -37,11 +37,11 @@ Excluded are seamless or welded tubes and hollow profiles not meeting the hollow
 | How much | 1 kg net mass of unpackaged conforming product at the manufacturing plant gate |
 | How well | Meets the declared steel grade, cross-section, external and internal dimensions, heat-treatment state, straightness, length, surface condition, and inspection requirements |
 | How long or cycle | One production lot through release at the plant gate; no use-life service is included |
-| reference_flow_link | `reference_hollow_drill_steel` in process `hollow_drill_steel_manufacturing` |
+| reference_flow_link | `reference_hollow_drill_steel` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Hollow drill bars and rods, of steel `f809f600-17ff-48b3-85da-01f93dbede3c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Excluded are seamless or welded tubes and hollow profiles not meeting the hollow
 | Required qualifiers | steel grade and alloy status; semi-finished feedstock form; forming route; cross-section shape; greatest external dimension; greatest internal dimension; finished length; heat-treatment state; surface condition or coating; inspection or conformity specification; plant geography; production period; packaging exclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `reference_hollow_drill_steel` in process `hollow_drill_steel_manufacturing`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record this exchange only for the alloy-steel route. It is the measured mass of 
 - Amount rule: Sum accepted alloy-steel feedstock mass charged to the production lot and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -117,7 +119,7 @@ Record this exchange only for the non-alloy-steel route. It is one concrete soli
 - Amount rule: Sum accepted non-alloy-steel feedstock mass charged to the production lot and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -132,7 +134,7 @@ Record the purchased alternating-current electricity crossing the plant boundary
 - Amount rule: Sum allocated meter readings for the included operations, convert to MJ where required, and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_balance`
@@ -147,7 +149,7 @@ Record gaseous natural gas only when it is purchased and consumed in included re
 - Amount rule: Sum corrected meter volume attributable to the lot and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_balance`
@@ -162,7 +164,7 @@ Record purchased industrial oxygen only when oxy-fuel or oxygen-enriched combust
 - Amount rule: Sum corrected purchased oxygen meter volume attributable to the lot and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_balance`
@@ -177,7 +179,7 @@ Record make-up process water crossing the product boundary for descaling, coolin
 - Amount rule: Sum make-up process-water mass entering the included system, exclude internal recirculation, and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -199,12 +201,14 @@ No elementary input is prescribed. Water and oxygen supplied as purchased produc
 
 This is the accepted unpackaged output that carries the reference flow. Rejected pieces remain in the scrap row and are not included in reference-product mass.
 
+Output measurement — Set the normalized accepted product output to 1 kg after reconciling measured lot mass.
+
 - Selected flow: Hollow drill bars and rods, of steel `f809f600-17ff-48b3-85da-01f93dbede3c`
 - Flow property / unit: Mass / kg
-- Amount rule: Set the normalized accepted product output to 1 kg after reconciling measured lot mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -221,7 +225,7 @@ Record offcuts, cropped ends, and rejected steel pieces leaving the foreground p
 - Amount rule: Sum measured outgoing post-industrial steel-scrap mass and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -236,7 +240,7 @@ Record oxide scale collected from reheating, descaling, hot forming, cooling-wat
 - Amount rule: Sum measured as-received mill-scale mass leaving the foreground boundary and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -251,7 +255,7 @@ Record the steel-processing wastewater crossing the foreground boundary to onsit
 - Amount rule: Calculate mass from measured discharge mass or same-period volume and recorded density, then divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -268,7 +272,7 @@ Record only fossil carbon dioxide emitted directly from included fuel combustion
 - Amount rule: Sum measured stack mass or calculate from reconciled fossil-fuel carbon and oxidation records, then divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -283,7 +287,7 @@ Record nitrogen monoxide and nitrogen dioxide from included combustion as one re
 - Amount rule: Sum compliant stack measurements or validated equipment-specific calculations for NOx expressed as NO2 and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -298,7 +302,7 @@ Record total particulate matter emitted to air from included heating, descaling,
 - Amount rule: Sum measured particulate mass from included sources after abatement and divide by net accepted hollow-drill-steel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -314,14 +318,16 @@ Record total particulate matter emitted to air from included heating, descaling,
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `hollow_drill_steel_manufacturing` | steel feedstock, accepted product, steel scrap, and mill scale | weighbridge tickets, batch scales, production and quality records, residue dispatch records | lot id; steel grade; feedstock form; input mass; accepted product mass; rejected mass; scrap mass; scale mass; moisture/oil basis; destination | Calibrated mass measurement reconciled to lot or homogeneous campaign | kg | each lot or shift, aggregated monthly | at least 12 consecutive representative months or the full campaign when shorter | all included forming and finishing operations at the declared plant | Reconcile input, accepted output, residues, stock change, and documented losses; normalize each exchange by accepted product mass | calibration certificates; lot traceability; mass-balance reconciliation; disposition records; explanation of gaps |
-| `cp_energy_and_gas_balance` | `hollow_drill_steel_manufacturing` | purchased electricity, natural gas, and industrial oxygen | meters, invoices, furnace logs, production schedules | meter id; opening/closing reading; unit; reference conditions; fuel composition; oxygen purity; equipment; operating hours; lot or campaign | Calibrated direct metering preferred; invoice allocation only with documented causal driver | kWh, MJ, or m3 as metered | continuous or each shift, aggregated monthly | at least 12 consecutive representative months or the full campaign when shorter | all included production and environmental-control equipment | Subtract exports and excluded uses; convert units under Section 4; allocate residual shared use under Section 7; normalize by accepted product mass | meter calibration; invoice reconciliation; energy balance; furnace and production logs |
-| `cp_water_balance` | `hollow_drill_steel_manufacturing` | make-up process water and wastewater | supply and discharge meters, tank records, laboratory reports, water-loop diagram | inlet volume/mass; recycled volume; discharge volume/mass; density; evaporation estimate; stream identity; treatment state; destination | Separate make-up and discharge metering with a documented water balance | kg or m3 as measured | continuous or daily, aggregated monthly | at least 12 consecutive representative months or the full campaign when shorter | all included descaling, cooling, quenching, finishing, and abatement water circuits | Exclude internal recirculation; reconcile inlet, discharge, evaporation, carryover, and stock change; normalize crossing-gate mass by accepted product mass | meter calibration; annual water balance; stream map; density basis; treatment and laboratory records |
-| `cp_direct_air_emissions` | `hollow_drill_steel_manufacturing` | direct fossil CO2, NOx, and particulate matter | stack monitoring, fuel analysis, meter data, test reports, abatement logs | source id; pollutant; concentration; flow; duration; oxygen reference; fuel carbon; oxidation basis; abatement status; operating state; product mass | Use compliant direct measurements where available; otherwise use a transparent equipment-specific calculation from reconciled records | kg pollutant and supporting measurement units | continuous where installed or each compliant test campaign; aggregate to production period | same representative period as production data, including documented abnormal operation | every included furnace and relevant mechanical or abatement emission point | Convert concentration and gas flow to mass where required; calculate fossil CO2 from fossil carbon only; sum included sources and normalize by accepted product mass | monitoring standard and calibration; laboratory reports; calculation workbook; source inventory; abnormal-operation record |
+| `cp_material_mass_balance` | `hollow_drill_steel_manufacturing` | steel feedstock, accepted product, steel scrap, and mill scale | weighbridge tickets, batch scales, production and quality records, residue dispatch records | lot id; steel grade; feedstock form; input mass; accepted product mass; rejected mass; scrap mass; scale mass; moisture/oil basis; destination | Calibrated mass measurement reconciled to lot or homogeneous campaign. Reconcile input, accepted output, residues, stock change, and documented losses; normalize each exchange by accepted product mass | kg | each lot or shift, aggregated monthly | at least 12 consecutive representative months or the full campaign when shorter | all included forming and finishing operations at the declared plant | per 1 kg reference flow | calibration certificates; lot traceability; mass-balance reconciliation; disposition records; explanation of gaps |
+| `cp_energy_and_gas_balance` | `hollow_drill_steel_manufacturing` | purchased electricity, natural gas, and industrial oxygen | meters, invoices, furnace logs, production schedules | meter id; opening/closing reading; unit; reference conditions; fuel composition; oxygen purity; equipment; operating hours; lot or campaign | Calibrated direct metering preferred; invoice allocation only with documented causal driver. Subtract exports and excluded uses; convert units under Section 4; allocate residual shared use under Section 7; normalize by accepted product mass | kWh, MJ, or m3 as metered | continuous or each shift, aggregated monthly | at least 12 consecutive representative months or the full campaign when shorter | all included production and environmental-control equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; energy balance; furnace and production logs |
+| `cp_water_balance` | `hollow_drill_steel_manufacturing` | make-up process water and wastewater | supply and discharge meters, tank records, laboratory reports, water-loop diagram | inlet volume/mass; recycled volume; discharge volume/mass; density; evaporation estimate; stream identity; treatment state; destination | Separate make-up and discharge metering with a documented water balance. Exclude internal recirculation; reconcile inlet, discharge, evaporation, carryover, and stock change; normalize crossing-gate mass by accepted product mass | kg or m3 as measured | continuous or daily, aggregated monthly | at least 12 consecutive representative months or the full campaign when shorter | all included descaling, cooling, quenching, finishing, and abatement water circuits | per 1 kg reference flow | meter calibration; annual water balance; stream map; density basis; treatment and laboratory records |
+| `cp_direct_air_emissions` | `hollow_drill_steel_manufacturing` | direct fossil CO2, NOx, and particulate matter | stack monitoring, fuel analysis, meter data, test reports, abatement logs | source id; pollutant; concentration; flow; duration; oxygen reference; fuel carbon; oxidation basis; abatement status; operating state; product mass | Use compliant direct measurements where available; otherwise use a transparent equipment-specific calculation from reconciled records. Convert concentration and gas flow to mass where required; calculate fossil CO2 from fossil carbon only; sum included sources and normalize by accepted product mass | kg pollutant and supporting measurement units | continuous where installed or each compliant test campaign; aggregate to production period | same representative period as production data, including documented abnormal operation | every included furnace and relevant mechanical or abatement emission point | per 1 kg reference flow | monitoring standard and calibration; laboratory reports; calculation workbook; source inventory; abnormal-operation record |
 
 ### Calculation Rules
 

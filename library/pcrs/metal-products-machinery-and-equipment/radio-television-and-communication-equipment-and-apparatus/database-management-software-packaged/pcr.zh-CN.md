@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 声明的出版方或包装关口处 1 kg 合格成套 DBMS 成品 |
 | How well | 声明的发布版本通过针对规定数据库功能、工作负载、支持平台和许可范围的发布验收测试 |
 | How long or cycle | 一个声明的发布版本及其规定的支持期；除非单独建模，否则关口后的支持活动不计入生产数量 |
-| reference_flow_link | packaged_dbms_output |
+| reference_flow_link | `packaged_dbms_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 成套数据库管理软件 `3761b338-237c-4781-81f2-ecd23ed93283` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总前景边界内通过计量或遥测获得的 kWh，仅在内部刻录路线中计入单独识别的载体刻录 kWh，采用因果活动记录把共用电力分配到声明的发布版本，将分配结果换算为 MJ，再除以合格产出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_records`
@@ -114,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据采集的硬件质量、预留时间、预计寿命、预留资源和总资源计算已安装质量的分配量，再按合格产出质量归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hardware_allocation_records`
@@ -129,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据采集的工作站质量、预留时间、预计寿命、预留资源和总资源计算已安装质量的分配量，再按合格产出质量归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hardware_allocation_records`
@@ -144,7 +144,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以该批次领用的已刻录光盘质量减去真正未使用且退回可用库存的光盘质量，再除以合格产出质量；计入已消耗后被拒收的光盘，并单独记录其废物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_bom`
@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以刻录批次领用的空白光学介质质量减去真正未使用且退回可用库存的介质质量，再除以合格产出质量；计入已消耗后被拒收的介质，并单独记录其废物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_bom`
@@ -172,7 +172,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以该批次领用的纸盒质量减去真正未使用且退回可用库存的纸盒质量，再除以合格产出质量；计入已消耗后被拒收的纸盒，并单独记录其废物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_bom`
@@ -186,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以该批次领用的印刷纸质说明书内页质量减去真正未使用且退回可用库存的内页质量，再除以合格产出质量；计入已消耗后被拒收的内页，并单独记录其废物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_bom`
@@ -200,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以该批次领用的聚丙烯光盘盒质量减去真正未使用且退回可用库存的盒质量，再除以合格产出质量；计入已消耗后被拒收的盒，并单独记录其废物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 合格成套 DBMS 成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_bom`
@@ -221,12 +221,14 @@ sync_with: pcr.en-US.md
 
 这是通过发布验收并完成有条件实物包装装配后的参考产品。
 
+产出计量　根据计量的合格产出毛质量归一化后恰好为 1 kg。
+
 - 选定流：成套数据库管理软件 `3761b338-237c-4781-81f2-ecd23ed93283`
 - 流属性/单位：Mass / kg
-- 数量规则：根据计量的合格产出毛质量归一化后恰好为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-47813-detail`
@@ -250,13 +252,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_electricity_records` | `software_production_release` | electricity_software_production | 与发布活动及所选载体路线关联的电表或遥测记录 | meter_id, component_id, activity_id, activity_type, carrier_route, release_id, start_time, end_time, electricity_kwh, reserved_resource_quantity, accepted_output_kg | 导出设施电表、云端或设备遥测和构建流水线日志；协调时区、消除重复区间，并分别标记载体刻录区间 | kWh 和 kg | 按任务或可获得的最细时间间隔记录，再按发布版本和活动类型汇总 | 声明的全部开发、构建、测试、扫描、发布和包装期间，以及仅适用于内部刻录路线的载体刻录期间 | 纳入该发布版本的全部出版方控制或外包前景场址 | 汇总不重叠的 kWh，仅在内部刻录路线中计入已标记的载体刻录 kWh，采用声明的因果驱动因素分配共用区间，换算为 MJ，再除以合格产出 kg | 电表校准或供应商声明、原始导出文件、流水线日志链接、载体路线记录、区间协调记录、分配工作表 |
-| `cp_hardware_allocation_records` | `software_production_release` | rack_server_computer; desktop_workstation_computer | 硬件资产和预留记录 | asset_id, hardware_type, installed_mass_kg, installation_date, expected_retirement_date, release_id, time_reserved, resources_reserved, total_resources | 协调资产台账、供应商质量规格、调度器预留日志和发布记录 | kg、小时和一致的资源单位 | 每次资产变更和预留区间记录，再按发布版本汇总 | 声明发布版本涉及的全部预留区间和完整已安装寿命估计 | 对声明发布版本有显著预留份额的每一项前景计算资产 | 逐项计算时间份额和资源份额，乘以已安装质量，按硬件类型汇总，再除以合格产出 kg | 资产台账导出、供应商规格、调度器日志、预计寿命依据、分配工作表 |
-| `cp_physical_package_bom` | `software_production_release` | recorded_optical_disc; blank_optical_media; paper_box; paper_insert; polypropylene_disc_case | 载体路线声明、物料清单、收货、库存、批次领料、废物和合格产出质量记录 | carrier_route, component_id, material_description, supplier, batch_id, received_mass_kg, opening_stock_mass_kg, issued_mass_kg, unused_returned_mass_kg, retained_in_accepted_output_mass_kg, outgoing_waste_flow_id, outgoing_waste_mass_kg, closing_stock_mass_kg, accepted_output_kg | 先确认外购已刻录路线与内部刻录路线相互排斥，再将采购和收货记录与库存变动、批次秤记录、独立原子型废物记录及批准的包装物料清单相协调 | kg | 每个载体刻录或包装批次 | 为声明发布版本和报告期供货的全部批次 | 所有前景或外包实物包装装配场址 | 已消耗投入质量 = 领用质量减去真正未使用且退回可用库存的质量；不得扣除不合格质量。已消耗投入除以合格产出 kg。协调式为：跨越边界的净投入 = 合格产出中保留的质量 + 单独记录的输出废物质量 + 期末库存 − 期初库存。 | 载体路线批准记录、经校准的秤记录、批准的物料清单、供应商规格、库存台账、批次协调记录和分别识别的废物记录 |
+| `cp_electricity_records` | `software_production_release` | electricity_software_production | 与发布活动及所选载体路线关联的电表或遥测记录 | meter_id, component_id, activity_id, activity_type, carrier_route, release_id, start_time, end_time, electricity_kwh, reserved_resource_quantity, accepted_output_kg | 导出设施电表、云端或设备遥测和构建流水线日志；协调时区、消除重复区间，并分别标记载体刻录区间。汇总不重叠的 kWh，仅在内部刻录路线中计入已标记的载体刻录 kWh，采用声明的因果驱动因素分配共用区间，换算为 MJ，再除以合格产出 kg | kWh 和 kg | 按任务或可获得的最细时间间隔记录，再按发布版本和活动类型汇总 | 声明的全部开发、构建、测试、扫描、发布和包装期间，以及仅适用于内部刻录路线的载体刻录期间 | 纳入该发布版本的全部出版方控制或外包前景场址 | 每 1 kg 参考流 | 电表校准或供应商声明、原始导出文件、流水线日志链接、载体路线记录、区间协调记录、分配工作表 |
+| `cp_hardware_allocation_records` | `software_production_release` | rack_server_computer; desktop_workstation_computer | 硬件资产和预留记录 | asset_id, hardware_type, installed_mass_kg, installation_date, expected_retirement_date, release_id, time_reserved, resources_reserved, total_resources | 协调资产台账、供应商质量规格、调度器预留日志和发布记录。逐项计算时间份额和资源份额，乘以已安装质量，按硬件类型汇总，再除以合格产出 kg | kg、小时和一致的资源单位 | 每次资产变更和预留区间记录，再按发布版本汇总 | 声明发布版本涉及的全部预留区间和完整已安装寿命估计 | 对声明发布版本有显著预留份额的每一项前景计算资产 | 每 1 kg 参考流 | 资产台账导出、供应商规格、调度器日志、预计寿命依据、分配工作表 |
+| `cp_physical_package_bom` | `software_production_release` | recorded_optical_disc; blank_optical_media; paper_box; paper_insert; polypropylene_disc_case | 载体路线声明、物料清单、收货、库存、批次领料、废物和合格产出质量记录 | carrier_route, component_id, material_description, supplier, batch_id, received_mass_kg, opening_stock_mass_kg, issued_mass_kg, unused_returned_mass_kg, retained_in_accepted_output_mass_kg, outgoing_waste_flow_id, outgoing_waste_mass_kg, closing_stock_mass_kg, accepted_output_kg | 先确认外购已刻录路线与内部刻录路线相互排斥，再将采购和收货记录与库存变动、批次秤记录、独立原子型废物记录及批准的包装物料清单相协调。已消耗投入质量 = 领用质量减去真正未使用且退回可用库存的质量；不得扣除不合格质量。已消耗投入除以合格产出 kg。协调式为：跨越边界的净投入 = 合格产出中保留的质量 + 单独记录的输出废物质量 + 期末库存 − 期初库存。 | kg | 每个载体刻录或包装批次 | 为声明发布版本和报告期供货的全部批次 | 所有前景或外包实物包装装配场址 | 每 1 kg 参考流 | 载体路线批准记录、经校准的秤记录、批准的物料清单、供应商规格、库存台账、批次协调记录和分别识别的废物记录 |
 | `cp_output_mass_acceptance` | `software_production_release` | packaged_dbms_output | 发布验收和成品质量记录 | release_id, version, edition, platform, licence_scope, acceptance_test_id, delivery_configuration, unit_count, gross_mass_kg, rejected_mass_kg, gate, acceptance_date | 将签署的发布验收与合格发行单元的经校准毛质量测量相关联 | kg | 每个合格发布版本和包装批次 | 完整声明报告期 | 生产合格参考产品的全部场址 | 仅汇总合格毛质量；作为归一化到 1 kg 的分母 | 签署的验收记录、测试报告、秤校准、批次标识符、包装物料清单 |
 
 ### 计算规则

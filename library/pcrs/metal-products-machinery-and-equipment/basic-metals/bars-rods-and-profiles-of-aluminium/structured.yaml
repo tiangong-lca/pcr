@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 m3 net solid-metal volume of saleable product"
   how_well: "Conforms to the declared alloy designation, dimensional tolerance, temper, surface condition, and acceptance specification"
   how_long_or_cycle: "One production lot through the extrusion and thermal-finishing route; no use-stage duration is assigned"
-  reference_flow_link: "The reference flow is the net solid-metal volume of conforming product after cropping, cutting, rejection, and process-scrap separation, determined from accepted cross-section and length or from net mass and verified alloy density"
+  reference_flow_link: "aluminium_bars_rods_profiles"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -124,13 +124,13 @@ process_inventory:
           flow_ref:
             uuid: "5f84bf23-8a6f-4816-98ec-cb358579250f"
           property_unit: "Mass / kg"
-          description: "Record the mass of homogenized billet crossing the plant gate into the extrusion route, including billet pieces later cropped or rejected."
+          description: "Record the mass of homogenized billet crossing the plant gate into the extrusion route, including billet pieces later cropped or rejected. Source basis — per 1 m3 net solid-volume reference product."
           amount:
             expression: "measured received billet mass assigned to the production lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -146,13 +146,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity imported across the site boundary for billet heating, press drives, cooling, handling, straightening, cutting, age-hardening equipment, and allocated auxiliaries."
+          description: "Record electricity imported across the site boundary for billet heating, press drives, cooling, handling, straightening, cutting, age-hardening equipment, and allocated auxiliaries. Source basis — per 1 m3 net solid-volume reference product."
           amount:
             expression: "metered imported electricity assigned to the production lot and converted according to electricity_energy"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -167,13 +167,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record purchased natural gas only when it crosses the foreground boundary for direct-fired billet or age-hardening furnaces; otherwise report the row as not applicable in the produced dataset."
+          description: "Record purchased natural gas only when it crosses the foreground boundary for direct-fired billet or age-hardening furnaces; otherwise report the row as not applicable in the produced dataset. Source basis — per 1 m3 net solid-volume reference product."
           amount:
             expression: "reference-condition-corrected supplier or meter volume assigned to the production lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -188,13 +188,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record make-up or once-through water that crosses the process boundary for quenching or direct cooling. Do not count closed-loop recirculation as repeated input."
+          description: "Record make-up or once-through water that crosses the process boundary for quenching or direct cooling. Do not count closed-loop recirculation as repeated input. Source basis — per 1 m3 net solid-volume reference product."
           amount:
             expression: "measured make-up and once-through water assigned to the production lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,13 +215,13 @@ process_inventory:
           flow_ref:
             uuid: "779eeee0-048a-4559-aa19-cf246c835580"
           property_unit: "Volume / m3"
-          description: "Record only conforming mill-finished product released for sale. The selected state-100 reference flow is the representative aluminium extrusion profile within CPC 41532; product-form qualifiers extend the PCR boundary to bars and rods without changing this reference identity."
+          description: "Record only conforming mill-finished product released for sale. The selected state-100 reference flow is the representative aluminium extrusion profile within CPC 41532; product-form qualifiers extend the PCR boundary to bars and rods without changing this reference identity. Output measurement — exactly 1 m3 net solid-metal volume of saleable reference product after normalization. Source basis — per 1 m3 net solid-volume reference product."
           amount:
-            expression: "exactly 1 m3 net solid-metal volume of saleable reference product after normalization"
+            expression: "1 m3"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -236,13 +236,13 @@ process_inventory:
           flow_ref:
             uuid: "96c5f842-ea53-419b-b1cd-c02c479efb45"
           property_unit: "Mass / kg"
-          description: "Record aluminium billet ends, extrusion discard, cutting and trimming scrap, and rejected lengths that leave the process for internal or external recovery. Keep contaminated scrap separately described in dataset metadata."
+          description: "Record aluminium billet ends, extrusion discard, cutting and trimming scrap, and rejected lengths that leave the process for internal or external recovery. Keep contaminated scrap separately described in dataset metadata. Source basis — per 1 m3 net solid-volume reference product."
           amount:
             expression: "measured scrap mass assigned to the production lot before any recycling credit or substitution"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -259,13 +259,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide emitted at the foreground site from combustion of natural gas included in this process. Do not add upstream electricity emissions here."
+          description: "Record direct fossil carbon dioxide emitted at the foreground site from combustion of natural gas included in this process. Do not add upstream electricity emissions here. Source basis — per 1 m3 net solid-volume reference product."
           amount:
             expression: "site-specific monitored value or documented fuel-carbon mass balance assigned to the production lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -278,13 +278,13 @@ process_inventory:
           name: "nitrogen oxides"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen oxides from foreground fuel combustion as the facility reports them, including the declared NOx-as-NO2 convention. Keep the UUID unresolved because the audited candidates were nitrous oxide rather than nitrogen oxides. No external numerical ranges are prescribed. Each important flow remains a foreground collection requirement until at least two independent, boundary-compatible original sources or reviewed foreground datasets support an empirical range."
+          description: "Record nitrogen oxides from foreground fuel combustion as the facility reports them, including the declared NOx-as-NO2 convention. Keep the UUID unresolved because the audited candidates were nitrous oxide rather than nitrogen oxides. Source basis — per 1 m3 net solid-volume reference product. No external numerical ranges are prescribed. Each important flow remains a foreground collection requirement until at least two independent, boundary-compatible original sources or reviewed foreground datasets support an empirical range."
           amount:
             expression: "site-specific stack-monitoring or permit-report mass assigned to the production lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 net solid-volume reference product"
+              text: "per 1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -315,48 +315,48 @@ dataset_production:
       flow_role: "homogenized aluminium ingot input"
       record_type: "receiving scale, ERP receipt, and lot genealogy"
       raw_fields: "timestamp; supplier; billet lot; alloy; dimensions; gross mass; tare mass; recycled-content basis"
-      collection_method: "reconcile calibrated receiving-scale records to ERP issues and press lot"
+      collection_method: "reconcile calibrated receiving-scale records to ERP issues and press lot. sum net billet mass assigned to conforming and rejected lot output; prevent double counting of internal returns"
       unit: "kg"
       frequency: "each receipt and production lot"
       temporal_coverage: "full reporting period"
       site_scope: "all billet entering the declared process"
-      aggregation_rule: "sum net billet mass assigned to conforming and rejected lot output; prevent double counting of internal returns"
+      aggregation_rule: "per 1 m3 reference flow"
       quality_evidence: "scale calibration; receipt; ERP reconciliation; lot trace"
     - protocol_id: cp_electricity_meter
       process_id: "aluminium_extrusion_and_thermal_finishing"
       flow_role: "purchased electricity input"
       record_type: "revenue meter and submeters"
       raw_fields: "opening reading; closing reading; interval use; unit; meter id; press/furnace assignment; loss boundary"
-      collection_method: "reconcile site imports to equipment submeters and allocate residual auxiliaries causally"
+      collection_method: "reconcile site imports to equipment submeters and allocate residual auxiliaries causally. subtract exports, convert kWh to MJ, assign by measured interval or documented equipment load and time, normalize by net solid product volume"
       unit: "kWh and MJ"
       frequency: "interval data aggregated by lot, at least monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "all equipment inside the declared process"
-      aggregation_rule: "subtract exports, convert kWh to MJ, assign by measured interval or documented equipment load and time, normalize by net solid product volume"
+      aggregation_rule: "per 1 m3 reference flow"
       quality_evidence: "meter calibration; utility invoice; submeter reconciliation; allocation worksheet"
     - protocol_id: cp_natural_gas_meter
       process_id: "aluminium_extrusion_and_thermal_finishing"
       flow_role: "gaseous natural gas input"
       record_type: "supplier invoice and furnace meter"
       raw_fields: "volume; reference temperature; reference pressure; meter id; furnace; operating interval; lot assignment"
-      collection_method: "reconcile supplier volume to furnace meters"
+      collection_method: "reconcile supplier volume to furnace meters. correct to declared reference conditions, subtract out-of-boundary uses, allocate by measured furnace interval, normalize by net solid product volume"
       unit: "m3"
       frequency: "interval data aggregated by lot, at least monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "direct-fired equipment inside the declared process"
-      aggregation_rule: "correct to declared reference conditions, subtract out-of-boundary uses, allocate by measured furnace interval, normalize by net solid product volume"
+      aggregation_rule: "per 1 m3 reference flow"
       quality_evidence: "meter calibration; supplier statement; furnace log; reconciliation"
     - protocol_id: cp_process_water_meter
       process_id: "aluminium_extrusion_and_thermal_finishing"
       flow_role: "direct process water input"
       record_type: "make-up or once-through water meter"
       raw_fields: "opening reading; closing reading; source; destination; recirculation status; discharge linkage; lot assignment"
-      collection_method: "meter boundary-crossing make-up and once-through water; exclude internal recirculation"
+      collection_method: "meter boundary-crossing make-up and once-through water; exclude internal recirculation. convert volume with documented density when needed, subtract non-process uses, normalize by net solid product volume"
       unit: "kg or m3"
       frequency: "interval data aggregated by lot, at least monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "quench and direct-cooling systems inside the declared process"
-      aggregation_rule: "convert volume with documented density when needed, subtract non-process uses, normalize by net solid product volume"
+      aggregation_rule: "per 1 m3 reference flow"
       quality_evidence: "meter calibration; water balance; density basis; maintenance record"
     - protocol_id: cp_product_mass
       process_id: "aluminium_extrusion_and_thermal_finishing"
@@ -375,24 +375,24 @@ dataset_production:
       flow_role: "aluminium process scrap output"
       record_type: "scrap scale and container movement record"
       raw_fields: "lot; scrap type; alloy; contamination state; gross mass; tare; destination; internal return flag"
-      collection_method: "weigh each scrap movement and reconcile to billet/product mass balance"
+      collection_method: "weigh each scrap movement and reconcile to billet/product mass balance. sum net scrap by state and destination; identify internal returns; normalize by net solid product volume"
       unit: "kg"
       frequency: "each movement and production lot"
       temporal_coverage: "full reporting period"
       site_scope: "all process scrap generated inside the declared process"
-      aggregation_rule: "sum net scrap by state and destination; identify internal returns; normalize by net solid product volume"
+      aggregation_rule: "per 1 m3 reference flow"
       quality_evidence: "scale calibration; movement ticket; destination receipt; mass-balance reconciliation"
     - protocol_id: cp_direct_air_emissions
       process_id: "aluminium_extrusion_and_thermal_finishing"
       flow_role: "direct fossil carbon dioxide and nitrogen oxides outputs"
       record_type: "stack monitoring, permit report, and fuel-carbon calculation records"
       raw_fields: "pollutant; concentration; gas flow; operating time; fuel volume; fuel composition; oxidation factor; NOx reporting convention; stack; lot assignment"
-      collection_method: "use calibrated continuous or periodic monitoring where available; otherwise use a documented facility fuel-carbon balance for fossil CO2"
+      collection_method: "use calibrated continuous or periodic monitoring where available; otherwise use a documented facility fuel-carbon balance for fossil CO2. subtract non-process sources, aggregate pollutant mass by stack and lot, normalize by net solid product volume; never include upstream electricity emissions"
       unit: "kg"
       frequency: "monitoring interval or permit frequency with monthly lot reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "direct-fired equipment inside the declared process"
-      aggregation_rule: "subtract non-process sources, aggregate pollutant mass by stack and lot, normalize by net solid product volume; never include upstream electricity emissions"
+      aggregation_rule: "per 1 m3 reference flow"
       quality_evidence: "analyzer calibration; laboratory certificate; permit report; fuel analysis; calculation worksheet"
   calculation_rules:
     - id: calc_normalize_reference_volume
@@ -500,19 +500,19 @@ data_sources:
     used_for: "Delivered product state, extrusion/cooling/stretching/cutting/aging sequence, distinction of coating and packaging operations, foreground boundary, and scrap handling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a78ce7bd730c3913c1371647353d70269f2709895cd1639bde5ef8fdad56f128"
+  source_sha256: "sha256:8ef43fa60a8e208ecafa97493c05d4f9e135ae2db29d278ad76bbe6c420e1499"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6016"
+    - unit_id: "normative_6067"
       family: "system_boundary"
       span:
         start:
-          offset: 6016
-          line: 63
+          offset: 6067
+          line: 65
           column: 1
         end:
-          offset: 8659
-          line: 84
+          offset: 8710
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Homogenized aluminium extrusion billet received at the extrusion-plant gate, identified by alloy, billet dimensions, supplier, recycled-content basis, and upstream dataset |\n| starting_condition_role | Purchased or transferred semi-finished metal input to the foreground extrusion process |\n| product_classification_scope | Mill-finished aluminium or aluminium-alloy bars, rods, and constant-cross-section profiles; excludes tubes, pipes, wire, rolled products, foil, powder, flake, and unwrought metal |\n| recursive_input_rule | A purchased bar, rod, or profile used as an input is recorded as an upstream same-category product flow with its own dataset and is not re-created inside this foreground process |\n| upstream_dataset_requirement | Each billet input must link to a geographically, technologically, compositionally, and temporally representative upstream billet dataset and disclose primary/recycled metal accounting |\n| disclosure | Declare alloy, product form, dimensions, temper, cooling route, press and heating technology, mill-finish state, site geography, reporting period, yield basis, scrap destination, internal-return treatment, and every excluded or separately reported operation |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground extrusion dataset | Begin with received homogenized extrusion billet and end with net saleable mill-finished bars, rods, or profiles at the extrusion-plant gate. Include billet preheating, shearing at the plant, extrusion, cooling or quenching, stretching or straightening, cutting, and route-applicable age hardening. | `european-aluminium-environmental-profile-2018`; `aluminum-association-extruded-aluminum-epd-2022` |\n| `boundary_excluded_operations` | operations outside the declared product state | Exclude billet manufacture, transport, packaging, anodizing, painting, lacquering, downstream fabrication or assembly, installation, use, and end-of-life. If collected for a broader study, keep each operation separately disaggregated. | `aluminum-association-extruded-aluminum-epd-2022` |\n| `boundary_scrap_loop` | extrusion process scrap | Record all aluminium cropping, discard, cutting, trimming, and rejected-length scrap leaving the process. Internal return is not a zero-burden input: disclose the loop and avoid counting the same metal both as billet input and recovered output. | `european-aluminium-environmental-profile-2018`; `aluminum-association-extruded-aluminum-epd-2022` |\n\n"
       headings:
@@ -531,12 +531,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6016
-              line: 63
+              offset: 6067
+              line: 65
               column: 1
             end:
-              offset: 6037
-              line: 63
+              offset: 6088
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -551,16 +551,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16595"
+    - unit_id: "normative_17001"
       family: "allocation"
       span:
         start:
-          offset: 16595
-          line: 235
+          offset: 17001
+          line: 253
           column: 1
         end:
-          offset: 17897
-          line: 243
+          offset: 18303
+          line: 261
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared meters and multi-product extrusion lines | Prefer subdivision by production lot, press, furnace, or measured operating interval. Where subdivision is not feasible, allocate shared material and energy by a documented causal parameter such as equipment time and load; use net conforming product mass only when no more causal parameter is available. | `aluminum-association-extruded-aluminum-epd-2022` |\n| `allocation_scrap_no_credit` | aluminium process scrap | Report scrap mass and destination without assigning an avoided-primary-metal credit inside the foreground inventory. Keep any substitution, recycled-content, cut-off, or closed-loop convention explicit in the downstream model and prevent double counting between billet composition and scrap recovery. | `european-aluminium-environmental-profile-2018`; `aluminum-association-extruded-aluminum-epd-2022` |\n| `allocation_rework` | internally reworked or re-extruded material | Count all energy, water, emissions, and unrecovered losses of rework in the lot that yields the conforming product; do not count an internal transfer as a second external billet input or final product output. |  |\n\n"
       headings:
@@ -579,12 +579,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16595
-              line: 235
+              offset: 17001
+              line: 253
               column: 1
             end:
-              offset: 16635
-              line: 235
+              offset: 17041
+              line: 253
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -599,16 +599,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26114"
+    - unit_id: "normative_26812"
       family: "validation"
       span:
         start:
-          offset: 26114
-          line: 276
+          offset: 26812
+          line: 296
           column: 1
         end:
-          offset: 27727
-          line: 286
+          offset: 28425
+          line: 306
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference flow and dataset metadata | Fail validation when canonical PCR id, product form, alloy, temper, surface condition, production geography, reporting period, solid-volume method, alloy density, or mass equivalent is absent or inconsistent. | `unsd-cpc-3-0-structure-2025` |\n| `validation_boundary` | process map and inventory | Fail validation when billet manufacture, packaging, coating, anodizing, downstream fabrication, transport, use, or end-of-life is aggregated into the foreground result without separate disaggregation. | `aluminum-association-extruded-aluminum-epd-2022` |\n| `validation_mass_balance` | billet, product, scrap, and metal loss | Require a documented metal mass balance; flag unexplained imbalance and reject double counting of internal returns as both external input and recovered output. | `european-aluminium-environmental-profile-2018` |\n| `validation_energy_and_emissions` | electricity, natural gas, fossil carbon dioxide, and nitrogen oxides | Require explicit applicability, measurement boundary, units, allocation, and direct-versus-upstream distinction. A not-applicable gas row requires evidence that no natural gas crosses the boundary. | `european-aluminium-environmental-profile-2018` |\n| `validation_uuid_and_ranges` | UUID-empty rows and important-flow ranges | Treat the unresolved nitrogen-oxides UUID and the recorded independent-range evidence needs as review findings; never substitute a proxy UUID or an unsupported numerical range. |  |\n\n"
       headings:
@@ -627,12 +627,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26114
-              line: 276
+              offset: 26812
+              line: 296
               column: 1
             end:
-              offset: 26136
-              line: 276
+              offset: 26834
+              line: 296
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -651,194 +651,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6016"
+      unit_id: "normative_6067"
       source_span:
         start:
-          offset: 7425
-          line: 80
+          offset: 7476
+          line: 82
           column: 1
         end:
-          offset: 7885
-          line: 80
+          offset: 7936
+          line: 82
           column: 461
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_excluded_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6016"
+      unit_id: "normative_6067"
       source_span:
         start:
-          offset: 7886
-          line: 81
+          offset: 7937
+          line: 83
           column: 1
         end:
-          offset: 8257
-          line: 81
+          offset: 8308
+          line: 83
           column: 372
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_scrap_loop"
       identity_kind: "explicit"
-      unit_id: "normative_6016"
+      unit_id: "normative_6067"
       source_span:
         start:
-          offset: 8258
-          line: 82
+          offset: 8309
+          line: 84
           column: 1
         end:
-          offset: 8657
-          line: 82
+          offset: 8708
+          line: 84
           column: 400
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_16595"
+      unit_id: "normative_17001"
       source_span:
         start:
-          offset: 16708
-          line: 239
+          offset: 17114
+          line: 257
           column: 1
         end:
-          offset: 17148
-          line: 239
+          offset: 17554
+          line: 257
           column: 441
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_scrap_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_16595"
+      unit_id: "normative_17001"
       source_span:
         start:
-          offset: 17149
-          line: 240
+          offset: 17555
+          line: 258
           column: 1
         end:
-          offset: 17611
-          line: 240
+          offset: 18017
+          line: 258
           column: 463
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_16595"
+      unit_id: "normative_17001"
       source_span:
         start:
-          offset: 17612
-          line: 241
+          offset: 18018
+          line: 259
           column: 1
         end:
-          offset: 17895
-          line: 241
+          offset: 18301
+          line: 259
           column: 284
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_26114"
+      unit_id: "normative_26812"
       source_span:
         start:
-          offset: 26209
-          line: 280
+          offset: 26907
+          line: 300
           column: 1
         end:
-          offset: 26515
-          line: 280
+          offset: 27213
+          line: 300
           column: 307
     - pointer: "/validation_rules/1"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_26114"
+      unit_id: "normative_26812"
       source_span:
         start:
-          offset: 26516
-          line: 281
+          offset: 27214
+          line: 301
           column: 1
         end:
-          offset: 26824
-          line: 281
+          offset: 27522
+          line: 301
           column: 309
     - pointer: "/validation_rules/2"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_26114"
+      unit_id: "normative_26812"
       source_span:
         start:
-          offset: 26825
-          line: 282
+          offset: 27523
+          line: 302
           column: 1
         end:
-          offset: 27107
-          line: 282
+          offset: 27805
+          line: 302
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "validation_energy_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_26114"
+      unit_id: "normative_26812"
       source_span:
         start:
-          offset: 27108
-          line: 283
+          offset: 27806
+          line: 303
           column: 1
         end:
-          offset: 27466
-          line: 283
+          offset: 28164
+          line: 303
           column: 359
     - pointer: "/validation_rules/4"
       rule_id: "validation_uuid_and_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_26114"
+      unit_id: "normative_26812"
       source_span:
         start:
-          offset: 27467
-          line: 284
+          offset: 28165
+          line: 304
           column: 1
         end:
-          offset: 27725
-          line: 284
+          offset: 28423
+          line: 304
           column: 259
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6016"
+      unit_id: "normative_6067"
       source_span:
         start:
-          offset: 6016
-          line: 63
+          offset: 6067
+          line: 65
           column: 1
         end:
-          offset: 6037
-          line: 63
+          offset: 6088
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6016"
+      unit_id: "normative_6067"
       source_span:
         start:
-          offset: 6065
-          line: 67
+          offset: 6116
+          line: 69
           column: 1
         end:
-          offset: 7332
-          line: 74
+          offset: 7383
+          line: 76
           column: 275
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16595"
+      unit_id: "normative_17001"
       source_span:
         start:
-          offset: 16595
-          line: 235
+          offset: 17001
+          line: 253
           column: 1
         end:
-          offset: 16635
-          line: 235
+          offset: 17041
+          line: 253
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26114"
+      unit_id: "normative_26812"
       source_span:
         start:
-          offset: 26114
-          line: 276
+          offset: 26812
+          line: 296
           column: 1
         end:
-          offset: 26136
-          line: 276
+          offset: 26834
+          line: 296
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -847,5 +847,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a78ce7bd730c3913c1371647353d70269f2709895cd1639bde5ef8fdad56f128"
-  generated_content_sha256: "sha256:47500221b601c3c3b62272f82d13111a3b6de0aa52db1b261891c219772ddc86"
+    sha256: "sha256:8ef43fa60a8e208ecafa97493c05d4f9e135ae2db29d278ad76bbe6c420e1499"
+  generated_content_sha256: "sha256:5875be2cecc5fc173c514699fc7d1bfcb6093f890d94b41f630f51510725eac0"

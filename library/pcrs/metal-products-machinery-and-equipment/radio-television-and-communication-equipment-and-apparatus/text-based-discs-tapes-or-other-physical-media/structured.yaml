@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of conforming product at the manufacturing site gate"
   how_well: "Readable in the declared carrier format, content master and label verified, and accepted under the producer's documented inspection criteria"
   how_long_or_cycle: "One manufacturing lot released at the factory gate; no use-life claim is implied"
-  reference_flow_link: "The functional unit is realized by the single reference product flow below"
+  reference_flow_link: "text_media_product"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -39,7 +39,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased product input and energy input requires a geographically and technologically representative upstream dataset, or a disclosed proxy with justification"
   disclosure: "Declare supplier state, recycled content, carrier format, content-master ownership, site geography, temporal coverage, packaging treatment, excluded capital goods, and every proxy or data gap"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Text-based discs, tapes or other physical media"
     uuid: "744fd6c5-67cd-43f5-b5f4-6bc44a73dd93"
@@ -115,7 +115,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -134,7 +134,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -155,7 +155,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -176,7 +176,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -197,7 +197,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -218,7 +218,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -239,13 +239,13 @@ process_inventory:
           flow_ref:
             uuid: "744fd6c5-67cd-43f5-b5f4-6bc44a73dd93"
           property_unit: "Mass / kg"
-          description: "The accepted product output realizes the reference flow after content, readability, label, and mass checks."
+          description: "The accepted product output realizes the reference flow after content, readability, label, and mass checks. Output measurement — Exactly 1 kg after normalizing measured conforming lot output."
           amount:
-            expression: "Exactly 1 kg after normalizing measured conforming lot output"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -265,7 +265,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg conforming recorded text-based optical disc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -295,36 +295,36 @@ dataset_production:
       flow_role: "Polycarbonate, aluminium target, varnish, and ink inputs"
       record_type: "Inventory issue and return records"
       raw_fields: "material identity; lot id; opening stock; issued amount; returned amount; closing stock; target change or reclaim record"
-      collection_method: "Reconcile warehouse issues, line-side stock, returns, and supplier specifications"
+      collection_method: "Reconcile warehouse issues, line-side stock, returns, and supplier specifications. Net consumption = opening stock + receipts - closing stock - documented returns; assign shared target consumption by measured lot throughput or operating time"
       unit: "kg"
       frequency: "Each production lot; monthly reconciliation"
       temporal_coverage: "Same period as reported output"
       site_scope: "All included lines at the reporting site"
-      aggregation_rule: "Net consumption = opening stock + receipts - closing stock - documented returns; assign shared target consumption by measured lot throughput or operating time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales, stock reconciliation, supplier specification, and exception log"
     - protocol_id: cp_electricity_meter
       process_id: "optical_disc_replication"
       flow_role: "Purchased electricity input"
       record_type: "Meter and operating log"
       raw_fields: "meter id; opening and closing readings; source unit; included equipment; operating hours; excluded load"
-      collection_method: "Read dedicated meters; otherwise reconcile submeter and equipment logs to the site invoice"
+      collection_method: "Read dedicated meters; otherwise reconcile submeter and equipment logs to the site invoice. Subtract excluded metered loads, allocate residual shared load by documented operating time, convert kWh to MJ, and divide by conforming output mass"
       unit: "kWh or MJ"
       frequency: "Per lot or shift; monthly invoice reconciliation"
       temporal_coverage: "At least one representative production period"
       site_scope: "All included production and auxiliary equipment"
-      aggregation_rule: "Subtract excluded metered loads, allocate residual shared load by documented operating time, convert kWh to MJ, and divide by conforming output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, coverage map, and allocation worksheet"
     - protocol_id: cp_process_water_meter
       process_id: "optical_disc_replication"
       flow_role: "Process-water input"
       record_type: "Meter, invoice, and conversion record"
       raw_fields: "meter id; volume or mass; temperature; density source; included operation; discharge linkage"
-      collection_method: "Read dedicated water meter or reconcile included share to invoice; retain conversion inputs"
+      collection_method: "Read dedicated water meter or reconcile included share to invoice; retain conversion inputs. Convert measured volume to mass with documented density and divide included water mass by conforming output mass"
       unit: "kg or m3"
       frequency: "Per lot or monthly, matching output period"
       temporal_coverage: "Same period as reported output"
       site_scope: "Included manufacturing and equipment-support operations"
-      aggregation_rule: "Convert measured volume to mass with documented density and divide included water mass by conforming output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, density record, and boundary map"
     - protocol_id: cp_conforming_output
       process_id: "optical_disc_replication"
@@ -343,12 +343,12 @@ dataset_production:
       flow_role: "Polycarbonate scrap output"
       record_type: "Waste and internal-loop record"
       raw_fields: "lot id; scrap polymer identity; gross scrap mass; internal regrind mass; exported scrap mass; destination"
-      collection_method: "Segregate and weigh polycarbonate scrap; reconcile internal regrind and off-site dispatch"
+      collection_method: "Segregate and weigh polycarbonate scrap; reconcile internal regrind and off-site dispatch. Report only scrap crossing the process boundary; reconcile exported scrap plus internal regrind to total measured scrap"
       unit: "kg"
       frequency: "Each lot or waste dispatch; monthly reconciliation"
       temporal_coverage: "Same period as reported output"
       site_scope: "All included moulding and inspection points"
-      aggregation_rule: "Report only scrap crossing the process boundary; reconcile exported scrap plus internal regrind to total measured scrap"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration, polymer segregation record, regrind log, and waste transfer record"
   calculation_rules:
     - id: calc_reference_normalization
@@ -441,19 +441,19 @@ data_sources:
     used_for: "Optical-disc materials and process decomposition: polycarbonate injection moulding and stamping, aluminium sputtering, acrylic protective lacquer, label printing, and optional plastic or cardboard packaging"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d4fb578aa2c60e20fa34bba010c830c17cb8481c96035f4a657e79018165005e"
+  source_sha256: "sha256:f89ba72f8ee4487d5c729b2d9864e51b081e6a41ca518d8a316426ebcbf6d0b1"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5198"
+    - unit_id: "normative_5236"
       family: "system_boundary"
       span:
         start:
-          offset: 5198
-          line: 59
+          offset: 5236
+          line: 61
           column: 1
         end:
-          offset: 7822
-          line: 78
+          offset: 7860
+          line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | Representative replicated optical-disc route | Include content-master preparation performed by the reporting facility, injection moulding and stamping, reflective-layer deposition, protective varnishing and curing, label printing, inspection, internal handling, purchased electricity, process water, and exported manufacturing scrap through factory-gate release. Exclude distribution, use, end-of-life, and sale packaging unless a declared study extension models them separately. | `us-epa-life-cycle-cd-dvd` |\n| `boundary_non_optical_routes` | Magnetic, diskette, microform, or other non-optical carrier routes | Do not substitute the optical-disc inventory pattern. Disclose the carrier route and add one atomic exchange per actual material, energy, water, waste, and direct-emission flow supported by foreground records and route-specific evidence. | `un-cpc-3-0-explanatory-notes-2025` |\n| `boundary_capital_goods` | Capital equipment and infrastructure | Exclude moulding machines, metallizers, printing equipment, buildings, and durable stampers from the default foreground boundary; disclose and separately include them only when the study goal requires capital goods or their contribution is material. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials, electricity, and water cross the manufacturing-site gate in the supplier state documented by invoices, delivery records, specifications, and meter boundaries |\n| starting_condition_role | Foreground production starts at receipt of inputs; upstream production remains represented by linked supplier or background datasets |\n| product_classification_scope | Recorded physical media whose defining content is non-audio text material; carrier technology does not change the content-based product identity |\n| recursive_input_rule | If a recorded text-media product in this same category is consumed as an input, record it once as a product input with its own upstream dataset and do not recursively reproduce its manufacturing inventory inside the consuming process |\n| upstream_dataset_requirement | Every purchased product input and energy input requires a geographically and technologically representative upstream dataset, or a disclosed proxy with justification |\n| disclosure | Declare supplier state, recycled content, carrier format, content-master ownership, site geography, temporal coverage, packaging treatment, excluded capital goods, and every proxy or data gap |\n\n"
       headings:
@@ -472,12 +472,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5198
-              line: 59
+              offset: 5236
+              line: 61
               column: 1
             end:
-              offset: 5219
-              line: 59
+              offset: 5257
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -492,16 +492,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15290"
+    - unit_id: "normative_15105"
       family: "allocation"
       span:
         start:
-          offset: 15290
-          line: 225
+          offset: 15105
+          line: 229
           column: 1
         end:
-          offset: 16348
-          line: 233
+          offset: 16163
+          line: 237
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared lines and auxiliary systems | Subdivide or meter the text-media lot directly wherever feasible. For a shared meter that cannot be subdivided, allocate by a documented causal driver such as machine operating time or measured throughput; mass allocation may be used only when the causal relationship is demonstrated. |  |\n| `allocation_internal_regrind` | Polycarbonate regrind returned within the same process boundary | Treat internal regrind as an internal loop: do not report it as an exported waste or a second product. Record losses and additional energy once in the processes where they occur. |  |\n| `allocation_exported_scrap` | Polycarbonate scrap crossing the foreground boundary | Report exported scrap as a waste flow. Do not credit avoided virgin material inside this foreground process unless a separately declared downstream recycling model applies a consistent substitution method. |  |\n\n"
       headings:
@@ -520,12 +520,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15290
-              line: 225
+              offset: 15105
+              line: 229
               column: 1
             end:
-              offset: 15330
-              line: 225
+              offset: 15145
+              line: 229
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -540,16 +540,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22274"
+    - unit_id: "normative_22331"
       family: "validation"
       span:
         start:
-          offset: 22274
-          line: 263
+          offset: 22331
+          line: 269
           column: 1
         end:
-          offset: 23762
-          line: 273
+          offset: 23819
+          line: 279
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Confirm the output is non-audio text material on a physical carrier, not audio, video, blank media, packaged software, online-only content, or a reproduction service; require all reference-flow qualifiers. | `un-cpc-3-0-explanatory-notes-2025` |\n| `validate_inventory_balance` | Process inventory | Require exactly eight declared representative-route rows, with each selected flow atomic; flag any missing UUID only when it is absent from the manifest unresolved register, and confirm total rows equal UUID-matched plus unresolved rows. |  |\n| `validate_mass_normalization` | Foreground calculations | Confirm measured conforming output is positive, every amount covers the same period, and every reported exchange is normalized to exactly 1 kg reference product. |  |\n| `validate_route_applicability` | Carrier technology | Reject use of the optical-disc inventory pattern as a proxy for tape, diskette, microfilm, microfiche, or another carrier technology lacking a separately verified atomic inventory. | `un-cpc-3-0-explanatory-notes-2025` |\n| `validate_packaging_boundary` | Sale packaging | Confirm sale packaging is excluded from the reference product and inventory; if an extended study includes it, require each packaging component to be a separate atomic flow outside this default eight-row pattern. | `us-epa-life-cycle-cd-dvd` |\n\n"
       headings:
@@ -568,12 +568,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22274
-              line: 263
+              offset: 22331
+              line: 269
               column: 1
             end:
-              offset: 22296
-              line: 263
+              offset: 22353
+              line: 269
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -592,194 +592,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5198"
+      unit_id: "normative_5236"
       source_span:
         start:
-          offset: 5292
-          line: 63
+          offset: 5330
+          line: 65
           column: 1
         end:
-          offset: 5830
-          line: 63
+          offset: 5868
+          line: 65
           column: 539
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_non_optical_routes"
       identity_kind: "explicit"
-      unit_id: "normative_5198"
+      unit_id: "normative_5236"
       source_span:
         start:
-          offset: 5831
-          line: 64
+          offset: 5869
+          line: 66
           column: 1
         end:
-          offset: 6211
-          line: 64
+          offset: 6249
+          line: 66
           column: 381
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_5198"
+      unit_id: "normative_5236"
       source_span:
         start:
-          offset: 6212
-          line: 65
+          offset: 6250
+          line: 67
           column: 1
         end:
-          offset: 6534
-          line: 65
+          offset: 6572
+          line: 67
           column: 323
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_15290"
+      unit_id: "normative_15105"
       source_span:
         start:
-          offset: 15403
-          line: 229
+          offset: 15218
+          line: 233
           column: 1
         end:
-          offset: 15764
-          line: 229
+          offset: 15579
+          line: 233
           column: 362
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_regrind"
       identity_kind: "explicit"
-      unit_id: "normative_15290"
+      unit_id: "normative_15105"
       source_span:
         start:
-          offset: 15765
-          line: 230
+          offset: 15580
+          line: 234
           column: 1
         end:
-          offset: 16048
-          line: 230
+          offset: 15863
+          line: 234
           column: 284
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_15290"
+      unit_id: "normative_15105"
       source_span:
         start:
-          offset: 16049
-          line: 231
+          offset: 15864
+          line: 235
           column: 1
         end:
-          offset: 16346
-          line: 231
+          offset: 16161
+          line: 235
           column: 298
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_22274"
+      unit_id: "normative_22331"
       source_span:
         start:
-          offset: 22369
-          line: 267
+          offset: 22426
+          line: 273
           column: 1
         end:
-          offset: 22665
-          line: 267
+          offset: 22722
+          line: 273
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_22274"
+      unit_id: "normative_22331"
       source_span:
         start:
-          offset: 22666
-          line: 268
+          offset: 22723
+          line: 274
           column: 1
         end:
-          offset: 22961
-          line: 268
+          offset: 23018
+          line: 274
           column: 296
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_22274"
+      unit_id: "normative_22331"
       source_span:
         start:
-          offset: 22962
-          line: 269
+          offset: 23019
+          line: 275
           column: 1
         end:
-          offset: 23188
-          line: 269
+          offset: 23245
+          line: 275
           column: 227
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_22274"
+      unit_id: "normative_22331"
       source_span:
         start:
-          offset: 23189
-          line: 270
+          offset: 23246
+          line: 276
           column: 1
         end:
-          offset: 23465
-          line: 270
+          offset: 23522
+          line: 276
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validate_packaging_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_22274"
+      unit_id: "normative_22331"
       source_span:
         start:
-          offset: 23466
-          line: 271
+          offset: 23523
+          line: 277
           column: 1
         end:
-          offset: 23760
-          line: 271
+          offset: 23817
+          line: 277
           column: 295
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5198"
+      unit_id: "normative_5236"
       source_span:
         start:
-          offset: 5198
-          line: 59
+          offset: 5236
+          line: 61
           column: 1
         end:
-          offset: 5219
-          line: 59
+          offset: 5257
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5198"
+      unit_id: "normative_5236"
       source_span:
         start:
-          offset: 6562
-          line: 69
+          offset: 6600
+          line: 71
           column: 1
         end:
-          offset: 7820
-          line: 76
+          offset: 7858
+          line: 78
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15290"
+      unit_id: "normative_15105"
       source_span:
         start:
-          offset: 15290
-          line: 225
+          offset: 15105
+          line: 229
           column: 1
         end:
-          offset: 15330
-          line: 225
+          offset: 15145
+          line: 229
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22274"
+      unit_id: "normative_22331"
       source_span:
         start:
-          offset: 22274
-          line: 263
+          offset: 22331
+          line: 269
           column: 1
         end:
-          offset: 22296
-          line: 263
+          offset: 22353
+          line: 269
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -788,5 +788,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d4fb578aa2c60e20fa34bba010c830c17cb8481c96035f4a657e79018165005e"
-  generated_content_sha256: "sha256:373a5a88bd70e36f285958340c60df956365b1989d27bf63b449d7fe1957efca"
+    sha256: "sha256:f89ba72f8ee4487d5c729b2d9864e51b081e6a41ca518d8a316426ebcbf6d0b1"
+  generated_content_sha256: "sha256:86dbf2c3e9c502014da3229c98c019f40e36663f2245ca42761b30f570af0539"

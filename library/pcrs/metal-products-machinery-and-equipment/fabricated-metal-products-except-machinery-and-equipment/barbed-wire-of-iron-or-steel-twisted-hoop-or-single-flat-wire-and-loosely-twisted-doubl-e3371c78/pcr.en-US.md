@@ -37,7 +37,7 @@ The foreground boundary starts with received steel wire and ends with net saleab
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net product |
+| Reference amount | 1000 |
 | Reference product flow | Barbed wire of iron or steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary starts with received steel wire and ends with net saleab
 | Required qualifiers | wire construction; iron or steel grade and carbon class; line-wire and barb-wire diameters; tensile or strength class; barb geometry and spacing; coating material and coating mass or thickness; coating sequence and whether coating is purchased or in-house; coil mass; packaging components; production geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1,000 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -93,12 +95,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Steel wire crosses the foreground gate as the metal feed for line strands and barbs. Pool line-wire and barb-wire mass only when they share the same TianGong identity, grade and coating state; otherwise instantiate the row separately in the dataset.
 
+Source basis — per 1,000 kg net barbed-wire product.
+
 - Selected flow: Steel Wire `62bb3717-f62c-43e0-baca-46a1e6f847c4`
 - Flow property / unit: Mass / kg
 - Amount rule: Net steel-wire mass issued to the production route, reconciled from receipt, inventory and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -108,12 +112,14 @@ Steel wire crosses the foreground gate as the metal feed for line strands and ba
 
 Record electricity metered or defensibly allocated to forming, twisting, winding, ventilation, and in-house galvanising auxiliaries. Keep upstream generation emissions in the electricity supply dataset.
 
+Source basis — per 1,000 kg net barbed-wire product.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered purchased electricity converted to MJ and allocated to the declared product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_water`
@@ -123,12 +129,14 @@ Record electricity metered or defensibly allocated to forming, twisting, winding
 
 Include process water crossing the site boundary for galvanising rinses, bath makeup and cooling only when these operations are inside the foreground route. Exclude closed-loop recirculation from gross input but record makeup and purge.
 
+Source basis — per 1,000 kg net barbed-wire product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered process-water makeup attributable to the declared production route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_water`
@@ -138,12 +146,14 @@ Include process water crossing the site boundary for galvanising rinses, bath ma
 
 Include hydrochloric acid only when an in-house continuous galvanising line pickles wire. Declare delivered concentration and subtract returned or recovered solution without converting solution mass to pure HCl mass.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: Hydrochloric Acid `964d524a-87f5-4b63-a856-2e31a8f21b67`
 - Flow property / unit: Mass / kg
 - Amount rule: Net delivered hydrochloric-acid solution consumed by the applicable pickling step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -153,12 +163,14 @@ Include hydrochloric acid only when an in-house continuous galvanising line pick
 
 Include metallic zinc added to the molten bath only for in-house zinc coating. Record alloy grade and distinguish gross additions from recovered zinc returned to the bath.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: Zinc metal
 - Flow property / unit: Mass / kg
 - Amount rule: Net zinc-metal additions attributable to the declared coated product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -168,12 +180,14 @@ Include metallic zinc added to the molten bath only for in-house zinc coating. R
 
 Include zinc chloride only when it is added to the in-house aqueous galvanising flux bath. Record product purity and net additions rather than the circulating bath inventory.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: Zinc chloride `e5d10a05-c796-4974-9871-fad1bfb5ddb8`
 - Flow property / unit: Mass / kg
 - Amount rule: Net zinc-chloride product added to the applicable flux bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -183,12 +197,14 @@ Include zinc chloride only when it is added to the in-house aqueous galvanising 
 
 Include ammonium chloride only when it is added to the in-house zinc-chloride/ammonium-chloride flux bath. Record product purity and net additions separately from zinc chloride.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: Ammonium Chloride `0d0e3c27-1f93-4dc1-80d0-392a3226cd4f`
 - Flow property / unit: Mass / kg
 - Amount rule: Net ammonium-chloride product added to the applicable flux bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -198,12 +214,14 @@ Include ammonium chloride only when it is added to the in-house zinc-chloride/am
 
 Include gaseous natural gas only when it directly heats the in-house zinc bath or associated dryer. State volume reference conditions and exclude gas used by unrelated site operations.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or sub-meter-allocated natural gas consumed by applicable galvanising equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_water`
@@ -213,12 +231,14 @@ Include gaseous natural gas only when it directly heats the in-house zinc bath o
 
 Include steel strapping only when it leaves the factory with the saleable coil. Do not include reusable handling straps or pallets in the net reference-product mass.
 
+Source basis — per 1,000 kg net barbed-wire product.
+
 - Selected flow: Steel baling band `56fe4f71-b594-4b55-8553-c87f2516737d`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued mass of non-returnable steel strapping shipped with the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -236,12 +256,14 @@ Include steel strapping only when it leaves the factory with the saleable coil. 
 
 This is the reference product leaving the foreground system. Measure only conforming dry product and declare construction, dimensions, strength class, coating and coil mass.
 
+Output measurement — Measured net mass of conforming saleable barbed-wire coils. Source basis — 1,000 kg net barbed-wire product.
+
 - Selected flow: Barbed wire of iron or steel
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net mass of conforming saleable barbed-wire coils
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net barbed-wire product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste`
@@ -253,12 +275,14 @@ This is the reference product leaving the foreground system. Measure only confor
 
 Record offcuts, start-up wire, rejected barb sections and other steel-wire scrap leaving the foreground route. Retain destination and recovery status without subtracting scrap from gross steel-wire input.
 
+Source basis — per 1,000 kg net barbed-wire product.
+
 - Selected flow: Waste steel wire `89e89b90-d82e-4631-b2ab-cd3c5986ca0e`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of steel-wire scrap leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste`
@@ -268,12 +292,14 @@ Record offcuts, start-up wire, rejected barb sections and other steel-wire scrap
 
 Include zinc dross removed from the coating bath only for in-house galvanising. Record recycled quantities as a waste output with destination; do not credit recycling inside this factory-gate inventory.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: Zinc dross
 - Flow property / unit: Mass / kg
 - Amount rule: Measured zinc-dross mass removed from the applicable bath and leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste`
@@ -283,12 +309,14 @@ Include zinc dross removed from the coating bath only for in-house galvanising. 
 
 Include the acidic aqueous waste stream discharged to on-site or off-site treatment from in-house pickling and rinsing. Report it before treatment and do not combine it with unrelated sanitary or cooling-water discharges.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: Acidic iron-bearing rinse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-mass-balanced wastewater sent from applicable pickling and rinsing to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste`
@@ -300,12 +328,14 @@ Include the acidic aqueous waste stream discharged to on-site or off-site treatm
 
 Record only direct fossil carbon dioxide from natural-gas combustion in foreground galvanising equipment. Exclude upstream electricity and fuel-supply emissions.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Facility-recorded direct fossil carbon-dioxide emission attributable to applicable foreground natural-gas combustion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house galvanising
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -315,12 +345,14 @@ Record only direct fossil carbon dioxide from natural-gas combustion in foregrou
 
 Include hydrogen chloride emitted from in-house hydrochloric-acid pickling after the declared abatement system. Use stack measurement or a documented site mass balance and do not combine it with other acid gases.
 
+Source basis — per 1,000 kg net barbed-wire product requiring in-house hydrochloric-acid pickling.
+
 - Selected flow: hydrogen chloride `fe0acd60-3ddc-11dd-aab0-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or facility-recorded post-abatement hydrogen-chloride emission from applicable pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net barbed-wire product requiring in-house hydrochloric-acid pickling
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -336,14 +368,16 @@ Include hydrogen chloride emitted from in-house hydrochloric-acid pickling after
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | `barbed_wire_manufacturing` | steel wire, acids, zinc, flux salts and steel strapping inputs | purchase, goods receipt, issue, return and stock records | material identity; supplier; batch; delivered state; concentration or grade; opening stock; receipts; issues; returns; closing stock; mass; applicable route | Reconcile net consumption as opening stock plus receipts minus returns and closing stock; link issues to production orders | kg | monthly with annual reconciliation | at least 12 consecutive months or documented representative campaign | all lines and stores serving the declared product at the reporting site | Sum route-attributable net consumption and normalize to net conforming product mass | calibrated scales; inventory reconciliation; supplier certificates; batch and production-order linkage |
-| `cp_energy_and_water` | `barbed_wire_manufacturing` | electricity, natural gas and process water | utility meter, sub-meter and invoice records | meter id; opening and closing readings; unit; reference conditions for gas; allocation driver; downtime; product route; output mass | Prefer dedicated meters; otherwise reconcile site totals and allocate only documented route consumption | MJ, m3, kg | monthly | at least 12 consecutive months or documented representative campaign | equipment and utilities inside the declared foreground boundary | Convert units under Section 4, sum eligible consumption, and normalize to net conforming product mass | meter calibration; invoices; site reconciliation; allocation worksheet |
-| `cp_product_and_waste` | `barbed_wire_manufacturing` | reference product, steel-wire scrap, zinc dross and acidic rinse wastewater | production, scale, weighbridge, tank and waste-transfer records | product code; construction; coating state; gross mass; tare; net mass; reject mass; waste identity; destination; recovery status; wastewater volume or mass; density | Weigh products and solid residues; meter or tank-balance wastewater before treatment; reconcile output and reject records | kg | per batch or shipment, aggregated monthly | same period as inputs | all forming, galvanising and dispatch operations in scope | Sum each atomic output separately and normalize to 1,000 kg net conforming product | calibrated scales; tare records; waste manifests; tank calibration; production reconciliation |
-| `cp_air_emissions` | `barbed_wire_manufacturing` | direct fossil carbon dioxide and hydrogen chloride | emissions inventory, fuel record and stack-test record | emission identity; source equipment; measurement period; measured concentration and flow where applicable; reported mass; abatement status; allocation basis | Use facility-verified direct-emission records; for HCl prefer representative post-abatement stack measurement linked to operating hours | kg | per test and monthly or annual emissions reconciliation | representative tests plus the same production period as the inventory | only foreground combustion and pickling emission points | Sum direct emissions attributable to the route and normalize to net conforming product mass | stack-test report; instrument calibration; fuel and operating-hour reconciliation; emissions approval record |
+| `cp_material_balance` | `barbed_wire_manufacturing` | steel wire, acids, zinc, flux salts and steel strapping inputs | purchase, goods receipt, issue, return and stock records | material identity; supplier; batch; delivered state; concentration or grade; opening stock; receipts; issues; returns; closing stock; mass; applicable route | Reconcile net consumption as opening stock plus receipts minus returns and closing stock; link issues to production orders. Sum route-attributable net consumption and normalize to net conforming product mass | kg | monthly with annual reconciliation | at least 12 consecutive months or documented representative campaign | all lines and stores serving the declared product at the reporting site | per 1000 kg reference flow | calibrated scales; inventory reconciliation; supplier certificates; batch and production-order linkage |
+| `cp_energy_and_water` | `barbed_wire_manufacturing` | electricity, natural gas and process water | utility meter, sub-meter and invoice records | meter id; opening and closing readings; unit; reference conditions for gas; allocation driver; downtime; product route; output mass | Prefer dedicated meters; otherwise reconcile site totals and allocate only documented route consumption. Convert units under Section 4, sum eligible consumption, and normalize to net conforming product mass | MJ, m3, kg | monthly | at least 12 consecutive months or documented representative campaign | equipment and utilities inside the declared foreground boundary | per 1000 kg reference flow | meter calibration; invoices; site reconciliation; allocation worksheet |
+| `cp_product_and_waste` | `barbed_wire_manufacturing` | reference product, steel-wire scrap, zinc dross and acidic rinse wastewater | production, scale, weighbridge, tank and waste-transfer records | product code; construction; coating state; gross mass; tare; net mass; reject mass; waste identity; destination; recovery status; wastewater volume or mass; density | Weigh products and solid residues; meter or tank-balance wastewater before treatment; reconcile output and reject records. Sum each atomic output separately and normalize to 1,000 kg net conforming product | kg | per batch or shipment, aggregated monthly | same period as inputs | all forming, galvanising and dispatch operations in scope | per 1000 kg reference flow | calibrated scales; tare records; waste manifests; tank calibration; production reconciliation |
+| `cp_air_emissions` | `barbed_wire_manufacturing` | direct fossil carbon dioxide and hydrogen chloride | emissions inventory, fuel record and stack-test record | emission identity; source equipment; measurement period; measured concentration and flow where applicable; reported mass; abatement status; allocation basis | Use facility-verified direct-emission records; for HCl prefer representative post-abatement stack measurement linked to operating hours. Sum direct emissions attributable to the route and normalize to net conforming product mass | kg | per test and monthly or annual emissions reconciliation | representative tests plus the same production period as the inventory | only foreground combustion and pickling emission points | per 1000 kg reference flow | stack-test report; instrument calibration; fuel and operating-hour reconciliation; emissions approval record |
 
 ### Calculation Rules
 

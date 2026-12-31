@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 声明物种或物种组、养殖证据、养殖系统、活/鲜/冷藏状态、整只或声明产品基准、规格等级、收获和暂养条件，以及门点 |
 | How long or cycle | 归一化至适销产品输出的一个养殖生产批次、育肥批次、收获批次或报告期 |
-| reference_flow_link | 见下方参考数量和产品流 |
+| reference_flow_link | `marketable_farmed_crabs_live_fresh_or_chilled` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | Farmed crabs, live, fresh or chilled `08e7abb8-1abd-4a3f-86ae-991411345115` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
 质量是主要参考基准。按只数、篮、箱、桶、活体暂养槽或规格等级记录的数据，只有在保留净质量、每 kg 只数或平均个体质量、产品形态、抽样或皮重方法时，才可用于归一化。
+
+产品及交付条件　见下方参考数量和产品流
 
 ## 4. 计量与单位规则
 
@@ -108,13 +110,15 @@ sync_with: pcr.en-US.md
 
 该行记录进入声明养殖路线的外购或内部生产生物存量。
 
+原始记录基准　每 1,000 kg 适销参考产品。
+
 - 选定流：Broodstock (aquaculture organisms) `dca0167d-f48e-4260-bebe-0bb5687f08d6`；蟹幼体、大眼幼体、幼蟹、蟹苗、软壳蟹或育肥存量仍需按场址选择生物存量流
 - 流属性/单位：Mass or count with life stage / kg, item, or stage count
 - 数量规则：按批次记录进入育苗、暂养、养成或育肥的实测只数、可测质量、生命阶段和接收数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适销参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biological_stocking_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `seafdec-mud-crab-growout-2017`, `asc-farm-standard-2025`
@@ -131,13 +135,15 @@ sync_with: pcr.en-US.md
 
 该行覆盖活饵、Artemia、贝肉、杂鱼、配合开口料、亲蟹饲料以及类似育苗或暂养饲料。
 
+原始记录基准　每个育苗、暂养或投苗批次，并在归一化后折算至每 1,000 kg 适销参考产品。
+
 - 选定流：Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`；Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`；其他育苗、暂养或投苗饲料按场址记录选择
 - 流属性/单位：Mass, volume, or count / kg, g, L, cyst count, or item
 - 数量规则：按批次、生命阶段和基准记录实测饲料或活饵数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个育苗、暂养或投苗批次，并在归一化后折算至每 1,000 kg 适销参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `asc-feed-standard-2025`
@@ -154,13 +160,15 @@ sync_with: pcr.en-US.md
 
 该行覆盖现场育苗和暂养使用的受控海水、淡水、咸淡水、工艺水、补水和循环水补充水。
 
+原始记录基准　每个育苗或暂养批次，并在归一化后折算至每 1,000 kg 适销参考产品。
+
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：记录实测进水、补水、处理水或循环水补充量，并保留盐度基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个育苗或暂养批次，并在归一化后折算至每 1,000 kg 适销参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_salinity_and_discharge_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `asc-farm-standard-2025`
@@ -169,13 +177,15 @@ sync_with: pcr.en-US.md
 
 该行覆盖现场育苗或暂养中水泵、曝气、增氧、过滤、照明、冷却或加热、紫外或其他水处理，以及活饵培养用电。
 
+原始记录基准　每个育苗或暂养批次，并在归一化后折算至每 1,000 kg 适销参考产品。
+
 - 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`
 - 流属性/单位：Energy / kWh
 - 数量规则：育苗和暂养操作的计量电力或分摊电力记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个育苗或暂养批次，并在归一化后折算至每 1,000 kg 适销参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
 - 来源：`asc-farm-standard-2025`
@@ -186,13 +196,15 @@ sync_with: pcr.en-US.md
 
 该行记录现场育苗或暂养中的亲蟹死亡、幼体、大眼幼体、蟹苗淘汰、蜕壳、蟹壳、残饵、污泥、生物滤池固体和淘汰存量。
 
+原始记录基准　每个育苗或暂养批次，并在归一化后折算至每 1,000 kg 适销参考产品。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；蟹死亡、蟹壳、蜕壳和其他有机养殖残余物仍需按场址选择废物流
 - 流属性/单位：Mass or count / kg or item
 - 数量规则：记录实测死亡只数、残余物质量、污泥、淘汰存量，以及处置或回收路径
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个育苗或暂养批次，并在归一化后折算至每 1,000 kg 适销参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_molt_residue_and_sludge_records`
 
@@ -208,13 +220,15 @@ sync_with: pcr.en-US.md
 
 该输出将可用蟹苗、大眼幼体、幼蟹或投放蟹带入养成或育肥。
 
+原始记录基准　进入养成或育肥的接收存量。
+
 - 选定流：Broodstock (aquaculture organisms) `dca0167d-f48e-4260-bebe-0bb5687f08d6`；蟹苗、大眼幼体、幼蟹或投放蟹仍需按场址选择生物存量流
 - 流属性/单位：Mass or count with mean size / kg, item, or stage count
 - 数量规则：根据接收、暂养、分级、驯化和转移损失计算接收存量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：进入养成或育肥的接收存量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_biological_stocking_records`
 - 来源：`mass-balance-identity`
@@ -237,13 +251,15 @@ sync_with: pcr.en-US.md
 
 该行记录进入养成或育肥单元的接收蟹苗、幼蟹、软壳蟹或育肥存量。
 
+原始记录基准　每个养殖单元和每 1,000 kg 适销参考产品。
+
 - 选定流：Broodstock (aquaculture organisms) `dca0167d-f48e-4260-bebe-0bb5687f08d6`；接收投放蟹仍需按场址选择生物存量流
 - 流属性/单位：Mass or count / kg or item
 - 数量规则：按养殖单元记录进入的实测接收只数和质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个养殖单元和每 1,000 kg 适销参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biological_stocking_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `seafdec-mud-crab-growout-2017`
@@ -260,13 +276,15 @@ sync_with: pcr.en-US.md
 
 该行记录养成或育肥单元投喂的配合饲料、杂鱼、贝肉、混合农场饲料和补充饲料。
 
+原始记录基准　每 1,000 kg 收获规格蟹输出。
+
 - 选定流：Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`；Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`；其他蟹养成或育肥饲料按场址记录选择
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测净投喂量，并保留湿基、干基、投喂基、杂鱼、贝肉或配合饲料基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 收获规格蟹输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `asc-feed-standard-2025`
@@ -283,13 +301,15 @@ sync_with: pcr.en-US.md
 
 该行记录受控咸淡水、海水、淡水、补水、池塘换水、池槽换水或循环水补充水。
 
+原始记录基准　每 1,000 kg 收获规格蟹输出。
+
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：记录实测进水、补水、换水、循环水补充，或按泵运行计算的水量，并保留盐度和水源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 收获规格蟹输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_salinity_and_discharge_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `asc-farm-standard-2025`
@@ -298,12 +318,14 @@ sync_with: pcr.en-US.md
 
 该行记录水泵、曝气、增氧、换水、船舶、照明、场区运行和备用发电直接控制的电力和燃料。
 
+原始记录基准　每 1,000 kg 收获规格蟹输出。
+
 - 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
 - 流属性/单位：Energy or fuel quantity / kWh, MJ, L, or kg
 - 数量规则：养成和育肥操作的实测电力、燃料或分摊能源记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 收获规格蟹输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -313,13 +335,15 @@ sync_with: pcr.en-US.md
 
 该行记录药物、消毒剂、益生菌、水处理化学品、盐、石灰、氧气和类似处理投入。
 
+原始记录基准　每个养殖单元和每 1,000 kg 收获规格蟹输出。
+
 - 选定流：Water quality improvers `1dff627b-0317-4ff1-b733-5746b82b3e92`；oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`；其他蟹养殖处理投入按场址记录选择
 - 流属性/单位：Mass, volume, active ingredient, or gas volume / kg, L, g active ingredient, or m3 gas
 - 数量规则：按处理事件、目的、适用时的有效成分和养殖单元记录实测施用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个养殖单元和每 1,000 kg 收获规格蟹输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_health_treatment_and_chemical_records`
 - 来源：`asc-farm-standard-2025`, `fao-mud-crab-aquaculture-2011`
@@ -338,13 +362,15 @@ sync_with: pcr.en-US.md
 
 该行记录死蟹、可计量的同类相食损失、蜕壳、蟹壳、残饵、池塘污泥、生物滤池固体和有机残余物。
 
+原始记录基准　每 1,000 kg 收获规格蟹输出。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；蟹死亡、蜕壳、蟹壳和其他有机养殖残余物仍需按场址选择废物流
 - 流属性/单位：Mass or count / kg or item
 - 数量规则：按死亡和残余物的只数、质量、原因、去向和养殖单元记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 收获规格蟹输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_molt_residue_and_sludge_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `seafdec-mud-crab-growout-2017`
@@ -355,13 +381,15 @@ sync_with: pcr.en-US.md
 
 当池塘、池槽、网箱、围栏、循环水系统或暂养单元排水作为基本水体释放离开前景系统时，使用该行记录。
 
+原始记录基准　每 1,000 kg 收获规格蟹输出。
+
 - 选定流：Controlled aquaculture discharge water；产品水量平衡使用 Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`，评审使用前需选择场址特定的基本水体排放流
 - 流属性/单位：Volume or mass / m3 or kg
 - 数量规则：按实测排水，或由进水、换水、循环水、滞留水和污泥带水记录计算排水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 收获规格蟹输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_salinity_and_discharge_records`
 - 来源：`asc-farm-standard-2025`, `mass-balance-identity`
@@ -382,13 +410,15 @@ sync_with: pcr.en-US.md
 
 该输出将养成或育肥后的收获规格活蟹送入收获、活体暂养、冷藏和包装。
 
+原始记录基准　收获规格蟹输出。
+
 - 选定流：Farmed crabs, live, fresh or chilled `08e7abb8-1abd-4a3f-86ae-991411345115`
 - 流属性/单位：Mass / kg
 - 数量规则：按养殖单元、产品形态和等级记录最终处理损失前的实测收获规格蟹质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：收获规格蟹输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_and_product_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `mass-balance-identity`
@@ -411,12 +441,14 @@ sync_with: pcr.en-US.md
 
 该行记录进入分级、清洗、活体暂养、冷藏或包装的活体收获规格蟹。
 
+原始记录基准　每个包装批次和参考产品。
+
 - 选定流：Farmed crabs, live, fresh or chilled `08e7abb8-1abd-4a3f-86ae-991411345115`
 - 流属性/单位：Mass / kg
 - 数量规则：按收获批次、等级、产品形态和暂养条件记录进入的实测收获规格蟹质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个包装批次和参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_and_product_records`
@@ -434,12 +466,14 @@ sync_with: pcr.en-US.md
 
 该行记录最终处理使用的受控活体暂养水、清洗水、冷却水、海水、咸淡水、淡水或冰融水。
 
+原始记录基准　每 1,000 kg 适销参考产品。
+
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：按暂养、清洗、冷藏或清洁活动记录实测或计算用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适销参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_salinity_and_discharge_records`
@@ -457,12 +491,14 @@ sync_with: pcr.en-US.md
 
 该行记录准备用于销售蟹产品的电力、燃料、冰、氧气、篮、箱、袋、内衬、标签、保温容器、冰袋、托盘和可重复使用容器服务。
 
+原始记录基准　每 1,000 kg 适销参考产品。
+
 - 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`；oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`；冰按场址记录选择
 - 流属性/单位：Energy, mass, or item count / kWh, kg, or item
 - 数量规则：记录实测包装用能、包装材料、氧气和冰；只有在有皮重或供应商规格时才将件数转换为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适销参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_ice_oxygen_and_energy_records`
@@ -474,12 +510,14 @@ sync_with: pcr.en-US.md
 
 该行记录最终处理中的死蟹、破损产品、淘汰等级、蟹壳、绑扎物、包装废物、废水和清洁残余物。
 
+原始记录基准　每 1,000 kg 适销参考产品。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`；蟹淘汰品、蟹壳和废水按场址记录选择
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：记录实测淘汰品质量、废水体积、包装废物，以及处置或回收路径
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适销参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_molt_residue_and_sludge_records`
@@ -505,12 +543,14 @@ sync_with: pcr.en-US.md
 
 这是参考产品输出。
 
+产出计量　按声明的活、鲜或冷藏形态记录适销产品实测质量。
+
 - 选定流：Farmed crabs, live, fresh or chilled `08e7abb8-1abd-4a3f-86ae-991411345115`
 - 流属性/单位：Mass / kg
-- 数量规则：按声明的活、鲜或冷藏形态记录适销产品实测质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_and_product_records`
@@ -528,12 +568,14 @@ sync_with: pcr.en-US.md
 
 该行记录不属于声明参考产品但作为共产品离开系统的可销售等级。
 
+原始记录基准　每个包装批次和参考产品。
+
 - 选定流：Farmed crabs, live, fresh or chilled `08e7abb8-1abd-4a3f-86ae-991411345115`
 - 流属性/单位：Mass / kg
 - 数量规则：按等级、产品形态和目的地记录实测可销售非目标等级蟹质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次和参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_and_product_records`
@@ -569,7 +611,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录受控配送装载的适销产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每条受控配送路线和参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_records`
@@ -587,12 +629,14 @@ sync_with: pcr.en-US.md
 
 该行记录至声明门点的直接受控配送燃料、冷藏车辆能源、船舶燃料或运输服务。
 
+原始记录基准　每 1,000 kg 交付参考产品。
+
 - 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：Fuel quantity or transport service / L, kg, MJ, or tonne-km
 - 数量规则：按交付质量、距离、车辆、船舶、制冷、活体暂养和路线记录实测燃料或计算 tonne-km
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 交付参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_records`
@@ -603,12 +647,14 @@ sync_with: pcr.en-US.md
 
 该行记录受控配送期间的产品死亡、包装损坏、活体容器泄漏、退货或温控失效损失。
 
+原始记录基准　每 1,000 kg 交付参考产品。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`；蟹死亡、淘汰品和有机残余物按场址记录选择
 - 流属性/单位：Mass or count / kg or item
 - 数量规则：按原因和去向记录实测配送淘汰质量或只数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 交付参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_records`
@@ -631,7 +677,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明门点的已交付适销产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：交付参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_records`
@@ -659,15 +705,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_biological_stocking_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry | broodstock, larvae, megalopae, juveniles, seed crabs, soft-shell crabs, stocked crabs, and accepted transfer output | hatchery transfer, supplier invoice, fisher or collector declaration where legally allowed, stocking log, health certificate, batch sheet | species; batch id; life stage; supplier, hatchery, collector, or farm; count; mean size; mean mass where measurable; total mass; sex or maturity class where relevant; health status; biosecurity status; transfer date | supplier records, hatchery logs, transfer documents, stocking count, sampling and weighing | item, stage count, carapace width, and kg | each receipt, hatchery batch, nursery transfer, or stocking event | complete production batch or reporting year | supplier, hatchery, nursery, grow-out unit, pond, pen, cage, box, tank, or RAS module | sum accepted counts and masses by batch; calculate mean size, survival, and transfer losses before harvest normalization | signed transfer records, sampling sheet, weighing record, health certificate, permit, or certification evidence |
-| `cp_feed_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry | live feed, formulated feed, trash fish, mollusc meat, broodstock feed, starter feed, and supplementary feed | feed issue log, supplier invoice, feed formulation, farm recipe, leftover record | feed product; feed type; wet/dry/as-fed basis; quantity issued; leftovers; feed source; marine ingredient fraction where relevant; batch id | feed inventory, supplier declarations, farm recipe, feeding logs | kg, g, L, item, or cyst count | each feed issue or batch summary | hatchery, nursery, grow-out, or fattening period | hatchery, nursery, pond, pen, cage, box, tank, or RAS module | normalize net feed supplied to accepted stock, harvest-size output, and reference product; retain wet/dry/live-feed conversion basis | feed purchase records, supplier formulation, farm recipe, stock movement logs |
-| `cp_water_salinity_and_discharge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | controlled water intake, salinity, exchange, recirculation, live holding water, wastewater, and discharge | meter readings, pump logs, sensor records, water-quality tests, discharge permits | intake volume; make-up water; exchanged volume; recirculated volume; discharge volume; salinity; dissolved oxygen; water source; discharge route; treatment | meter, pump runtime calculation, sensor log, permit report, water management log | m3, kg, ppt, kg O2, or test result unit | daily, batch, harvest lot, or reporting period | process-specific operation period | hatchery, nursery, grow-out, fattening unit, live holding, packhouse, and discharge point | reconcile intake, exchange, recirculation, discharge, and retained water; normalize controlled water to process output and reference flow | meter calibration, sensor records, permit report, water-quality monitoring record |
-| `cp_energy_and_fuel_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | electricity, fuel, aeration, pumping, oxygen generation, filtration, chilling, and non-fuel energy | meter reading, utility bill, fuel invoice, tank drawdown, submeter, equipment log | electricity use; fuel type; meter id; process allocation; operating hours; temperature-control service; vessel or pump use | utility bill, submeter, runtime allocation, equipment log, fuel invoice | kWh, MJ, L, or kg | monthly, batch, or reporting period | reporting period and production batch overlap | farm, hatchery, nursery, grow-out unit, live holding area, packhouse, or directly controlled route | allocate by metered subprocess first, then operating hours, water volume, biomass-time, or product mass | utility bill, submeter records, fuel invoice, equipment log, allocation worksheet |
-| `cp_health_treatment_and_chemical_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | disinfectants, medicines, probiotics, salt, lime, oxygen, water-treatment chemicals, and health treatments | treatment log, veterinary or health plan, diagnosis record, purchase invoice, safety data sheet, permit record | product; active ingredient; quantity; concentration; target; diagnosis or purpose; treatment area; date; withdrawal or eligibility status | farm application log, health plan, supplier invoice, chemical inventory, permit report | kg, L, g active ingredient, or m3 gas | each application or treatment period | hatchery, nursery, grow-out, fattening, live holding, or pack-out period | treatment unit, pond, pen, cage, box, tank, RAS, storage area, or packhouse | normalize applied product or active ingredient to process output and reference product; retain non-eligible product segregation | application record, diagnosis record, health plan, invoice, permit or certification evidence |
-| `cp_mortality_molt_residue_and_sludge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout; delivery_to_declared_gate | mortalities, molts, shells, feed residue, sludge, rejects, wastewater, and delivery losses | mortality log, molting log, sludge record, reject sheet, waste manifest, recovery record | count; mass; reason; fate; date; culture unit; shell, molt, sludge, feed residue, wastewater, or reject category | farm log, hatchery log, packhouse reject record, weighing, waste contractor record | item, kg, and m3 | event, batch, harvest lot, delivery route, or reporting period | full production batch, pack-out period, or delivery period | hatchery, nursery, grow-out unit, packhouse, waste handling route, or delivery route | sum by fate and normalize to process output and reference product | signed waste record, mortality log, molting log, sludge record, reject sheet, mass balance |
-| `cp_harvest_and_product_records` | growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | harvest-size product, marketable reference product, off-grade product, and product state | harvest log, grading sheet, sales invoice, dispatch record, pack-out record | harvest date; culture unit; species; product state; whole or declared basis; grade; count; sex or maturity class; mass; destination | harvest weighing, grader records, live holding records, packhouse records, invoice | kg and item | each harvest, holding, or pack-out batch | declared production batch, harvest lot, or reporting period | harvest unit, live holding area, packhouse, and declared gate | reconcile harvested input, marketable output, off-grade product, rejects, holding losses, and reference product | calibrated scale record, sales invoice, dispatch record, batch reconciliation |
-| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use | warehouse issue record, bill of materials, supplier invoice, weighing, submeter | kg, item, and kWh | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | supplier specification, packaging issue sheet, ice record, scale record |
-| `cp_delivery_records` | delivery_to_declared_gate | diesel, vessel fuel, vehicle fuel, generator fuel, delivery service, delivered product, and delivery losses | fuel purchase, tank drawdown, vessel log, vehicle log, delivery log, dispatch note, receiving note | fuel type; quantity; route; vehicle or vessel; distance; load; live-holding or refrigeration service; delivery date; rejects; receiving gate | fuel invoice, tank gauge, vehicle or vessel log, GPS or route log, receiving record | L, kg, MJ, tonne-km, and kg product | each trip, work event, delivery route, or reporting period | delivery period | directly controlled routes, vessels, vehicles, equipment, and declared gate | normalize fuel or tonne-km to product mass; calculate delivery losses; avoid double counting supplier-delivered inputs | fuel invoice, odometer, vessel log, delivery manifest, receiving note |
+| `cp_biological_stocking_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry | broodstock, larvae, megalopae, juveniles, seed crabs, soft-shell crabs, stocked crabs, and accepted transfer output | hatchery transfer, supplier invoice, fisher or collector declaration where legally allowed, stocking log, health certificate, batch sheet | species; batch id; life stage; supplier, hatchery, collector, or farm; count; mean size; mean mass where measurable; total mass; sex or maturity class where relevant; health status; biosecurity status; transfer date | supplier records, hatchery logs, transfer documents, stocking count, sampling and weighing。sum accepted counts and masses by batch; calculate mean size, survival, and transfer losses before harvest normalization | item, stage count, carapace width, and kg | each receipt, hatchery batch, nursery transfer, or stocking event | complete production batch or reporting year | supplier, hatchery, nursery, grow-out unit, pond, pen, cage, box, tank, or RAS module | 每 1 kg 参考流 | signed transfer records, sampling sheet, weighing record, health certificate, permit, or certification evidence |
+| `cp_feed_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry | live feed, formulated feed, trash fish, mollusc meat, broodstock feed, starter feed, and supplementary feed | feed issue log, supplier invoice, feed formulation, farm recipe, leftover record | feed product; feed type; wet/dry/as-fed basis; quantity issued; leftovers; feed source; marine ingredient fraction where relevant; batch id | feed inventory, supplier declarations, farm recipe, feeding logs。normalize net feed supplied to accepted stock, harvest-size output, and reference product; retain wet/dry/live-feed conversion basis | kg, g, L, item, or cyst count | each feed issue or batch summary | hatchery, nursery, grow-out, or fattening period | hatchery, nursery, pond, pen, cage, box, tank, or RAS module | 每 1 kg 参考流 | feed purchase records, supplier formulation, farm recipe, stock movement logs |
+| `cp_water_salinity_and_discharge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | controlled water intake, salinity, exchange, recirculation, live holding water, wastewater, and discharge | meter readings, pump logs, sensor records, water-quality tests, discharge permits | intake volume; make-up water; exchanged volume; recirculated volume; discharge volume; salinity; dissolved oxygen; water source; discharge route; treatment | meter, pump runtime calculation, sensor log, permit report, water management log。reconcile intake, exchange, recirculation, discharge, and retained water; normalize controlled water to process output and reference flow | m3, kg, ppt, kg O2, or test result unit | daily, batch, harvest lot, or reporting period | process-specific operation period | hatchery, nursery, grow-out, fattening unit, live holding, packhouse, and discharge point | 每 1 kg 参考流 | meter calibration, sensor records, permit report, water-quality monitoring record |
+| `cp_energy_and_fuel_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | electricity, fuel, aeration, pumping, oxygen generation, filtration, chilling, and non-fuel energy | meter reading, utility bill, fuel invoice, tank drawdown, submeter, equipment log | electricity use; fuel type; meter id; process allocation; operating hours; temperature-control service; vessel or pump use | utility bill, submeter, runtime allocation, equipment log, fuel invoice。allocate by metered subprocess first, then operating hours, water volume, biomass-time, or product mass | kWh, MJ, L, or kg | monthly, batch, or reporting period | reporting period and production batch overlap | farm, hatchery, nursery, grow-out unit, live holding area, packhouse, or directly controlled route | 每 1 kg 参考流 | utility bill, submeter records, fuel invoice, equipment log, allocation worksheet |
+| `cp_health_treatment_and_chemical_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | disinfectants, medicines, probiotics, salt, lime, oxygen, water-treatment chemicals, and health treatments | treatment log, veterinary or health plan, diagnosis record, purchase invoice, safety data sheet, permit record | product; active ingredient; quantity; concentration; target; diagnosis or purpose; treatment area; date; withdrawal or eligibility status | farm application log, health plan, supplier invoice, chemical inventory, permit report。normalize applied product or active ingredient to process output and reference product; retain non-eligible product segregation | kg, L, g active ingredient, or m3 gas | each application or treatment period | hatchery, nursery, grow-out, fattening, live holding, or pack-out period | treatment unit, pond, pen, cage, box, tank, RAS, storage area, or packhouse | 每 1 kg 参考流 | application record, diagnosis record, health plan, invoice, permit or certification evidence |
+| `cp_mortality_molt_residue_and_sludge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout; delivery_to_declared_gate | mortalities, molts, shells, feed residue, sludge, rejects, wastewater, and delivery losses | mortality log, molting log, sludge record, reject sheet, waste manifest, recovery record | count; mass; reason; fate; date; culture unit; shell, molt, sludge, feed residue, wastewater, or reject category | farm log, hatchery log, packhouse reject record, weighing, waste contractor record。sum by fate and normalize to process output and reference product | item, kg, and m3 | event, batch, harvest lot, delivery route, or reporting period | full production batch, pack-out period, or delivery period | hatchery, nursery, grow-out unit, packhouse, waste handling route, or delivery route | 每 1 kg 参考流 | signed waste record, mortality log, molting log, sludge record, reject sheet, mass balance |
+| `cp_harvest_and_product_records` | growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | harvest-size product, marketable reference product, off-grade product, and product state | harvest log, grading sheet, sales invoice, dispatch record, pack-out record | harvest date; culture unit; species; product state; whole or declared basis; grade; count; sex or maturity class; mass; destination | harvest weighing, grader records, live holding records, packhouse records, invoice。reconcile harvested input, marketable output, off-grade product, rejects, holding losses, and reference product | kg and item | each harvest, holding, or pack-out batch | declared production batch, harvest lot, or reporting period | harvest unit, live holding area, packhouse, and declared gate | 每 1 kg 参考流 | calibrated scale record, sales invoice, dispatch record, batch reconciliation |
+| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use | warehouse issue record, bill of materials, supplier invoice, weighing, submeter。convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | 每 1 kg 参考流 | supplier specification, packaging issue sheet, ice record, scale record |
+| `cp_delivery_records` | delivery_to_declared_gate | diesel, vessel fuel, vehicle fuel, generator fuel, delivery service, delivered product, and delivery losses | fuel purchase, tank drawdown, vessel log, vehicle log, delivery log, dispatch note, receiving note | fuel type; quantity; route; vehicle or vessel; distance; load; live-holding or refrigeration service; delivery date; rejects; receiving gate | fuel invoice, tank gauge, vehicle or vessel log, GPS or route log, receiving record。normalize fuel or tonne-km to product mass; calculate delivery losses; avoid double counting supplier-delivered inputs | L, kg, MJ, tonne-km, and kg product | each trip, work event, delivery route, or reporting period | delivery period | directly controlled routes, vessels, vehicles, equipment, and declared gate | 每 1 kg 参考流 | fuel invoice, odometer, vessel log, delivery manifest, receiving note |
 
 ### 计算规则
 
@@ -680,6 +726,8 @@ sync_with: pcr.en-US.md
 | `reconcile_packout_mass` | harvest_live_holding_chilling_and_packout | harvested_input_mass = reference_product_mass + offgrade_saleable_mass + reject_mass + measured holding, mortality, drainage, or cleaning loss on the same product-form basis. | harvested_input_mass; reference_product_mass; offgrade_mass; reject_mass; holding_loss | pack-out mass balance | `mass-balance-identity` |
 | `calculate_packaging_and_ice_mass` | packaging, ice, oxygen, and reusable container rows | material_mass = item_count * tare_or_supplier_mass, adjusted for reuse allocation where applicable. | item count; tare mass; supplier mass; reuse rate; ice mass | kg packaging, ice, oxygen, or container service per reference product | `mass-balance-identity` |
 | `calculate_delivery_transport_service` | delivery_to_declared_gate | transport_service = delivered_product_mass_tonnes * one-way controlled delivery distance. | delivered mass; controlled distance; route | tonne-kilometres | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

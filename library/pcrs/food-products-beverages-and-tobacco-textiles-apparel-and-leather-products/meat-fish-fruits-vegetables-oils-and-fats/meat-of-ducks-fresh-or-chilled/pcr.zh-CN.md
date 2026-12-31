@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净质量 |
 | How well | 在适用检验和卫生控制下适合人类食用；从未冻结；已声明胴体或分割形态、骨和皮状态、包装及产品温度 |
 | How long or cycle | 一个在设施门口放行的生产批次；不赋予使用阶段持续时间 |
-| reference_flow_link | 参考数量为已声明可销售鸭肉产品的实测净质量；运输包装不计入，除非明确纳入并单独报告 |
+| reference_flow_link | `reference_duck_meat_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 鸭肉，新鲜或冷藏 `787f4c92-60eb-4533-8ee0-a0fbeda9d5c8` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 鸭种或商业类型；整胴体或分割品；带骨或去骨；带皮或去皮；包装是否计入；新鲜或冷藏状态；从未冻结确认；发运温度；食用产率口径；设施地理范围；生产期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考数量为已声明可销售鸭肉产品的实测净质量；运输包装不计入，除非明确纳入并单独报告
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给加工批次的实测交付活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
@@ -124,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给屠宰整理的计量用水，扣除单独计量的循环用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给本过程的计量或发票协调设施能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -170,7 +172,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到生产期并经库存变化调整的消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_records`
@@ -200,13 +202,15 @@ sync_with: pcr.en-US.md
 
 按照设施声明的食用产率口径，记录脱毛、去内脏、检验和清洗后送入冷却的质量。
 
+原始记录基准　每 kg 本过程输出并与参考产品协调。
+
 - 选定流：整理后鸭胴体；Tiangong UUID 未解析
 - 流属性/单位：质量 / kg
 - 数量规则：送入冷却的实测整理后胴体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 本过程输出并与参考产品协调
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
 - 来源：`fao-leap-poultry-2016`
@@ -223,13 +227,15 @@ sync_with: pcr.en-US.md
 
 按独立产品和去向记录可食用内脏及其他单独销售物料；这些输出不计入参考鸭肉质量。
 
+原始记录基准　每 1 kg 交付活鸭以及每 1 kg 参考产品。
+
 - 选定流：已声明鸭屠宰共产品；Tiangong UUID 未解析
 - 流属性/单位：质量 / kg
 - 数量规则：按共产品流及去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 交付活鸭以及每 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_waste_records`
 - 来源：`fao-leap-poultry-2016`
@@ -253,7 +259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按流和去向实测质量，废物与可销售共产品状态分别保留
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_waste_records`
@@ -276,7 +282,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按报告期计量排放体积和采样浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -309,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于 `dressed_duck_carcass` 转移输出，仅对有记录的储存转移差异调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_mass_balance`
@@ -324,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量使用量，或使用有记录的方法从设施电力记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -347,7 +353,7 @@ sync_with: pcr.en-US.md
 - 数量规则：年补充质量分配给所服务系统，并协调期初和期末库存
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -370,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购量减库存变化和单独测量的包装废物
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_records`
@@ -400,12 +406,14 @@ sync_with: pcr.en-US.md
 
 记录设施门口放行的实测净质量，并与全部已声明参考流限定信息一致。
 
+产出计量　实测净质量归一化后的 1 kg 参考输出。
+
 - 选定流：鸭肉，新鲜或冷藏 `787f4c92-60eb-4533-8ee0-a0fbeda9d5c8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测净质量归一化后的 1 kg 参考输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_batch_mass_balance`
@@ -431,7 +439,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按流和去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_waste_records`
@@ -456,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：协调补充量减有记录回收量和库存变化，并分配给所服务系统
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -485,7 +493,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给处理操作的计量或库存协调使用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出，以及每 m3 或 kg 被处理物流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -510,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于产生过程连接输出，并按有记录储存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_records`
@@ -528,13 +536,15 @@ sync_with: pcr.en-US.md
 
 将任何可销售的炼制物、回收脂肪、肉骨粉或能源作为独立产品记录实测数量、去向和收入证据。
 
+原始记录基准　每 1 kg 参考鸭肉输出。
+
 - 选定流：按实际身份分类的回收产品；Tiangong UUID 未解析
 - 流属性/单位：质量或能量 / kg、kWh 或 MJ
 - 数量规则：按产品和去向实测输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_waste_records`
 - 来源：`fao-leap-poultry-2016`; `eu-sa-bref-2023`
@@ -550,7 +560,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按流和去向实测输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -575,7 +585,7 @@ sync_with: pcr.en-US.md
 - 数量规则：对各污染物使用排放体积乘代表性浓度，并保留采样口径
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考鸭肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater`
@@ -605,14 +615,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass_balance` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | 活体投入、整理后胴体、可销售肉、返工、损失和库存变化 | 地磅、校准秤、批次及生产记录 | lot_id; duck_type; live_mass; dead_or_condemned_mass; dressed_mass; saleable_mass; rework_mass; stock_change; cut_form; bone_skin_status | 将批次秤与日生产总量协调并调查未匹配质量 | kg | 每批，按日和月汇总 | 可行时至少连续 12 个代表性月份 | 每个纳入设施和生产线 | 汇总口径一致的湿重字段；保留批次可追溯性；仅在月度协调后归一化 | 校准记录、批次日志、协调签核以及含水率或滴水损失约定 |
-| `cp_water_and_wastewater` | `duck_slaughter_dressing`; `residuals_and_wastewater_management` | 供水、回用水、废水体积和污染负荷 | 仪表、发票、流量计及代表性实验室样品 | meter_start; meter_end; source; reuse_volume; discharge_volume; sample_time; COD; BOD; TSS; nitrogen; phosphorus; other_regulated_parameters | 按一致间隔读表，并将流量加权或有依据的代表性浓度与排放体积匹配 | m3 和 mg/L 或 kg/m3 | 连续或每日计量；按许可和过程变异性采样 | 至少 12 个代表性月份 | 每个设施；可得时对主要操作分表计量 | 购入或取用水减有记录的非工艺用水；污染负荷 = 体积 × 浓度并换算单位 | 仪表校准、发票协调、实验室认可或经验证方法、采样计划 |
-| `cp_energy_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | 按过程分类的电力和燃料 | 分表、公用事业发票、燃料收据、罐存和库存记录 | carrier; meter_start; meter_end; purchase; opening_stock; closing_stock; process_share; heating_value; conversion_factor | 优先使用分表；否则以设备、运行时间或工程证据记录设施总量分配 | 按载能体使用 kWh、MJ、kg、L 或 m3 | 每月，并保留可得的间隔数据 | 至少 12 个代表性月份 | 每个设施和主要能源系统 | 协调采购和库存；保留载能体分别总量；始终使用有记录的低位或高位热值换算 | 仪表和发票协调、燃料规格、分配工作表、能量平衡审查 |
-| `cp_material_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | 清洁剂和包装 | 采购、配方、库存及废物记录 | material_id; formulation; active_concentration; purchase_mass; opening_stock; closing_stock; returned_mass; waste_mass; product_assignment | 按声明配方和包装材料进行库存变化调整的物料平衡 | kg | 每月 | 至少 12 个代表性月份 | 每个设施和产品系列 | 消耗量 = 采购 + 期初库存 - 期末库存 - 退货；协调包装产品输出和废物 | 发票、盘点、物料清单、包装规格、化学品安全数据表 |
+| `cp_batch_mass_balance` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | 活体投入、整理后胴体、可销售肉、返工、损失和库存变化 | 地磅、校准秤、批次及生产记录 | lot_id; duck_type; live_mass; dead_or_condemned_mass; dressed_mass; saleable_mass; rework_mass; stock_change; cut_form; bone_skin_status | 将批次秤与日生产总量协调并调查未匹配质量。汇总口径一致的湿重字段；保留批次可追溯性；仅在月度协调后归一化 | kg | 每批，按日和月汇总 | 可行时至少连续 12 个代表性月份 | 每个纳入设施和生产线 | 每 1 kg 参考流 | 校准记录、批次日志、协调签核以及含水率或滴水损失约定 |
+| `cp_water_and_wastewater` | `duck_slaughter_dressing`; `residuals_and_wastewater_management` | 供水、回用水、废水体积和污染负荷 | 仪表、发票、流量计及代表性实验室样品 | meter_start; meter_end; source; reuse_volume; discharge_volume; sample_time; COD; BOD; TSS; nitrogen; phosphorus; other_regulated_parameters | 按一致间隔读表，并将流量加权或有依据的代表性浓度与排放体积匹配。购入或取用水减有记录的非工艺用水；污染负荷 = 体积 × 浓度并换算单位 | m3 和 mg/L 或 kg/m3 | 连续或每日计量；按许可和过程变异性采样 | 至少 12 个代表性月份 | 每个设施；可得时对主要操作分表计量 | 每 1 kg 参考流 | 仪表校准、发票协调、实验室认可或经验证方法、采样计划 |
+| `cp_energy_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | 按过程分类的电力和燃料 | 分表、公用事业发票、燃料收据、罐存和库存记录 | carrier; meter_start; meter_end; purchase; opening_stock; closing_stock; process_share; heating_value; conversion_factor | 优先使用分表；否则以设备、运行时间或工程证据记录设施总量分配。协调采购和库存；保留载能体分别总量；始终使用有记录的低位或高位热值换算 | 按载能体使用 kWh、MJ、kg、L 或 m3 | 每月，并保留可得的间隔数据 | 至少 12 个代表性月份 | 每个设施和主要能源系统 | 每 1 kg 参考流 | 仪表和发票协调、燃料规格、分配工作表、能量平衡审查 |
+| `cp_material_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | 清洁剂和包装 | 采购、配方、库存及废物记录 | material_id; formulation; active_concentration; purchase_mass; opening_stock; closing_stock; returned_mass; waste_mass; product_assignment | 按声明配方和包装材料进行库存变化调整的物料平衡。消耗量 = 采购 + 期初库存 - 期末库存 - 退货；协调包装产品输出和废物 | kg | 每月 | 至少 12 个代表性月份 | 每个设施和产品系列 | 每 1 kg 参考流 | 发票、盘点、物料清单、包装规格、化学品安全数据表 |
 | `cp_temperature_records` | `duck_chilling_cutting_packaging` | 冷却和设施门口产品状态 | 校准探针、连续记录器及放行记录 | lot_id; timestamp; location; product_temperature; room_temperature; corrective_action; release_status; never_frozen_confirmation | 根据适用食品安全计划测量代表性产品点并保留时间温度历程 | °C | 连续监控库温并逐批放行测量 | 完整报告期 | 每个冷却、分割、储存和发运区域 | 保留原始值；报告批次最大值和异常，不得以平均值掩盖不符合 | 探针校准、记录器记录、HACCP 验证、放行授权、纠正措施记录 |
-| `cp_coproduct_and_waste_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | 共产品、残余物、判废物和废物 | 秤、转移单、发票、处置记录和去向确认 | stream_id; status; mass; moisture_basis; destination; revenue; treatment_cost; currency; date; transport_inclusion | 可行时称量每股物料，并保留区分产品、残余物和废物状态的证据 | kg 和货币 | 每次发运，按月汇总 | 与主要生产数据相同期间 | 每个设施和外部去向 | 按流和状态汇总；分配使用一致净收入期间；与质量平衡协调 | 秤记录、发票、废物联单、去向收据、法规分类、分配审查 |
-| `cp_refrigerant_records` | `duck_chilling_cutting_packaging` | 制冷剂库存、补充、回收和泄漏 | 维护日志、钢瓶记录、检漏和设备清单 | refrigerant; charge; opening_stock; purchases; recovered; closing_stock; system_served; leak_event | 按每种化学物和系统协调；存在维护记录时不得用通用因子推断泄漏 | kg | 每次维护事件及年度协调 | 至少 12 个代表性月份 | 服务于前景边界的每个制冷系统 | 估算释放 = 采购 + 期初库存 - 期末库存 - 回收 - 有记录转移，并进行非负协调 | 认证维护记录、钢瓶收据、检漏结果、设备清单 |
-| `cp_treatment_records` | `residuals_and_wastewater_management` | 场内处理投入和输出 | 处理仪表、操作日志、实验室结果和转移记录 | treatment_route; input_mass_or_volume; energy; chemicals; recovered_product; sludge; discharge; operating_time | 将每条处理路线与接受的物流和实测输出协调 | kg、m3、kWh 和 MJ | 每日或每批，按月汇总 | 与生产数据相同期间 | 每个场内处理单元 | 按处理路线汇总；干湿基准和污染负荷分别计算 | 操作日志、仪表校准、实验室结果、处理性能审查 |
+| `cp_coproduct_and_waste_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | 共产品、残余物、判废物和废物 | 秤、转移单、发票、处置记录和去向确认 | stream_id; status; mass; moisture_basis; destination; revenue; treatment_cost; currency; date; transport_inclusion | 可行时称量每股物料，并保留区分产品、残余物和废物状态的证据。按流和状态汇总；分配使用一致净收入期间；与质量平衡协调 | kg 和货币 | 每次发运，按月汇总 | 与主要生产数据相同期间 | 每个设施和外部去向 | 每 1 kg 参考流 | 秤记录、发票、废物联单、去向收据、法规分类、分配审查 |
+| `cp_refrigerant_records` | `duck_chilling_cutting_packaging` | 制冷剂库存、补充、回收和泄漏 | 维护日志、钢瓶记录、检漏和设备清单 | refrigerant; charge; opening_stock; purchases; recovered; closing_stock; system_served; leak_event | 按每种化学物和系统协调；存在维护记录时不得用通用因子推断泄漏。估算释放 = 采购 + 期初库存 - 期末库存 - 回收 - 有记录转移，并进行非负协调 | kg | 每次维护事件及年度协调 | 至少 12 个代表性月份 | 服务于前景边界的每个制冷系统 | 每 1 kg 参考流 | 认证维护记录、钢瓶收据、检漏结果、设备清单 |
+| `cp_treatment_records` | `residuals_and_wastewater_management` | 场内处理投入和输出 | 处理仪表、操作日志、实验室结果和转移记录 | treatment_route; input_mass_or_volume; energy; chemicals; recovered_product; sludge; discharge; operating_time | 将每条处理路线与接受的物流和实测输出协调。按处理路线汇总；干湿基准和污染负荷分别计算 | kg、m3、kWh 和 MJ | 每日或每批，按月汇总 | 与生产数据相同期间 | 每个场内处理单元 | 每 1 kg 参考流 | 操作日志、仪表校准、实验室结果、处理性能审查 |
 
 ### 计算规则
 
@@ -623,6 +633,7 @@ sync_with: pcr.en-US.md
 | `calc_material_consumption` | 清洁剂、包装、燃料和制冷剂 | 消耗量 = 采购 + 期初库存 - 期末库存 - 退货或有记录转移；保留化学物或载能体身份 | 采购和库存记录 | 按材料分类的消耗质量或能量 | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_wastewater_load` | 废水污染物行 | 污染负荷 = 代表性排放体积 × 浓度，并明确换算浓度和体积单位；数据支持时使用流量加权平均 | 排放体积；浓度；采样口径 | 每期间和每 kg 参考产品的 kg 污染物 | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_joint_economic_allocation` | 剩余不可细分联合负荷 | 产品组 i 的分配比例 = 产品组 i 净收入 / 同一设施和期间全部被分配产品组正净收入总和 | 产品数量；同期价格或收入；可分离负荷 | 按产品组分配的前景负荷 | `fao-leap-poultry-2016` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

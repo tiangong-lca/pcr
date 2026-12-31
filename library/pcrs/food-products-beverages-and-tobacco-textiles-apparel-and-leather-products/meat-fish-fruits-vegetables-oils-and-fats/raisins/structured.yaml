@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net edible product mass, excluding packaging"
   how_well: "Sound dried *Vitis vinifera* L. grapes, excluding currant types, meeting the declared moisture, style, treatment, coating, cleanliness, and food-grade specifications"
   how_long_or_cycle: "One released production batch at the packaging-facility gate; storage duration is not part of the functional unit and shall be declared separately when modelled"
-  reference_flow_link: "1 kg of the reference product flow realizes the functional unit"
+  reference_flow_link: "packaged_raisins"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_chain
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative grape-cultivation and other purchased-input datasets matching geography, technology, period, and declared treatment; disclose proxies and data gaps"
   disclosure: "Declare grape identity, drying route and any sequential hybrid, treatment and conditioning steps, release moisture, yield, allocation, packaging configuration, temporal and geographic coverage, exclusions, and upstream dataset choices"
 reference_flow_definition:
-  reference_amount: "1 kg net mass"
+  reference_amount: "1"
   product_flow_ref:
     name: "Raisins"
     uuid: "e2741aa4-2dfe-487f-a0fe-fd5d6dd3302d"
@@ -153,7 +153,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,7 +180,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -206,7 +206,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -239,7 +239,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -266,7 +266,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -298,7 +298,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -324,7 +324,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -356,7 +356,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -380,13 +380,13 @@ process_inventory:
           name: "Water to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calculate water removed from the batch mass-and-moisture balance. Report measured liquid drainage or wastewater separately and do not classify it as water to air."
+          description: "Calculate water removed from the batch mass-and-moisture balance. Report measured liquid drainage or wastewater separately and do not classify it as water to air. Calculation — calculated by calc_drying_water_balance."
           amount:
-            expression: "calculated by calc_drying_water_balance"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -416,7 +416,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -442,7 +442,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -469,7 +469,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -503,7 +503,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -531,7 +531,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -565,7 +565,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -591,7 +591,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -619,7 +619,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -647,13 +647,13 @@ process_inventory:
           flow_ref:
             uuid: "e2741aa4-2dfe-487f-a0fe-fd5d6dd3302d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The reference output is the verified net edible mass of released raisins. Packaging mass and tare remain separate inputs."
+          description: "The reference output is the verified net edible mass of released raisins. Packaging mass and tare remain separate inputs. Output measurement — fixed normalization output of 1 kg verified net raisins."
           amount:
-            expression: "fixed normalization output of 1 kg verified net raisins"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -681,7 +681,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged raisins"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -726,48 +726,48 @@ dataset_production:
       flow_role: "received grapes, water, treatment materials, prepared grapes, and residues"
       record_type: "batch record"
       raw_fields: "batch_id; supplier_lot; grape_species; variety_group; origin; received_mass_kg; incoming_condition; water_kg; material_name; material_mass_kg; prepared_mass_kg; residue_type; residue_mass_kg; destination"
-      collection_method: "calibrated scales, meters, formulation sheets, and waste records reconciled to one batch"
+      collection_method: "calibrated scales, meters, formulation sheets, and waste records reconciled to one batch. sum by identified flow and batch, then divide by verified net packaged output"
       unit: "kg"
       frequency: "every batch"
       temporal_coverage: "all batches in represented production period"
       site_scope: "all included receiving and pre-treatment operations"
-      aggregation_rule: "sum by identified flow and batch, then divide by verified net packaged output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; supplier certificates; formulation records; batch mass balance; waste transfer records"
     - protocol_id: cp_drying_batch
       process_id: "grape_drying"
       flow_role: "grape input, energy carriers, dried output, moisture, and water removed"
       record_type: "batch and meter record"
       raw_fields: "batch_id; drying_technique; sequence; grape_input_kg; input_moisture_pct; energy_carrier; energy_quantity; energy_unit; dried_output_kg; exit_moisture_pct; liquid_loss_kg; drying_time"
-      collection_method: "batch-linked scales, moisture tests, utility meters, invoices, and equipment logs"
+      collection_method: "batch-linked scales, moisture tests, utility meters, invoices, and equipment logs. reconcile energy to batch; calculate output-weighted moisture and batch mass balance; normalize to net packaged output"
       unit: "kg; % by mass; kWh; MJ; h"
       frequency: "every batch and meter period"
       temporal_coverage: "all represented drying batches, covering seasonal variation"
       site_scope: "all declared drying equipment and stages"
-      aggregation_rule: "reconcile energy to batch; calculate output-weighted moisture and batch mass balance; normalize to net packaged output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and moisture-method records; meter reconciliation; route log; mass-balance closure"
     - protocol_id: cp_finishing_batch
       process_id: "raisin_finishing"
       flow_role: "dried input, conditioning materials, energy, accepted raisins, and residues"
       record_type: "batch record"
       raw_fields: "batch_id; dried_input_kg; operation; water_added_kg; material_name; material_mass_kg; energy_quantity; energy_unit; accepted_mass_kg; release_moisture_pct; style; treatment_status; residue_type; residue_mass_kg; destination"
-      collection_method: "calibrated scales, laboratory or validated moisture method, formulation sheets, meters, and disposition records"
+      collection_method: "calibrated scales, laboratory or validated moisture method, formulation sheets, meters, and disposition records. sum separately by flow; mass-weight moisture results; normalize to net packaged output"
       unit: "kg; % by mass; kWh; MJ"
       frequency: "every batch"
       temporal_coverage: "all finishing batches in represented period"
       site_scope: "all included conditioning, cleaning, sorting, coating, and pasteurization operations"
-      aggregation_rule: "sum separately by flow; mass-weight moisture results; normalize to net packaged output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration and test records; food-grade supplier specification; batch release; residue reconciliation"
     - protocol_id: cp_packaging_batch
       process_id: "raisin_packaging"
       flow_role: "raisin input, net output, packaging materials, energy, and scrap"
       record_type: "packaging run record"
       raw_fields: "batch_id; package_format; units_filled; declared_net_mass_kg; verified_net_mass_kg; tare_kg; material_name; material_mass_kg; energy_quantity; energy_unit; scrap_type; scrap_mass_kg; destination"
-      collection_method: "check-weigher or calibrated scales, packaging bill of materials, stock reconciliation, meters, and scrap records"
+      collection_method: "check-weigher or calibrated scales, packaging bill of materials, stock reconciliation, meters, and scrap records. calculate verified net output; sum each packaging material and waste route separately; normalize to net output"
       unit: "kg; kWh; MJ; count"
       frequency: "every packaging run"
       temporal_coverage: "all runs associated with represented raisin batches"
       site_scope: "all included bulk and retail packaging configurations"
-      aggregation_rule: "calculate verified net output; sum each packaging material and waste route separately; normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale checks; legal-metrology or internal verification record; bill of materials; stock and scrap reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -898,19 +898,19 @@ data_sources:
     used_for: "functional unit, reference flow, system boundary, inventory completeness, multi-functionality hierarchy, foreground data quality, representativeness, and dataset disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:487b025e6b6ebd04efe9010289bffae586a071194b9f0cacdeaa9291489751da"
+  source_sha256: "sha256:0bed592084b88983b5d12cb5d6dbf721f6f4074ca86a714c888b1c802b5afbcd"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6056"
+    - unit_id: "normative_6115"
       family: "system_boundary"
       span:
         start:
-          offset: 6056
-          line: 63
+          offset: 6115
+          line: 67
           column: 1
         end:
-          offset: 8600
-          line: 83
+          offset: 8659
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Sound grapes received at the raisin-producing facility, with supplier, grape identity, origin, received mass, and incoming moisture or equivalent condition declared |\n| starting_condition_role | Upstream product input to the foreground raisin-production system |\n| product_classification_scope | Raisins as a semantic product category, with CPC 3.0 code 21411 retained only as an external classification reference |\n| recursive_input_rule | Purchased raisins or partly dried grapes used as an input shall remain a separate upstream product exchange with origin and processing state declared; do not relabel them as fresh grapes or recreate their upstream burdens inside the receiving process |\n| upstream_dataset_requirement | Link representative grape-cultivation and other purchased-input datasets matching geography, technology, period, and declared treatment; disclose proxies and data gaps |\n| disclosure | Declare grape identity, drying route and any sequential hybrid, treatment and conditioning steps, release moisture, yield, allocation, packaging configuration, temporal and geographic coverage, exclusions, and upstream dataset choices |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_chain` | foreground raisin production | Include receipt and actual pre-treatment, the declared drying route, finishing and moisture conditioning, and packaging, together with all material, water, energy, waste, and direct elementary flows that cross those process boundaries. | `codex-cxs-360-2020`, `eu-pef-2021-2279` |\n| `boundary_route_exclusivity` | drying techniques | Model the technique actually used. Sun or solar drying and heated dehydration are alternatives unless batch evidence shows a sequential hybrid; a hybrid shall state sequence and meter each energy input without duplicate drying burden. | `codex-cxs-360-2020` |\n| `boundary_upstream_grapes` | received grapes and partly processed grape inputs | Keep cultivation and any supplier-side drying or treatment in linked upstream datasets, while preserving grape identity and received processing state at the foreground boundary. | `eu-pef-2021-2279` |\n| `boundary_downstream` | distribution, storage, use, and end of life | Exclude these stages from the packaging-gate foreground dataset, identify the exclusion, and add representative downstream stages when a full life-cycle result is produced. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -929,12 +929,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6056
-              line: 63
+              offset: 6115
+              line: 67
               column: 1
             end:
-              offset: 6077
-              line: 63
+              offset: 6136
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -949,16 +949,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32654"
+    - unit_id: "normative_32789"
       family: "allocation"
       span:
         start:
-          offset: 32654
-          line: 569
+          offset: 32789
+          line: 577
           column: 1
         end:
-          offset: 34036
-          line: 578
+          offset: 34171
+          line: 586
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared receiving, drying, finishing, and packaging operations | Avoid allocation by subdividing batches, lines, or metered operations whenever separate records are available. | `eu-pef-2021-2279` |\n| `allocation_physical_then_other` | unavoidable multi-functional operations | When subdivision is not possible, use and document a relevant causal physical relationship. Use another relationship, such as economic value, only when no defensible physical relationship exists; disclose quantities, prices, period, and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_residue_status` | rejected grapes, stems, seeds, recovered raisins, and other outputs | Treat an output sent for disposal as waste and assign its treatment to the process. If an output is sold or used as a co-product, preserve its mass and destination and apply the declared allocation hierarchy; do not award an undocumented avoided-burden credit. | `eu-pef-2021-2279` |\n| `allocation_packaging_line` | shared packaging utilities | Allocate shared packaging energy and consumables using a measured driver that reflects causality, such as machine time, filled net mass, or package count; state the driver and ensure all line outputs are covered. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -977,12 +977,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32654
-              line: 569
+              offset: 32789
+              line: 577
               column: 1
             end:
-              offset: 32694
-              line: 569
+              offset: 32829
+              line: 577
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -997,16 +997,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41192"
+    - unit_id: "normative_41569"
       family: "validation"
       span:
         start:
-          offset: 41192
-          line: 609
+          offset: 41569
+          line: 619
           column: 1
         end:
-          offset: 43526
-          line: 622
+          offset: 43903
+          line: 632
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference flow | Confirm the exact Raisins product-flow UUID, Mass property UUID, Units of mass UUID, 1 kg net amount, and every required qualifier; reject a gross-package-mass reference. | `unsd-cpc-3-21411`, `codex-cxs-360-2020` |\n| `validation_grape_identity` | product and inputs | Confirm sound dried *Vitis vinifera* grape identity and exclusion of currant types and other dried fruits; verify that upstream starting condition matches fresh, partly dried, or purchased-raisin inputs actually used. | `codex-cxs-360-2020` |\n| `validation_route_exclusivity` | drying inventory | Confirm one declared primary drying technique per batch, or a documented sequential hybrid. Reject simultaneous sun/solar and heated-route burdens when no hybrid evidence exists. | `codex-cxs-360-2020` |\n| `validation_moisture_and_conditioning` | released raisins | Confirm the release moisture result, applicable product style, test method, and all water addition, further drying, pasteurization, treatment, or coating records; apply the Codex maximum corresponding to the declared type. | `codex-cxs-360-2020` |\n| `validation_mass_balance` | all four processes | Confirm linked intermediate masses and investigate unexplained mass-balance gaps; moisture removed to air, wastewater, residues, recovered product, and packaging scrap shall not be silently omitted or double counted. | `eu-pef-2021-2279` |\n| `validation_packaging_net_mass` | packaged output | Confirm package format, packaging material masses, tare, verified net edible raisin mass, and separate packaging scrap; normalized net output shall equal exactly 1 kg. | `codex-cxs-360-2020`, `eu-pef-2021-2279` |\n| `validation_foreground_priority` | important inventory flows | Confirm that actual batch records produce inventory values. Flag any retained `reasoned_estimate` as provisional and require its applicability, temporary status, and replacement trigger to remain disclosed. | `eu-pef-2021-2279` |\n| `validation_allocation` | shared or multi-output operations | Confirm subdivision first, documented causal allocation when unavoidable, full coverage of outputs, and disclosure of any non-physical relationship and sensitivity. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1025,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41192
-              line: 609
+              offset: 41569
+              line: 619
               column: 1
             end:
-              offset: 41214
-              line: 609
+              offset: 41591
+              line: 619
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1049,259 +1049,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_chain"
       identity_kind: "explicit"
-      unit_id: "normative_6056"
+      unit_id: "normative_6115"
       source_span:
         start:
-          offset: 7390
-          line: 78
+          offset: 7449
+          line: 82
           column: 1
         end:
-          offset: 7733
-          line: 78
+          offset: 7792
+          line: 82
           column: 344
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_6056"
+      unit_id: "normative_6115"
       source_span:
         start:
-          offset: 7734
-          line: 79
+          offset: 7793
+          line: 83
           column: 1
         end:
-          offset: 8046
-          line: 79
+          offset: 8105
+          line: 83
           column: 313
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_grapes"
       identity_kind: "explicit"
-      unit_id: "normative_6056"
+      unit_id: "normative_6115"
       source_span:
         start:
-          offset: 8047
-          line: 80
+          offset: 8106
+          line: 84
           column: 1
         end:
-          offset: 8330
-          line: 80
+          offset: 8389
+          line: 84
           column: 284
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_6056"
+      unit_id: "normative_6115"
       source_span:
         start:
-          offset: 8331
-          line: 81
+          offset: 8390
+          line: 85
           column: 1
         end:
-          offset: 8598
-          line: 81
+          offset: 8657
+          line: 85
           column: 268
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_32654"
+      unit_id: "normative_32789"
       source_span:
         start:
-          offset: 32767
-          line: 573
+          offset: 32902
+          line: 581
           column: 1
         end:
-          offset: 32999
-          line: 573
+          offset: 33134
+          line: 581
           column: 233
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_32654"
+      unit_id: "normative_32789"
       source_span:
         start:
-          offset: 33000
-          line: 574
+          offset: 33135
+          line: 582
           column: 1
         end:
-          offset: 33351
-          line: 574
+          offset: 33486
+          line: 582
           column: 352
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_32654"
+      unit_id: "normative_32789"
       source_span:
         start:
-          offset: 33352
-          line: 575
+          offset: 33487
+          line: 583
           column: 1
         end:
-          offset: 33737
-          line: 575
+          offset: 33872
+          line: 583
           column: 386
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_packaging_line"
       identity_kind: "explicit"
-      unit_id: "normative_32654"
+      unit_id: "normative_32789"
       source_span:
         start:
-          offset: 33738
-          line: 576
+          offset: 33873
+          line: 584
           column: 1
         end:
-          offset: 34034
-          line: 576
+          offset: 34169
+          line: 584
           column: 297
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 41287
-          line: 613
+          offset: 41664
+          line: 623
           column: 1
         end:
-          offset: 41555
-          line: 613
+          offset: 41932
+          line: 623
           column: 269
     - pointer: "/validation_rules/1"
       rule_id: "validation_grape_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 41556
-          line: 614
+          offset: 41933
+          line: 624
           column: 1
         end:
-          offset: 41851
-          line: 614
+          offset: 42228
+          line: 624
           column: 296
     - pointer: "/validation_rules/2"
       rule_id: "validation_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 41852
-          line: 615
+          offset: 42229
+          line: 625
           column: 1
         end:
-          offset: 42109
-          line: 615
+          offset: 42486
+          line: 625
           column: 258
     - pointer: "/validation_rules/3"
       rule_id: "validation_moisture_and_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 42110
-          line: 616
+          offset: 42487
+          line: 626
           column: 1
         end:
-          offset: 42419
-          line: 616
+          offset: 42796
+          line: 626
           column: 310
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 42420
-          line: 617
+          offset: 42797
+          line: 627
           column: 1
         end:
-          offset: 42710
-          line: 617
+          offset: 43087
+          line: 627
           column: 291
     - pointer: "/validation_rules/5"
       rule_id: "validation_packaging_net_mass"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 42711
-          line: 618
+          offset: 43088
+          line: 628
           column: 1
         end:
-          offset: 42977
-          line: 618
+          offset: 43354
+          line: 628
           column: 267
     - pointer: "/validation_rules/6"
       rule_id: "validation_foreground_priority"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 42978
-          line: 619
+          offset: 43355
+          line: 629
           column: 1
         end:
-          offset: 43272
-          line: 619
+          offset: 43649
+          line: 629
           column: 295
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 43273
-          line: 620
+          offset: 43650
+          line: 630
           column: 1
         end:
-          offset: 43524
-          line: 620
+          offset: 43901
+          line: 630
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6056"
+      unit_id: "normative_6115"
       source_span:
         start:
-          offset: 6056
-          line: 63
-          column: 1
-        end:
-          offset: 6077
-          line: 63
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6056"
-      source_span:
-        start:
-          offset: 6105
+          offset: 6115
           line: 67
           column: 1
         end:
-          offset: 7317
-          line: 74
+          offset: 6136
+          line: 67
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6115"
+      source_span:
+        start:
+          offset: 6164
+          line: 71
+          column: 1
+        end:
+          offset: 7376
+          line: 78
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32654"
+      unit_id: "normative_32789"
       source_span:
         start:
-          offset: 32654
-          line: 569
+          offset: 32789
+          line: 577
           column: 1
         end:
-          offset: 32694
-          line: 569
+          offset: 32829
+          line: 577
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41192"
+      unit_id: "normative_41569"
       source_span:
         start:
-          offset: 41192
-          line: 609
+          offset: 41569
+          line: 619
           column: 1
         end:
-          offset: 41214
-          line: 609
+          offset: 41591
+          line: 619
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1310,5 +1310,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:487b025e6b6ebd04efe9010289bffae586a071194b9f0cacdeaa9291489751da"
-  generated_content_sha256: "sha256:f790353699ee786d83228204f7e561e1c46cd57e350b14b38a7dd5543bc20598"
+    sha256: "sha256:0bed592084b88983b5d12cb5d6dbf721f6f4074ca86a714c888b1c802b5afbcd"
+  generated_content_sha256: "sha256:c748d8ec2ff2455ab7ee4bdb71600714b1c8e3d2e0303d14ed8a148d89722d2f"

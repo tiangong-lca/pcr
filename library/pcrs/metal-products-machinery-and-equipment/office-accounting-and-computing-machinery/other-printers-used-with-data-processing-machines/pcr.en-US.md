@@ -33,11 +33,11 @@ The default is a gate-to-gate manufacturing module. It is not a complete product
 | How much | 1 kg net accepted printer output as a declared manufacturing unit; retain the model-specific mass per device. |
 | How well | Pass documented connectivity, feed and print-quality acceptance criteria; declare resolution, printable width, speed and media compatibility. |
 | How long or cycle | One manufacturing delivery cycle. Service-life duration and lifetime print throughput are not assumed and must be collected for downstream service comparisons. |
-| reference_flow_link | finished_printer |
+| reference_flow_link | `finished_printer` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other printers used with data processing machines `ab2017fe-300f-4fa2-ab9c-10bfd897b2d7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,7 +96,7 @@ Only for a purchased moulded ABS housing; record net issues, returns and rejects
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -110,7 +110,7 @@ Purchased controller board including fitted components; exclude any board alread
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -124,7 +124,7 @@ Include internal or supplied external power supply with its integral cable; do n
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -138,7 +138,7 @@ inclusion_condition: impact printing route. Purchased integrated chassis, printh
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -152,7 +152,7 @@ inclusion_condition: direct thermal or thermal transfer route. Purchased integra
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -166,7 +166,7 @@ Meter assembly, firmware loading, testing, rework and packing electricity togeth
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -180,7 +180,7 @@ inclusion_condition: impact printer testing or supplied starter cartridge. Recor
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -194,7 +194,7 @@ inclusion_condition: wax-ribbon thermal transfer route. Measure issued roll mass
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -208,7 +208,7 @@ inclusion_condition: testing on uncoated woodfree paper. Weigh paper consumed by
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -222,7 +222,7 @@ inclusion_condition: direct thermal testing. Measure coated paper excluding the 
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -236,7 +236,7 @@ inclusion_condition: corrugated shipping box is supplied. Record box mass outsid
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -249,12 +249,14 @@ inclusion_condition: corrugated shipping box is supplied. Record box mass outsid
 
 Accepted complete printer at factory gate; reference output is 1 kg net product including its declared supplied power supply and starter cartridge, excluding shipping packaging.
 
+Output measurement — Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
+
 - Selected flow: Other printers used with data processing machines `ab2017fe-300f-4fa2-ab9c-10bfd897b2d7`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -270,7 +272,7 @@ inclusion_condition: ordinary paper test waste leaves the line. Weigh separately
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -284,7 +286,7 @@ inclusion_condition: thermal test paper is discarded. Record coating chemistry a
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -298,7 +300,7 @@ inclusion_condition: a spent impact ribbon cartridge is discarded during testing
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -312,7 +314,7 @@ inclusion_condition: a whole printer is scrapped after failed testing. Record ac
 - Amount rule: Use the batch exchange ledger divided by accepted net printer mass; keep route-absent flows explicitly not applicable.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted printer output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly`
@@ -327,11 +329,13 @@ inclusion_condition: a whole printer is scrapped after failed testing. Record ac
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_assembly | assembly | Every listed exchange | Batch ledger and meter record | model, batch, dates, technology, item id, supplied contents, issues, returns, stock change, accepted count/mass, rejects, test media/ribbon, meter readings, waste recipient | Reconcile weighed issues/returns with BOM, meter logs, acceptance records and waste transfers | kg; MJ; item | Each batch and meter interval | One disclosed consecutive production period including shutdown and rework; report seasonal representativeness | One factory and identified lines | Sum attributable quantities and divide by accepted net output mass; never average batch ratios without output weighting | Calibrations, supplier declarations, BOM version, traceable logs and balance reconciliation |
+| cp_assembly | assembly | Every listed exchange | Batch ledger and meter record | model, batch, dates, technology, item id, supplied contents, issues, returns, stock change, accepted count/mass, rejects, test media/ribbon, meter readings, waste recipient | Reconcile weighed issues/returns with BOM, meter logs, acceptance records and waste transfers. Sum attributable quantities and divide by accepted net output mass; never average batch ratios without output weighting | kg; MJ; item | Each batch and meter interval | One disclosed consecutive production period including shutdown and rework; report seasonal representativeness | One factory and identified lines | per 1 kg reference flow | Calibrations, supplier declarations, BOM version, traceable logs and balance reconciliation |
 
 ### Calculation Rules
 

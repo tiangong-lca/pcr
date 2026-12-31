@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 锰铁生产企业厂门处 1 kg 可销售锰铁净质量 |
 | How well | 满足已声明的碳牌号、锰含量、杂质限值和粒度规格 |
 | How long or cycle | 一个生产报告期，终点为合格固态产品具备发运条件 |
-| reference_flow_link | 已声明参考产品流恰好 1 kg 表示该功能单位 |
+| reference_flow_link | `reference_ferromanganese` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 锰铁合金，块状 `2f5d9ece-fe82-4e6d-a12d-47366582ec48` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 碳牌号；锰含量；杂质规格；粒度范围；产品状态；熔炼路线；精炼路线或无精炼；炉体封闭形式；生产场址与地域；报告期；炉渣去向；回收煤气去向 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　已声明参考产品流恰好 1 kg 表示该功能单位
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入原料准备的收到态质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_records`
@@ -116,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_records`
@@ -131,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_records`
@@ -146,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应商声明参考条件计量的天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_records`
@@ -161,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量或按设备电表分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_records`
@@ -184,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：筛分后计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_records`
@@ -203,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气测试或经批准的监测排放计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_emissions`
@@ -224,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -239,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -254,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -269,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -284,7 +286,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -299,7 +301,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -314,7 +316,7 @@ sync_with: pcr.en-US.md
 - 数量规则：炉体及辅助设备电表读数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -329,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：库存平衡计算消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_smelting_records`
@@ -344,7 +346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量补水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -367,7 +369,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量出炉合金质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -382,7 +384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开过程的炉渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -397,7 +399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量输出气体体积乘以实测低位热值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_smelting_records`
@@ -414,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往场外回收或处置的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_records`
@@ -431,7 +433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测烟气量或由实测气量与浓度进行工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_smelting_emissions`
@@ -446,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：治理后的监测或许可计算颗粒物排放量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_smelting_emissions`
@@ -467,7 +469,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -482,7 +484,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量的氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -497,7 +499,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -512,7 +514,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -535,7 +537,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -552,7 +554,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开精炼过程的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -567,7 +569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量外送质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_records`
@@ -584,7 +586,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测量，或根据采集的投入产出进行碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_refining_emissions`
@@ -599,7 +601,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气监测量或经批准的计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_refining_emissions`
@@ -620,7 +622,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -635,7 +637,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量或按设备电表分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -653,12 +655,14 @@ sync_with: pcr.en-US.md
 
 该流为满足已声明牌号和粒度规格的合格固态产品。
 
+产出计量　恰好 1 kg 合格产品净质量。
+
 - 选定流：锰铁合金，块状 `2f5d9ece-fe82-4e6d-a12d-47366582ec48`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg，质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：恰好 1 kg 合格产品净质量
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`，质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -672,7 +676,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量内部返回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -689,7 +693,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量外送质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -706,7 +710,7 @@ sync_with: pcr.en-US.md
 - 数量规则：治理后的监测或经批准计算排放量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售锰铁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_emissions`
@@ -723,18 +727,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_preparation_records` | `raw_material_preparation` | 原料准备投入与烧结矿产出 | 地磅、批次单、燃气表、电表 | 物料标识；收到态质量；水分；锰品位；燃料量；热值；电量；烧结矿产出 | 将批次记录与库存变动及仪表核对 | kg、MJ、kWh | 每批及月度结算 | 与参考产品相同报告期 | 全部厂内原料准备线 | 汇总数量并按合格产品质量归一化 | 经校准秤表；批次核对；化验结果 |
-| `cp_preparation_emissions` | `raw_material_preparation` | 原料准备颗粒物排放 | 烟气测试或连续/周期监测 | 气量；浓度；运行时间；粒径级别；治理停运 | 由实测气量和浓度计算污染物质量 | kg | 监测间隔及月度结算 | 报告年内有代表性运行期 | 每个原料准备排放点 | 按粒径级别汇总有组织及经量化无组织排放 | 校准证书；测试报告；运行日志 |
-| `cp_smelting_records` | `ferromanganese_smelting` | 炉料、能源、水、合金、渣、煤气和粉尘 | 装料记录、出炉记录、仪表、库存平衡 | 物料标识；质量；品位；电量；水量；气量；热值；出炉合金；渣；粉尘去向 | 核对各炉役投入产出 | kg、kWh、m3、MJ | 每次装料或出炉及月度结算 | 完整报告期 | 生产已声明产品的全部炉体 | 按炉役进行质量和能量平衡汇总 | 经校准仪表；库存核对；化验结果 |
-| `cp_smelting_emissions` | `ferromanganese_smelting` | 一氧化碳与颗粒物排放 | 烟囱及无组织监测 | 气量；一氧化碳浓度；颗粒物浓度；粒径级别；运行时间；捕集状态 | 由气量、浓度和时间计算排放 | kg | 监测间隔及月度结算 | 含出炉在内的代表性运行状态 | 全部炉体、出炉和物料搬运排放点 | 仅汇总污染物和介质一致的排放 | 监测 QA 记录；治理设备和火炬日志 |
-| `cp_refining_records` | `ferromanganese_refining` | 路线投入、合金、渣和捕集粉尘 | 炉次单、氧气表、电表、称量记录 | 路线；投入合金；氧气；锰硅合金；电量；产出合金；碳分析；渣；粉尘去向 | 核对每个精炼炉次 | kg、Nm3、kWh | 每炉及月度结算 | 报告期内全部精炼炉役 | 已声明产品的全部精炼容器 | 先按精炼路线汇总再按产品加权 | 经校准仪表；炉次单；实验室碳结果 |
-| `cp_refining_emissions` | `ferromanganese_refining` | 精炼二氧化碳与颗粒物排放 | 烟气监测与碳平衡 | 气量；浓度；运行时间；合金投入产出含碳量；粒径级别 | 监测排放或有记录的碳平衡计算 | kg | 每炉役或监测间隔 | 有代表性精炼期 | 全部精炼排放点 | 按路线和治理配置汇总 | 烟气测试报告；碳分析；计算审计轨迹 |
-| `cp_finishing_records` | `casting_and_sizing` | 后处理投入、产品、返回物、粉尘和电力 | 浇铸记录、磅单、筛分记录、电表 | 合金投入；合格产品；粒度；筛下返回；粉尘去向；电量 | 核对后处理质量平衡 | kg、kWh | 每批及月度结算 | 完整报告期 | 全部浇铸和粒度处理线 | 汇总合格产出并将各行归一化至其净质量 | 经校准秤；筛分或粒度测试；库存核对 |
-| `cp_finishing_emissions` | `casting_and_sizing` | 后处理颗粒物排放 | 烟气或岗位抽风监测 | 气量；浓度；运行时间；粒径级别；捕集状态 | 计算治理后排放量 | kg | 监测间隔及月度结算 | 有代表性的浇铸和粒度处理期 | 全部后处理排放点 | 按一致粒径级别与介质汇总 | 监测 QA 记录；治理设备日志 |
+| `cp_preparation_records` | `raw_material_preparation` | 原料准备投入与烧结矿产出 | 地磅、批次单、燃气表、电表 | 物料标识；收到态质量；水分；锰品位；燃料量；热值；电量；烧结矿产出 | 将批次记录与库存变动及仪表核对。汇总数量并按合格产品质量归一化 | kg、MJ、kWh | 每批及月度结算 | 与参考产品相同报告期 | 全部厂内原料准备线 | 每 1 kg 参考流 | 经校准秤表；批次核对；化验结果 |
+| `cp_preparation_emissions` | `raw_material_preparation` | 原料准备颗粒物排放 | 烟气测试或连续/周期监测 | 气量；浓度；运行时间；粒径级别；治理停运 | 由实测气量和浓度计算污染物质量。按粒径级别汇总有组织及经量化无组织排放 | kg | 监测间隔及月度结算 | 报告年内有代表性运行期 | 每个原料准备排放点 | 每 1 kg 参考流 | 校准证书；测试报告；运行日志 |
+| `cp_smelting_records` | `ferromanganese_smelting` | 炉料、能源、水、合金、渣、煤气和粉尘 | 装料记录、出炉记录、仪表、库存平衡 | 物料标识；质量；品位；电量；水量；气量；热值；出炉合金；渣；粉尘去向 | 核对各炉役投入产出。按炉役进行质量和能量平衡汇总 | kg、kWh、m3、MJ | 每次装料或出炉及月度结算 | 完整报告期 | 生产已声明产品的全部炉体 | 每 1 kg 参考流 | 经校准仪表；库存核对；化验结果 |
+| `cp_smelting_emissions` | `ferromanganese_smelting` | 一氧化碳与颗粒物排放 | 烟囱及无组织监测 | 气量；一氧化碳浓度；颗粒物浓度；粒径级别；运行时间；捕集状态 | 由气量、浓度和时间计算排放。仅汇总污染物和介质一致的排放 | kg | 监测间隔及月度结算 | 含出炉在内的代表性运行状态 | 全部炉体、出炉和物料搬运排放点 | 每 1 kg 参考流 | 监测 QA 记录；治理设备和火炬日志 |
+| `cp_refining_records` | `ferromanganese_refining` | 路线投入、合金、渣和捕集粉尘 | 炉次单、氧气表、电表、称量记录 | 路线；投入合金；氧气；锰硅合金；电量；产出合金；碳分析；渣；粉尘去向 | 核对每个精炼炉次。先按精炼路线汇总再按产品加权 | kg、Nm3、kWh | 每炉及月度结算 | 报告期内全部精炼炉役 | 已声明产品的全部精炼容器 | 每 1 kg 参考流 | 经校准仪表；炉次单；实验室碳结果 |
+| `cp_refining_emissions` | `ferromanganese_refining` | 精炼二氧化碳与颗粒物排放 | 烟气监测与碳平衡 | 气量；浓度；运行时间；合金投入产出含碳量；粒径级别 | 监测排放或有记录的碳平衡计算。按路线和治理配置汇总 | kg | 每炉役或监测间隔 | 有代表性精炼期 | 全部精炼排放点 | 每 1 kg 参考流 | 烟气测试报告；碳分析；计算审计轨迹 |
+| `cp_finishing_records` | `casting_and_sizing` | 后处理投入、产品、返回物、粉尘和电力 | 浇铸记录、磅单、筛分记录、电表 | 合金投入；合格产品；粒度；筛下返回；粉尘去向；电量 | 核对后处理质量平衡。汇总合格产出并将各行归一化至其净质量 | kg、kWh | 每批及月度结算 | 完整报告期 | 全部浇铸和粒度处理线 | 每 1 kg 参考流 | 经校准秤；筛分或粒度测试；库存核对 |
+| `cp_finishing_emissions` | `casting_and_sizing` | 后处理颗粒物排放 | 烟气或岗位抽风监测 | 气量；浓度；运行时间；粒径级别；捕集状态 | 计算治理后排放量。按一致粒径级别与介质汇总 | kg | 监测间隔及月度结算 | 有代表性的浇铸和粒度处理期 | 全部后处理排放点 | 每 1 kg 参考流 | 监测 QA 记录；治理设备日志 |
 
 ### 计算规则
 

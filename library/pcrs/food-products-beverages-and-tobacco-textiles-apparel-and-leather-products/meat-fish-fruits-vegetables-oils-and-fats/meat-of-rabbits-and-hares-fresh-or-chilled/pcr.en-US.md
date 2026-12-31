@@ -37,7 +37,7 @@ Frozen meat, edible offal as the reference product, farming, feed production, in
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of rabbits and hares, fresh or chilled `6fb95713-8813-4a4e-a0cd-1a3139e8347a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,13 +99,15 @@ When constructing a foreground data package, every required qualifier must be de
 
 This product input records only Live rabbit at slaughterhouse gate crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Live rabbit at slaughterhouse gate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured live mass accepted into the reception area; applicable only to rabbit lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -114,13 +116,15 @@ This product input records only Live rabbit at slaughterhouse gate crossing the 
 
 This product input records only Live hare at slaughterhouse gate crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Live hare at slaughterhouse gate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured live mass accepted into the reception area; applicable only to hare lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -129,13 +133,15 @@ This product input records only Live hare at slaughterhouse gate crossing the an
 
 This product input records only Process water supplied to animal reception crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Process water supplied to animal reception
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water supplied to reception pens and animal handling equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -144,13 +150,15 @@ This product input records only Process water supplied to animal reception cross
 
 This product input records only Electricity supplied to animal reception equipment crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Electricity supplied to animal reception equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or documented equipment allocation for reception and holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -167,13 +175,15 @@ This product input records only Electricity supplied to animal reception equipme
 
 This product output records only Accepted live rabbit for slaughter crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Accepted live rabbit for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit live mass transferred to slaughter after inspection
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -182,13 +192,15 @@ This product output records only Accepted live rabbit for slaughter crossing the
 
 This product output records only Accepted live hare for slaughter crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Accepted live hare for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare live mass transferred to slaughter after inspection
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -199,13 +211,15 @@ This product output records only Accepted live hare for slaughter crossing the a
 
 This waste output records only Rabbit carcass dead on arrival crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Rabbit carcass dead on arrival
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of rabbit carcasses rejected before slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -214,13 +228,15 @@ This waste output records only Rabbit carcass dead on arrival crossing the anima
 
 This waste output records only Hare carcass dead on arrival crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Hare carcass dead on arrival
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of hare carcasses rejected before slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -229,13 +245,15 @@ This waste output records only Hare carcass dead on arrival crossing the animal 
 
 This waste output records only Rabbit manure from reception pens crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Rabbit manure from reception pens
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or container-weighed rabbit manure removed from reception pens
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -244,13 +262,15 @@ This waste output records only Rabbit manure from reception pens crossing the an
 
 This waste output records only Hare manure from reception pens crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Hare manure from reception pens
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or container-weighed hare manure removed from reception pens
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -259,13 +279,15 @@ This waste output records only Hare manure from reception pens crossing the anim
 
 This waste output records only Lairage wastewater from animal reception crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg accepted live animal output.
+
 - Selected flow: Lairage wastewater from animal reception
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or balance-calculated wastewater transferred to the wastewater process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live animal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_animal_receiving`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -283,13 +305,15 @@ This waste output records only Lairage wastewater from animal reception crossing
 
 This product input records only Accepted live rabbit for slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Accepted live rabbit for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit live mass transferred from reception
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -298,13 +322,15 @@ This product input records only Accepted live rabbit for slaughter crossing the 
 
 This product input records only Accepted live hare for slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Accepted live hare for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare live mass transferred from reception
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -313,13 +339,15 @@ This product input records only Accepted live hare for slaughter crossing the sl
 
 This product input records only Process water supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Process water supplied to slaughter and dressing
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water used for slaughter, carcass washing, and dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -328,13 +356,15 @@ This product input records only Process water supplied to slaughter and dressing
 
 This product input records only Electricity supplied to slaughter and dressing equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Electricity supplied to slaughter and dressing equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or documented equipment allocation for slaughter and dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -343,13 +373,15 @@ This product input records only Electricity supplied to slaughter and dressing e
 
 This product input records only Purchased steam supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Purchased steam supplied to slaughter and dressing
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased steam supplied to this process; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -358,13 +390,15 @@ This product input records only Purchased steam supplied to slaughter and dressi
 
 This product input records only Purchased hot water supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Purchased hot water supplied to slaughter and dressing
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased hot-water energy supplied to this process; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -373,13 +407,15 @@ This product input records only Purchased hot water supplied to slaughter and dr
 
 This product input records only Natural gas combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Natural gas combusted for slaughterhouse thermal demand
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered lower-heating-value energy of natural gas used by equipment serving this process; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -388,13 +424,15 @@ This product input records only Natural gas combusted for slaughterhouse thermal
 
 This product input records only Diesel combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Diesel combusted for slaughterhouse thermal demand
 - Flow property / unit: Energy / MJ
 - Amount rule: Fuel issue records converted to lower-heating-value energy for equipment serving this process; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -403,13 +441,15 @@ This product input records only Diesel combusted for slaughterhouse thermal dema
 
 This product input records only Liquefied petroleum gas combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Liquefied petroleum gas combusted for slaughterhouse thermal demand
 - Flow property / unit: Energy / MJ
 - Amount rule: Fuel issue records converted to lower-heating-value energy for equipment serving this process; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -418,13 +458,15 @@ This product input records only Liquefied petroleum gas combusted for slaughterh
 
 This product input records only Sodium hydroxide cleaning solution supplied to slaughter equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Sodium hydroxide cleaning solution supplied to slaughter equipment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured solution mass and recorded active concentration; not applicable when this chemical is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -433,13 +475,15 @@ This product input records only Sodium hydroxide cleaning solution supplied to s
 
 This product input records only Peracetic acid disinfectant solution supplied to slaughter equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Peracetic acid disinfectant solution supplied to slaughter equipment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured solution mass and recorded active concentration; not applicable when this disinfectant is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -456,13 +500,15 @@ This product input records only Peracetic acid disinfectant solution supplied to
 
 This product output records only Rabbit dressed carcass after evisceration crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit dressed carcass after evisceration
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit dressed-carcass mass after bleeding, skinning, and evisceration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -471,13 +517,15 @@ This product output records only Rabbit dressed carcass after evisceration cross
 
 This product output records only Rabbit liver for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit liver for human consumption
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit liver mass transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -486,13 +534,15 @@ This product output records only Rabbit liver for human consumption crossing the
 
 This product output records only Rabbit heart for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit heart for human consumption
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit heart mass transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -501,13 +551,15 @@ This product output records only Rabbit heart for human consumption crossing the
 
 This product output records only Rabbit kidney for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit kidney for human consumption
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit kidney mass transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -516,13 +568,15 @@ This product output records only Rabbit kidney for human consumption crossing th
 
 This product output records only Hare dressed carcass after evisceration crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare dressed carcass after evisceration
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare dressed-carcass mass after bleeding, skinning, and evisceration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -531,13 +585,15 @@ This product output records only Hare dressed carcass after evisceration crossin
 
 This product output records only Hare liver for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare liver for human consumption
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare liver mass transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -546,13 +602,15 @@ This product output records only Hare liver for human consumption crossing the s
 
 This product output records only Hare heart for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare heart for human consumption
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare heart mass transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -561,13 +619,15 @@ This product output records only Hare heart for human consumption crossing the s
 
 This product output records only Hare kidney for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare kidney for human consumption
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare kidney mass transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -578,13 +638,15 @@ This product output records only Hare kidney for human consumption crossing the 
 
 This waste output records only Rabbit blood from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit blood from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or balance-calculated rabbit blood sent to the documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -593,13 +655,15 @@ This waste output records only Rabbit blood from slaughter crossing the slaughte
 
 This waste output records only Rabbit skin from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit skin from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit skin mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -608,13 +672,15 @@ This waste output records only Rabbit skin from slaughter crossing the slaughter
 
 This waste output records only Rabbit inedible viscera from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit inedible viscera from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit inedible-viscera mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -623,13 +689,15 @@ This waste output records only Rabbit inedible viscera from slaughter crossing t
 
 This waste output records only Rabbit digestive-tract content from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Rabbit digestive-tract content from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or balance-calculated rabbit digestive-tract content removed during evisceration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -638,13 +706,15 @@ This waste output records only Rabbit digestive-tract content from slaughter cro
 
 This waste output records only Hare blood from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare blood from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or balance-calculated hare blood sent to the documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -653,13 +723,15 @@ This waste output records only Hare blood from slaughter crossing the slaughter,
 
 This waste output records only Hare skin from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare skin from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare skin mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -668,13 +740,15 @@ This waste output records only Hare skin from slaughter crossing the slaughter, 
 
 This waste output records only Hare inedible viscera from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare inedible viscera from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare inedible-viscera mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -683,13 +757,15 @@ This waste output records only Hare inedible viscera from slaughter crossing the
 
 This waste output records only Hare digestive-tract content from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Hare digestive-tract content from slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or balance-calculated hare digestive-tract content removed during evisceration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -698,13 +774,15 @@ This waste output records only Hare digestive-tract content from slaughter cross
 
 This waste output records only Slaughter and carcass-washing wastewater crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Slaughter and carcass-washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or balance-calculated wastewater transferred to the wastewater process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -715,13 +793,15 @@ This waste output records only Slaughter and carcass-washing wastewater crossing
 
 This elementary output records only Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand
 - Flow property / unit: Mass / kg
 - Amount rule: Recorded natural gas energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `eu-pef-2021`
@@ -730,13 +810,15 @@ This elementary output records only Carbon dioxide, fossil, to air from natural 
 
 This elementary output records only Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand
 - Flow property / unit: Mass / kg
 - Amount rule: Recorded diesel energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `eu-pef-2021`
@@ -745,13 +827,15 @@ This elementary output records only Carbon dioxide, fossil, to air from diesel c
 
 This elementary output records only Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg dressed carcass output.
+
 - Selected flow: Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand
 - Flow property / unit: Mass / kg
 - Amount rule: Recorded liquefied petroleum gas energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `eu-pef-2021`
@@ -767,13 +851,15 @@ This elementary output records only Carbon dioxide, fossil, to air from liquefie
 
 This product input records only Rabbit dressed carcass after evisceration crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Rabbit dressed carcass after evisceration
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit dressed-carcass mass received from slaughter and dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -782,13 +868,15 @@ This product input records only Rabbit dressed carcass after evisceration crossi
 
 This product input records only Hare dressed carcass after evisceration crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Hare dressed carcass after evisceration
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare dressed-carcass mass received from slaughter and dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -797,13 +885,15 @@ This product input records only Hare dressed carcass after evisceration crossing
 
 This product input records only Process water supplied to carcass finishing and cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Process water supplied to carcass finishing and cutting
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water used for carcass finishing, cutting, and food-contact rinsing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -812,13 +902,15 @@ This product input records only Process water supplied to carcass finishing and 
 
 This product input records only Electricity supplied to carcass cutting equipment crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Electricity supplied to carcass cutting equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or documented equipment allocation for carcass finishing and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -835,13 +927,15 @@ This product input records only Electricity supplied to carcass cutting equipmen
 
 This product output records only Rabbit meat prepared for chilling crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Rabbit meat prepared for chilling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net rabbit carcass or cut mass transferred to chilling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -850,13 +944,15 @@ This product output records only Rabbit meat prepared for chilling crossing the 
 
 This product output records only Rabbit edible fat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Rabbit edible fat trimming
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit fat trimming transferred for food use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -865,13 +961,15 @@ This product output records only Rabbit edible fat trimming crossing the carcass
 
 This product output records only Rabbit edible meat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Rabbit edible meat trimming
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit meat trimming transferred for food use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -880,13 +978,15 @@ This product output records only Rabbit edible meat trimming crossing the carcas
 
 This product output records only Hare meat prepared for chilling crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Hare meat prepared for chilling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net hare carcass or cut mass transferred to chilling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -895,13 +995,15 @@ This product output records only Hare meat prepared for chilling crossing the ca
 
 This product output records only Hare edible fat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Hare edible fat trimming
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare fat trimming transferred for food use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -910,13 +1012,15 @@ This product output records only Hare edible fat trimming crossing the carcass f
 
 This product output records only Hare edible meat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Hare edible meat trimming
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare meat trimming transferred for food use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -927,13 +1031,15 @@ This product output records only Hare edible meat trimming crossing the carcass 
 
 This waste output records only Rabbit bone from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Rabbit bone from carcass cutting
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit bone mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -942,13 +1048,15 @@ This waste output records only Rabbit bone from carcass cutting crossing the car
 
 This waste output records only Rabbit inedible trimming from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Rabbit inedible trimming from carcass cutting
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit inedible-trimming mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -957,13 +1065,15 @@ This waste output records only Rabbit inedible trimming from carcass cutting cro
 
 This waste output records only Hare bone from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Hare bone from carcass cutting
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare bone mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -972,13 +1082,15 @@ This waste output records only Hare bone from carcass cutting crossing the carca
 
 This waste output records only Hare inedible trimming from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Hare inedible trimming from carcass cutting
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare inedible-trimming mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -987,13 +1099,15 @@ This waste output records only Hare inedible trimming from carcass cutting cross
 
 This waste output records only Carcass-cutting and food-contact-rinse wastewater crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg prepared meat output.
+
 - Selected flow: Carcass-cutting and food-contact-rinse wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or balance-calculated wastewater transferred to the wastewater process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_portioning`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1011,13 +1125,15 @@ This waste output records only Carcass-cutting and food-contact-rinse wastewater
 
 This product input records only Rabbit meat prepared for chilling crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Rabbit meat prepared for chilling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit meat mass received from carcass finishing and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1026,13 +1142,15 @@ This product input records only Rabbit meat prepared for chilling crossing the c
 
 This product input records only Hare meat prepared for chilling crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Hare meat prepared for chilling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare meat mass received from carcass finishing and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1041,13 +1159,15 @@ This product input records only Hare meat prepared for chilling crossing the chi
 
 This product input records only Electricity supplied to meat chilling and cold-storage equipment crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Electricity supplied to meat chilling and cold-storage equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or documented refrigeration-system allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1056,13 +1176,15 @@ This product input records only Electricity supplied to meat chilling and cold-s
 
 This product input records only Ammonia (R-717) refrigerant make-up crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Ammonia (R-717) refrigerant make-up
 - Flow property / unit: Mass / kg
 - Amount rule: Measured refrigerant make-up supplied to the chilling system; not applicable when R-717 is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1071,13 +1193,15 @@ This product input records only Ammonia (R-717) refrigerant make-up crossing the
 
 This product input records only 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up
 - Flow property / unit: Mass / kg
 - Amount rule: Measured refrigerant make-up supplied to the chilling system; not applicable when R-134a is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1094,13 +1218,15 @@ This product input records only 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant m
 
 This product output records only Rabbit meat, fresh or chilled, before packaging crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Rabbit meat, fresh or chilled, before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit meat mass after chilling and refrigerated holding
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1109,13 +1235,15 @@ This product output records only Rabbit meat, fresh or chilled, before packaging
 
 This product output records only Hare meat, fresh or chilled, before packaging crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Hare meat, fresh or chilled, before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare meat mass after chilling and refrigerated holding
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1126,13 +1254,15 @@ This product output records only Hare meat, fresh or chilled, before packaging c
 
 This waste output records only Rabbit meat rejected after chilling temperature deviation crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Rabbit meat rejected after chilling temperature deviation
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rabbit meat mass rejected for documented temperature or time nonconformity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1141,13 +1271,15 @@ This waste output records only Rabbit meat rejected after chilling temperature d
 
 This waste output records only Hare meat rejected after chilling temperature deviation crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Hare meat rejected after chilling temperature deviation
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hare meat mass rejected for documented temperature or time nonconformity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1158,13 +1290,15 @@ This waste output records only Hare meat rejected after chilling temperature dev
 
 This elementary output records only Ammonia (R-717), to air from meat refrigeration crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: Ammonia (R-717), to air from meat refrigeration
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant charge balance using opening charge, make-up, closing charge, recovery, and documented transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1173,13 +1307,15 @@ This elementary output records only Ammonia (R-717), to air from meat refrigerat
 
 This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg conforming chilled meat output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant charge balance using opening charge, make-up, closing charge, recovery, and documented transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_storage`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1195,13 +1331,15 @@ This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air f
 
 This product input records only Process water supplied to plant cleaning and sanitation crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Process water supplied to plant cleaning and sanitation
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water used for cleaning and sanitation within the included plant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1210,13 +1348,15 @@ This product input records only Process water supplied to plant cleaning and san
 
 This product input records only Electricity supplied to slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Electricity supplied to slaughterhouse wastewater treatment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or documented equipment allocation for wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1225,13 +1365,15 @@ This product input records only Electricity supplied to slaughterhouse wastewate
 
 This product input records only Sodium hydroxide solution supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Sodium hydroxide solution supplied to wastewater treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured solution mass and active concentration; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1240,13 +1382,15 @@ This product input records only Sodium hydroxide solution supplied to wastewater
 
 This product input records only Ferric chloride solution supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Ferric chloride solution supplied to wastewater treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured solution mass and active concentration; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1255,13 +1399,15 @@ This product input records only Ferric chloride solution supplied to wastewater 
 
 This product input records only Anionic polyacrylamide flocculant supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Anionic polyacrylamide flocculant supplied to wastewater treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured product mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1272,13 +1418,15 @@ This product input records only Anionic polyacrylamide flocculant supplied to wa
 
 This waste input records only Lairage wastewater from animal reception crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Lairage wastewater from animal reception
 - Flow property / unit: Volume / m3
 - Amount rule: Metered reception wastewater entering treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1287,13 +1435,15 @@ This waste input records only Lairage wastewater from animal reception crossing 
 
 This waste input records only Slaughter and carcass-washing wastewater crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Slaughter and carcass-washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered slaughter wastewater entering treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1302,13 +1452,15 @@ This waste input records only Slaughter and carcass-washing wastewater crossing 
 
 This waste input records only Carcass-cutting and food-contact-rinse wastewater crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Carcass-cutting and food-contact-rinse wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered cutting wastewater entering treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1325,13 +1477,15 @@ This waste input records only Carcass-cutting and food-contact-rinse wastewater 
 
 This waste output records only Screenings from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Screenings from slaughterhouse wastewater treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dewatered screenings sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1340,13 +1494,15 @@ This waste output records only Screenings from slaughterhouse wastewater treatme
 
 This waste output records only Dissolved-air-flotation sludge from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Dissolved-air-flotation sludge from slaughterhouse wastewater treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dewatered flotation sludge sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1357,13 +1513,15 @@ This waste output records only Dissolved-air-flotation sludge from slaughterhous
 
 This elementary output records only Water, to surface water from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Water, to surface water from slaughterhouse wastewater treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Metered treated effluent discharged to surface water; not applicable when transferred off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1372,13 +1530,15 @@ This elementary output records only Water, to surface water from slaughterhouse 
 
 This elementary output records only Biochemical oxygen demand (BOD5), to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Biochemical oxygen demand (BOD5), to surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured effluent volume multiplied by the matched laboratory concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1387,13 +1547,15 @@ This elementary output records only Biochemical oxygen demand (BOD5), to surface
 
 This elementary output records only Chemical oxygen demand (COD), to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Chemical oxygen demand (COD), to surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured effluent volume multiplied by the matched laboratory concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1402,13 +1564,15 @@ This elementary output records only Chemical oxygen demand (COD), to surface wat
 
 This elementary output records only Total suspended solids, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Total suspended solids, to surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured effluent volume multiplied by the matched laboratory concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1417,13 +1581,15 @@ This elementary output records only Total suspended solids, to surface water cro
 
 This elementary output records only Nitrogen, total, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Nitrogen, total, to surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured effluent volume multiplied by the matched laboratory concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1432,13 +1598,15 @@ This elementary output records only Nitrogen, total, to surface water crossing t
 
 This elementary output records only Phosphorus, total, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 m3 treated effluent output.
+
 - Selected flow: Phosphorus, total, to surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured effluent volume multiplied by the matched laboratory concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 treated effluent output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1454,13 +1622,15 @@ This elementary output records only Phosphorus, total, to surface water crossing
 
 This product input records only Rabbit meat, fresh or chilled, before packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Rabbit meat, fresh or chilled, before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming rabbit meat mass received from chilled holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1469,13 +1639,15 @@ This product input records only Rabbit meat, fresh or chilled, before packaging 
 
 This product input records only Hare meat, fresh or chilled, before packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Hare meat, fresh or chilled, before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming hare meat mass received from chilled holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1484,13 +1656,15 @@ This product input records only Hare meat, fresh or chilled, before packaging cr
 
 This product input records only Polypropylene tray for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Polypropylene tray for chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled tray mass used for the declared packaging format; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1499,13 +1673,15 @@ This product input records only Polypropylene tray for chilled meat packaging cr
 
 This product input records only Polyethylene lidding film for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Polyethylene lidding film for chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled film mass used for the declared packaging format; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1514,13 +1690,15 @@ This product input records only Polyethylene lidding film for chilled meat packa
 
 This product input records only Cellulose absorbent pad for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Cellulose absorbent pad for chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled pad mass used for the declared packaging format; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1529,13 +1707,15 @@ This product input records only Cellulose absorbent pad for chilled meat packagi
 
 This product input records only Paper label for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Paper label for chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled label mass used for the declared packaging format; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1544,13 +1724,15 @@ This product input records only Paper label for chilled meat packaging crossing 
 
 This product input records only Corrugated paperboard carton for chilled meat transport crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Corrugated paperboard carton for chilled meat transport
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled carton mass used for the declared packaging format; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1559,13 +1741,15 @@ This product input records only Corrugated paperboard carton for chilled meat tr
 
 This product input records only Electricity supplied to meat packaging and final-inspection equipment crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Electricity supplied to meat packaging and final-inspection equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or documented equipment allocation for packaging and final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1582,12 +1766,14 @@ This product input records only Electricity supplied to meat packaging and final
 
 This product output records only Meat of rabbits and hares, fresh or chilled crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Output measurement — Measured net mass of conforming reference product released at the plant gate.
+
 - Selected flow: Meat of rabbits and hares, fresh or chilled `6fb95713-8813-4a4e-a0cd-1a3139e8347a`
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- Amount rule: Measured net mass of conforming reference product released at the plant gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1599,13 +1785,15 @@ This product output records only Meat of rabbits and hares, fresh or chilled cro
 
 This waste output records only Rabbit meat rejected during final inspection crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Rabbit meat rejected during final inspection
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net rabbit meat mass rejected at final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1614,13 +1802,15 @@ This waste output records only Rabbit meat rejected during final inspection cros
 
 This waste output records only Hare meat rejected during final inspection crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Hare meat rejected during final inspection
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net hare meat mass rejected at final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1629,13 +1819,15 @@ This waste output records only Hare meat rejected during final inspection crossi
 
 This waste output records only Waste polypropylene tray from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Waste polypropylene tray from chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled packaging material discarded before product release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1644,13 +1836,15 @@ This waste output records only Waste polypropylene tray from chilled meat packag
 
 This waste output records only Waste polyethylene film from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Waste polyethylene film from chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled packaging material discarded before product release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1659,13 +1853,15 @@ This waste output records only Waste polyethylene film from chilled meat packagi
 
 This waste output records only Waste cellulose absorbent pad from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Waste cellulose absorbent pad from chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled packaging material discarded before product release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1674,13 +1870,15 @@ This waste output records only Waste cellulose absorbent pad from chilled meat p
 
 This waste output records only Waste paper label from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Waste paper label from chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled packaging material discarded before product release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1689,13 +1887,15 @@ This waste output records only Waste paper label from chilled meat packaging cro
 
 This waste output records only Waste corrugated paperboard carton from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Waste corrugated paperboard carton from chilled meat packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or purchase-reconciled packaging material discarded before product release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `ec-jrc-sa-bref-2024`, `eu-pef-2021`
@@ -1717,12 +1917,12 @@ This waste output records only Waste corrugated paperboard carton from chilled m
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_animal_receiving` | `animal_receiving` | Live-animal, water, electricity, acceptance, mortality, manure, and reception-wastewater records | lot receipt, scale, inspection, meter, pen-cleaning, and waste records | species; lot; supplier; arrival time; live mass; accepted mass; dead-on-arrival mass; water; electricity; manure; wastewater | Calibrated livestock scales, meters, inspection logs, and destination records | kg; m3; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
-| `cp_slaughter_dressing` | `slaughter_dressing` | Species-specific carcass, edible organ, non-edible output, water, utility, fuel, chemical, wastewater, and emission records | slaughter lot, scale, meter, fuel, chemical issue, sanitation, and destination records | species; live input; carcass; liver; heart; kidney; blood; skin; viscera; digestive content; water; electricity; steam; hot water; each fuel; each chemical; wastewater | Calibrated scales and meters reconciled to slaughter lots and signed destination records | kg; m3; kWh; MJ | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
-| `cp_cutting_portioning` | `cutting_portioning` | Carcass input, prepared meat, edible trimming, bone, inedible trimming, water, electricity, and wastewater records | cutting lot, scale, cutting plan, meter, reject, and destination records | species; carcass input; market presentation; prepared meat; edible fat; edible meat trim; bone; inedible trim; water; electricity; wastewater | Calibrated scales and meters reconciled to cutting plans and lot records | kg; m3; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
-| `cp_chilling_storage` | `chilling_storage` | Prepared meat, chilled output, temperature reject, electricity, refrigerant, and cold-room records | lot, scale, temperature logger, electricity meter, refrigerant service, and reject records | species; input mass; output mass; product temperature; time; electricity; refrigerant identity; opening charge; make-up; recovery; closing charge; reject mass | Calibrated scales, continuous temperature records, electricity meters, and refrigerant service logs | kg; kWh; degree C; h | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
-| `cp_cleaning_wastewater` | `cleaning_wastewater` | Wastewater inflow, sanitation water, treatment electricity, chemical, residual, effluent, and pollutant records | flow meter, chemical issue, laboratory, sludge, screening, discharge, and transfer records | source stream; inflow; water; electricity; each chemical; screenings; sludge; effluent volume; BOD5; COD; TSS; total nitrogen; total phosphorus; discharge route | Calibrated flow meters, accredited laboratory results, chemical records, and signed waste destinations | m3; kg; kWh; mg/L | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
-| `cp_packaging_release` | `packaging_release` | Species-specific chilled meat, net product, packaging item, packaging waste, electricity, reject, and release records | lot, scale, BOM, purchase, issue, meter, inspection, reject, and dispatch records | species; presentation; fresh-or-chilled state; input mass; net released mass; each packaging mass; each packaging waste; electricity; reject; dispatch | Calibrated scales and meters reconciled to the product BOM, inspection, and dispatch records | kg; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
+| `cp_animal_receiving` | `animal_receiving` | Live-animal, water, electricity, acceptance, mortality, manure, and reception-wastewater records | lot receipt, scale, inspection, meter, pen-cleaning, and waste records | species; lot; supplier; arrival time; live mass; accepted mass; dead-on-arrival mass; water; electricity; manure; wastewater | Calibrated livestock scales, meters, inspection logs, and destination records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | kg; m3; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | per 1 kg reference flow | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
+| `cp_slaughter_dressing` | `slaughter_dressing` | Species-specific carcass, edible organ, non-edible output, water, utility, fuel, chemical, wastewater, and emission records | slaughter lot, scale, meter, fuel, chemical issue, sanitation, and destination records | species; live input; carcass; liver; heart; kidney; blood; skin; viscera; digestive content; water; electricity; steam; hot water; each fuel; each chemical; wastewater | Calibrated scales and meters reconciled to slaughter lots and signed destination records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | kg; m3; kWh; MJ | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | per 1 kg reference flow | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
+| `cp_cutting_portioning` | `cutting_portioning` | Carcass input, prepared meat, edible trimming, bone, inedible trimming, water, electricity, and wastewater records | cutting lot, scale, cutting plan, meter, reject, and destination records | species; carcass input; market presentation; prepared meat; edible fat; edible meat trim; bone; inedible trim; water; electricity; wastewater | Calibrated scales and meters reconciled to cutting plans and lot records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | kg; m3; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | per 1 kg reference flow | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
+| `cp_chilling_storage` | `chilling_storage` | Prepared meat, chilled output, temperature reject, electricity, refrigerant, and cold-room records | lot, scale, temperature logger, electricity meter, refrigerant service, and reject records | species; input mass; output mass; product temperature; time; electricity; refrigerant identity; opening charge; make-up; recovery; closing charge; reject mass | Calibrated scales, continuous temperature records, electricity meters, and refrigerant service logs. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | kg; kWh; degree C; h | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | per 1 kg reference flow | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
+| `cp_cleaning_wastewater` | `cleaning_wastewater` | Wastewater inflow, sanitation water, treatment electricity, chemical, residual, effluent, and pollutant records | flow meter, chemical issue, laboratory, sludge, screening, discharge, and transfer records | source stream; inflow; water; electricity; each chemical; screenings; sludge; effluent volume; BOD5; COD; TSS; total nitrogen; total phosphorus; discharge route | Calibrated flow meters, accredited laboratory results, chemical records, and signed waste destinations. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | m3; kg; kWh; mg/L | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | per 1 kg reference flow | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
+| `cp_packaging_release` | `packaging_release` | Species-specific chilled meat, net product, packaging item, packaging waste, electricity, reject, and release records | lot, scale, BOM, purchase, issue, meter, inspection, reject, and dispatch records | species; presentation; fresh-or-chilled state; input mass; net released mass; each packaging mass; each packaging waste; electricity; reject; dispatch | Calibrated scales and meters reconciled to the product BOM, inspection, and dispatch records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference | kg; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included equipment and operating areas for this process | per 1 kg reference flow | Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review |
 
 ### Calculation Rules
 
@@ -1735,6 +1935,7 @@ This waste output records only Waste corrugated paperboard carton from chilled m
 | `calc_refrigerant_loss` | chilling and refrigerated holding | Opening charge plus make-up minus recovered quantity minus closing charge minus documented transfers equals loss to air for each refrigerant. | refrigerant identity; opening charge; make-up; recovery; closing charge; transfers | Loss to air for one refrigerant | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |
 | `calc_effluent_load` | wastewater discharge | Multiply matched treated-effluent volume by the laboratory concentration for one pollutant and convert units explicitly. | effluent volume; pollutant concentration; sampling period; conversion factor | Mass of one pollutant discharged | `ec-jrc-sa-bref-2024` |
 | `calc_reference_mass` | packaging and release | Net released mass equals gross packaged or bulk product mass minus packaging mass; reconcile species-specific inputs, rejects, samples, and stock change. | gross mass; each packaging mass; species-specific chilled input; rejects; samples; stock change | Net kg reference product | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -150,7 +150,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -186,7 +186,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -206,7 +206,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -226,7 +226,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -244,7 +244,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -264,7 +264,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -284,7 +284,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -303,14 +303,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "b4e24ad6-6c52-4158-b19f-a30bdf4da53a"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "The accepted output is the complete recorded medium and all unit packaging supplied as the saleable product at the publisher distribution gate."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The accepted output is the complete recorded medium and all unit packaging supplied as the saleable product at the publisher distribution gate. Output measurement — exactly 1 kg of accepted finished packaged product."
           amount:
-            expression: "exactly 1 kg of accepted finished packaged product"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -330,7 +330,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -348,7 +348,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -368,7 +368,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -388,7 +388,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted packaged product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -427,12 +427,12 @@ dataset_production:
       flow_role: "development_electricity"
       record_type: "meter, utility invoice and workload-allocation record"
       raw_fields: "meter period; kWh; site; equipment scope; release identifier; CPU time or workstation hours; allocation share"
-      collection_method: "Reconcile meter or invoice totals to the declared period, subtract excluded loads, then apply the documented release-specific allocation driver."
+      collection_method: "Reconcile meter or invoice totals to the declared period, subtract excluded loads, then apply the documented release-specific allocation driver. sum attributable kWh by site and period before conversion and reference-flow normalization"
       unit: "kWh raw; MJ reported"
       frequency: "monthly and at release close"
       temporal_coverage: "full declared development/build period"
       site_scope: "all included development and build sites"
-      aggregation_rule: "sum attributable kWh by site and period before conversion and reference-flow normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter export or invoice; equipment scope; allocation worksheet; reconciliation sign-off"
     - protocol_id: cp_development_hardware_materiality
       process_id: "software_development_build"
@@ -451,72 +451,72 @@ dataset_production:
       flow_role: "replication_packaging_electricity"
       record_type: "meter and production-batch record"
       raw_fields: "opening and closing reading; kWh; batch id; operating time; excluded loads; accepted mass"
-      collection_method: "Reconcile interval electricity to production records and deduct documented non-production loads."
+      collection_method: "Reconcile interval electricity to production records and deduct documented non-production loads. sum batch-attributable kWh, then normalize by accepted packaged-product mass"
       unit: "kWh raw; MJ reported"
       frequency: "each batch or metered campaign"
       temporal_coverage: "representative production period"
       site_scope: "each replication and packaging site"
-      aggregation_rule: "sum batch-attributable kWh, then normalize by accepted packaged-product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter record; batch log; downtime and exclusion record"
     - protocol_id: cp_media_mass
       process_id: "media_replication_packaging"
       flow_role: "unrecorded_optical_media; unrecorded_magnetic_media"
       record_type: "issue, return and scale record"
       raw_fields: "route; supplier item; lot; issued count; returned count; average item mass; issued mass; rejected mass"
-      collection_method: "Reconcile stores issues and returns to scale measurements; include exactly one declared media route."
+      collection_method: "Reconcile stores issues and returns to scale measurements; include exactly one declared media route. issued mass minus documented returns; retain rejects separately"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "representative production period"
       site_scope: "each replication site"
-      aggregation_rule: "issued mass minus documented returns; retain rejects separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated-scale record; stock reconciliation; route declaration"
     - protocol_id: cp_case_mass
       process_id: "media_replication_packaging"
       flow_role: "rigid_polypropylene_media_case"
       record_type: "issue and scale record"
       raw_fields: "case specification; issued count; returned count; average case mass; rejected count"
-      collection_method: "Measure a representative sample and reconcile item counts to issued mass."
+      collection_method: "Measure a representative sample and reconcile item counts to issued mass. net issued count × measured average mass; retain rejected-case waste separately"
       unit: "kg"
       frequency: "each packaging batch where applicable"
       temporal_coverage: "representative production period"
       site_scope: "each packaging site"
-      aggregation_rule: "net issued count × measured average mass; retain rejected-case waste separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sample record; scale calibration; stock reconciliation"
     - protocol_id: cp_paper_box_mass
       process_id: "media_replication_packaging"
       flow_role: "paper_box"
       record_type: "issue and scale record"
       raw_fields: "box specification; issued count; returned count; average box mass; rejected count"
-      collection_method: "Measure a representative sample and reconcile item counts to issued mass."
+      collection_method: "Measure a representative sample and reconcile item counts to issued mass. net issued count × measured average mass; retain paper rejects separately"
       unit: "kg"
       frequency: "each packaging batch where applicable"
       temporal_coverage: "representative production period"
       site_scope: "each packaging site"
-      aggregation_rule: "net issued count × measured average mass; retain paper rejects separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sample record; scale calibration; stock reconciliation"
     - protocol_id: cp_paper_insert_mass
       process_id: "media_replication_packaging"
       flow_role: "packaging_paper_insert"
       record_type: "issue and scale record"
       raw_fields: "insert specification; page count; issued count; returned count; average insert mass"
-      collection_method: "Measure the complete insert supplied per package and reconcile counts."
+      collection_method: "Measure the complete insert supplied per package and reconcile counts. net issued count × measured average insert mass; retain paper rejects separately"
       unit: "kg"
       frequency: "each packaging batch where applicable"
       temporal_coverage: "representative production period"
       site_scope: "each packaging site"
-      aggregation_rule: "net issued count × measured average insert mass; retain paper rejects separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sample record; scale calibration; stock reconciliation"
     - protocol_id: cp_reject_mass
       process_id: "media_replication_packaging"
       flow_role: "rejected_optical_media; rejected_magnetic_media; polypropylene_case_waste; paper_packaging_waste"
       record_type: "scale, reject and waste-transfer record"
       raw_fields: "material identity; route; batch id; gross mass; tare; net mass; destination; transfer date"
-      collection_method: "Segregate by atomic material, remove tare and reconcile reject logs to waste transfer records."
+      collection_method: "Segregate by atomic material, remove tare and reconcile reject logs to waste transfer records. sum net mass by row_id and destination; never merge material identities"
       unit: "kg"
       frequency: "each batch and transfer"
       temporal_coverage: "representative production period"
       site_scope: "each replication and packaging site"
-      aggregation_rule: "sum net mass by row_id and destination; never merge material identities"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated-scale record; reject log; waste-transfer document"
   calculation_rules:
     - id: calc_kwh_to_mj
@@ -658,7 +658,7 @@ data_sources:
     used_for: "CPC 2.1 classification-table row 47822, used only to verify the professional Chinese product-title terminology; CPC 3.0 sources govern product identity and boundary"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e94846b278714422c2216194125cc926c91e40e20a34f48934aa7b63a33f7380"
+  source_sha256: "sha256:4a8cd8c9b1564d9eefbd3f42e9b83ec07ad74afc6f6eb3271337ebeaad41b576"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5136"
@@ -709,16 +709,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21177"
+    - unit_id: "normative_21094"
       family: "allocation"
       span:
         start:
-          offset: 21177
-          line: 334
+          offset: 21094
+          line: 336
           column: 1
         end:
-          offset: 22800
-          line: 344
+          offset: 22717
+          line: 346
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Prefer subdivision and direct metering by software release, production line and batch before applying allocation. |  |\n| `allocation_development` | shared development/build electricity | Allocate measured supporting-resource electricity by documented CPU time, workstation hours or another causal activity measure attributable to the declared release; if no causal measure exists, use a disclosed time-based share and justify it. | `green-software-foundation-sci-1-1-0` |\n| `allocation_development_hardware` | material development/build hardware | For each separately identified device, allocate the linked hardware inventory by both the fraction of expected device life reserved for the release and the fraction of device resources reserved for the release. Preserve actual device identity and do not allocate downstream gameplay hardware unless it was also used to produce or test the release. | `green-software-foundation-sci-1-1-0` |\n| `allocation_replication` | shared replication and packaging operations | Allocate shared batch electricity and materials by accepted packaged-product mass when products use the same equipment; use a documented causal machine-time basis when routes materially differ. |  |\n| `allocation_recycling` | waste and recycling outputs | Apply cut-off at the point the waste leaves the foreground boundary unless an avoided-burden expansion is explicitly declared; do not credit potential recycling in the default dataset. |  |\n\n"
       headings:
@@ -737,12 +737,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21177
-              line: 334
+              offset: 21094
+              line: 336
               column: 1
             end:
-              offset: 21217
-              line: 334
+              offset: 21134
+              line: 336
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -757,16 +757,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32141"
+    - unit_id: "normative_32368"
       family: "validation"
       span:
         start:
-          offset: 32141
-          line: 380
+          offset: 32368
+          line: 384
           column: 1
         end:
-          offset: 34300
-          line: 394
+          offset: 34527
+          line: 398
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_boundary` | product and boundary | Confirm CPC 47822 packaged game software on magnetic or optical media and reject cartridges, downloads, online games and non-game software. | `un-cpc-3-0-structure-2025`; `un-cpc-3-0-explanatory-notes-2025` |\n| `validate_reference_mass` | reference flow | Confirm the accepted output is exactly 1 kg and contains the recorded medium plus all declared unit packaging, with shipping packaging excluded. |  |\n| `validate_route_exclusivity` | media inputs and rejects | Confirm exactly one optical or magnetic media route is declared and only route-applicable media rows are included. |  |\n| `validate_atomic_flows` | inventory | Confirm every included exchange is one atomic flow and conditional components are marked not applicable when absent. |  |\n| `validate_energy_allocation` | electricity | Reconcile raw energy records, the 3.6 MJ/kWh conversion, excluded loads and the documented development and batch allocation drivers. | `green-software-foundation-sci-1-1-0` |\n| `validate_development_hardware` | development/build hardware | Confirm the materiality assessment covers every development, build, storage, network and test device in the declared release boundary. Each material device shall appear as a separate atomic product exchange with actual identity, upstream LCA link, expected life, time share and resource share; each excluded device shall have a quantitative cut-off basis and approval. | `green-software-foundation-sci-1-1-0` |\n| `validate_mass_balance` | media and packaging | Reconcile input, return, accepted-product component and reject masses for the selected route; investigate and disclose residuals. |  |\n| `validate_unresolved_uuid` | UUID-empty rows | Confirm unresolved UUID rows remain specifically named and review metadata records the no-exact-candidate findings; do not substitute a proxy UUID. |  |\n| `validate_source_traceability` | source-backed rules | Confirm every source id resolves to section 11 and that original-text location and applicability were reviewed. |  |\n\n"
       headings:
@@ -785,12 +785,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32141
-              line: 380
+              offset: 32368
+              line: 384
               column: 1
             end:
-              offset: 32163
-              line: 380
+              offset: 32390
+              line: 384
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -887,184 +887,184 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_21177"
+      unit_id: "normative_21094"
       source_span:
         start:
-          offset: 21290
-          line: 338
+          offset: 21207
+          line: 340
           column: 1
         end:
-          offset: 21458
-          line: 338
+          offset: 21375
+          line: 340
           column: 169
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_development"
       identity_kind: "explicit"
-      unit_id: "normative_21177"
+      unit_id: "normative_21094"
       source_span:
         start:
-          offset: 21459
-          line: 339
+          offset: 21376
+          line: 341
           column: 1
         end:
-          offset: 21811
-          line: 339
+          offset: 21728
+          line: 341
           column: 353
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_development_hardware"
       identity_kind: "explicit"
-      unit_id: "normative_21177"
+      unit_id: "normative_21094"
       source_span:
         start:
-          offset: 21812
-          line: 340
+          offset: 21729
+          line: 342
           column: 1
         end:
-          offset: 22277
-          line: 340
+          offset: 22194
+          line: 342
           column: 466
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_replication"
       identity_kind: "explicit"
-      unit_id: "normative_21177"
+      unit_id: "normative_21094"
       source_span:
         start:
-          offset: 22278
-          line: 341
+          offset: 22195
+          line: 343
           column: 1
         end:
-          offset: 22551
-          line: 341
+          offset: 22468
+          line: 343
           column: 274
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_21177"
+      unit_id: "normative_21094"
       source_span:
         start:
-          offset: 22552
-          line: 342
+          offset: 22469
+          line: 344
           column: 1
         end:
-          offset: 22798
-          line: 342
+          offset: 22715
+          line: 344
           column: 247
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 32236
-          line: 384
+          offset: 32463
+          line: 388
           column: 1
         end:
-          offset: 32500
-          line: 384
+          offset: 32727
+          line: 388
           column: 265
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 32501
-          line: 385
+          offset: 32728
+          line: 389
           column: 1
         end:
-          offset: 32697
-          line: 385
+          offset: 32924
+          line: 389
           column: 197
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 32698
-          line: 386
+          offset: 32925
+          line: 390
           column: 1
         end:
-          offset: 32877
-          line: 386
+          offset: 33104
+          line: 390
           column: 180
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 32878
-          line: 387
+          offset: 33105
+          line: 391
           column: 1
         end:
-          offset: 33039
-          line: 387
+          offset: 33266
+          line: 391
           column: 162
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 33040
-          line: 388
+          offset: 33267
+          line: 392
           column: 1
         end:
-          offset: 33261
-          line: 388
+          offset: 33488
+          line: 392
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "validate_development_hardware"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 33262
-          line: 389
+          offset: 33489
+          line: 393
           column: 1
         end:
-          offset: 33737
-          line: 389
+          offset: 33964
+          line: 393
           column: 476
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 33738
-          line: 390
+          offset: 33965
+          line: 394
           column: 1
         end:
-          offset: 33922
-          line: 390
+          offset: 34149
+          line: 394
           column: 185
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 33923
-          line: 391
+          offset: 34150
+          line: 395
           column: 1
         end:
-          offset: 34124
-          line: 391
+          offset: 34351
+          line: 395
           column: 202
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 34125
-          line: 392
+          offset: 34352
+          line: 396
           column: 1
         end:
-          offset: 34298
-          line: 392
+          offset: 34525
+          line: 396
           column: 174
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1093,27 +1093,27 @@ normative_context:
           column: 239
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21177"
+      unit_id: "normative_21094"
       source_span:
         start:
-          offset: 21177
-          line: 334
+          offset: 21094
+          line: 336
           column: 1
         end:
-          offset: 21217
-          line: 334
+          offset: 21134
+          line: 336
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32141"
+      unit_id: "normative_32368"
       source_span:
         start:
-          offset: 32141
-          line: 380
+          offset: 32368
+          line: 384
           column: 1
         end:
-          offset: 32163
-          line: 380
+          offset: 32390
+          line: 384
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1122,5 +1122,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e94846b278714422c2216194125cc926c91e40e20a34f48934aa7b63a33f7380"
-  generated_content_sha256: "sha256:a797613e42611f93267f182ac79425846c07bad971bb347a7308d498ca95dd2d"
+    sha256: "sha256:4a8cd8c9b1564d9eefbd3f42e9b83ec07ad74afc6f6eb3271337ebeaad41b576"
+  generated_content_sha256: "sha256:41f845d85904f62e0718faf26b8aba9217ea68e9d69a47b9d941cdbb825d6553"

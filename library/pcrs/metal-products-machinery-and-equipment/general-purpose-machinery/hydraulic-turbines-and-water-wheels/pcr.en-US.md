@@ -35,11 +35,11 @@ Electrical generators, governing or regulating equipment sold separately, bearin
 | How much | 1,000 kg of finished hydraulic turbine or water wheel |
 | How well | Conforms to the purchase specification and acceptance records for turbine or wheel type, rated head, rated flow, rated speed, rated mechanical power, hydraulic efficiency or other guaranteed performance, material grades, and completeness of supply |
 | How long or cycle | One production lot as delivered at the factory gate; service life and use-stage electricity generation are not credited in the reference amount |
-| reference_flow_link | 1,000 kg of the finished reference product output `reference_hydraulic_turbine` |
+| reference_flow_link | `reference_hydraulic_turbine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Hydraulic turbine or water wheel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Electrical generators, governing or regulating equipment sold separately, bearin
 | Required qualifiers | product type; impulse, reaction, cross-flow, screw, or wheel technology; model and configuration; rated head; rated flow; rated speed; rated mechanical power; guaranteed performance or acceptance criterion; principal material grades and product form; total finished mass; completeness of supply; coating system; factory-test status; manufacturing geography; production period |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference flow incomplete for that data package.
+
+Product and gate — 1,000 kg of the finished reference product output `reference_hydraulic_turbine`
 
 ## 4. Measurement and Unit Rules
 
@@ -98,12 +100,14 @@ When constructing a foreground data package, every item listed in `Required qual
 
 Record purchased low-alloy steel castings, forgings, plate fabrications, shafts, or other semifinished load-bearing components as one chemically and physically declared steel product input. Report grade and product form in the data package; do not combine stainless steel or non-steel materials in this row.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Low-alloy steel semifinished components
 - Flow property / unit: Mass / kg
 - Amount rule: received mass incorporated in or processed for the reference-product lot, net of documented supplier returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -113,12 +117,14 @@ Record purchased low-alloy steel castings, forgings, plate fabrications, shafts,
 
 Record stainless steel blades, runners, shafts, fasteners, plate fabrications, or other semifinished components separately from low-alloy steel. The verified DOE case identifies 316L stainless steel as a turbine-blade route; the actual grade and form remain product-specific foreground facts.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Stainless steel semifinished components
 - Flow property / unit: Mass / kg
 - Amount rule: received stainless-steel mass incorporated in or processed for the reference-product lot, net of documented supplier returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -128,12 +134,14 @@ Record stainless steel blades, runners, shafts, fasteners, plate fabrications, o
 
 Record electricity crossing the manufacturing-site boundary and attributable to machining, forming, welding, assembly, inspection, material handling, and other core operations. Disclose grid mix, voltage, geography, losses, on-site generation treatment, and allocation from shared meters.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity or documented allocation from site meters to the reference-product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -147,12 +155,14 @@ Record electricity crossing the manufacturing-site boundary and attributable to 
 
 Record the finished, inspected hydraulic turbine or water wheel at the factory gate. The unresolved Tiangong product UUID must remain empty until a task-bound public state-100 identity is confirmed; no generic machinery proxy is permitted.
 
+Output measurement — net finished product mass ready for dispatch, normalized to exactly 1,000 kg. Source basis — 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Hydraulic turbine or water wheel
 - Flow property / unit: Mass / kg
-- Amount rule: net finished product mass ready for dispatch, normalized to exactly 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
@@ -164,12 +174,14 @@ Record the finished, inspected hydraulic turbine or water wheel at the factory g
 
 Record weighed steel offcuts, chips, turnings, and rejected steel parts leaving the foreground system for recycling or treatment as a concrete steel-scrap waste. Keep stainless-steel segregation in the raw records when practiced and disclose any coolant contamination.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed steel scrap leaving the foreground system, net of documented internal remelting or reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_scrap`
@@ -187,12 +199,14 @@ Record weighed steel offcuts, chips, turnings, and rejected steel parts leaving 
 
 Record gaseous natural gas only when it is combusted under the manufacturer's control for attributable heat treatment, preheating, drying, or curing. Supplier geography, composition, delivery pressure, technology, and reference conditions remain foreground qualifiers.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or invoice-reconciled natural gas consumed by applicable fuel-fired operations for the reference-product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_records`
@@ -210,12 +224,14 @@ Record gaseous natural gas only when it is combusted under the manufacturer's co
 
 Record only fossil carbon dioxide directly emitted by on-site natural-gas combustion in the conditional thermal operation. Upstream electricity and fuel-supply emissions remain in background datasets and must not be duplicated here.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: natural-gas quantity multiplied by a documented fuel-composition or jurisdictional combustion factor, adjusted for measured oxidation where applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_emission_calculation`
@@ -231,12 +247,14 @@ Record only fossil carbon dioxide directly emitted by on-site natural-gas combus
 
 Record purchased industrial oxygen only when used for thermal cutting under the manufacturer's control. Purity, pressure, metering reference conditions, supply geography, and on-site generation treatment must be declared.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: metered, cylinder-inventory, or supplier-record volume consumed for the reference-product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_oxygen_records`
@@ -260,12 +278,14 @@ Record purchased industrial oxygen only when used for thermal cutting under the 
 
 Record net process water entering cleaning or factory hydraulic-test operations. Exclude recirculated water that does not cross the foreground boundary and document water source, quality, geography, density conversion, and test-loop make-up boundary.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up and cleaning water entering the foreground system, net of documented recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -275,12 +295,14 @@ Record net process water entering cleaning or factory hydraulic-test operations.
 
 Record sodium hydroxide only when an aqueous cleaning formulation containing it crosses the foreground boundary. Report supplied concentration and calculate dry NaOH-equivalent mass without combining other cleaning chemicals in this row.
 
+Source basis — kg NaOH equivalent per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased solution mass multiplied by declared sodium-hydroxide mass fraction, net of documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg NaOH equivalent per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -296,12 +318,14 @@ Record sodium hydroxide only when an aqueous cleaning formulation containing it 
 
 Record process wastewater discharged from cleaning or factory hydraulic testing after subtracting documented recirculation and evaporation. Do not combine it with solid residues, oils, or unrelated sanitary wastewater.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Process wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge mass, or discharge volume converted with documented density, attributable to the reference-product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -319,12 +343,14 @@ Record process wastewater discharged from cleaning or factory hydraulic testing 
 
 Record the applied anticorrosion coating system as one declared formulated product input only when coating occurs under the manufacturer's control. State resin family, curing mechanism, solids content, primer/topcoat scope, and whether the quantity is as supplied or dry film; separately add other chemically distinct coating products when they cross the boundary.
 
+Source basis — per 1,000 kg finished hydraulic turbine or water wheel.
+
 - Selected flow: Anticorrosion coating system
 - Flow property / unit: Mass / kg
 - Amount rule: mass issued to the reference-product lot minus unopened returns, with applied and residual fractions documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished hydraulic turbine or water wheel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -348,21 +374,23 @@ Record the applied anticorrosion coating system as one declared formulated produ
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_bom` | `component_fabrication_assembly` | Low-alloy and stainless steel inputs | receiving records and as-built bill of materials | supplier item; heat or grade; product form; received mass; returned mass; incorporated mass; lot identifier | Reconcile purchase receipts and calibrated receiving weights to the released as-built bill of materials | kg | Each production lot | Complete lot from first receipt through dispatch | All reporting-manufacturer sites processing the lot | Sum each steel type separately, subtract documented supplier returns, then normalize by finished product mass | Purchase documents; material certificates; calibrated-scale records; released bill of materials; reconciliation sign-off |
-| `cp_electricity_records` | `component_fabrication_assembly` | Purchased electricity | meter and allocation record | meter start and end; kWh; voltage; grid or on-site source; machine hours; allocation driver; lot identifier | Read dedicated meters where available; otherwise allocate site or cell meters using documented machine-hour or operating-time drivers | kWh and MJ | At least monthly and for each production lot | Representative production period covering the lot | Every manufacturing site in the foreground boundary | Convert kWh to MJ, allocate consistently, sum all sites, and normalize by finished product mass | Meter identifiers; invoices; calibration or verification record; allocation worksheet |
+| `cp_material_bom` | `component_fabrication_assembly` | Low-alloy and stainless steel inputs | receiving records and as-built bill of materials | supplier item; heat or grade; product form; received mass; returned mass; incorporated mass; lot identifier | Reconcile purchase receipts and calibrated receiving weights to the released as-built bill of materials. Sum each steel type separately, subtract documented supplier returns, then normalize by finished product mass | kg | Each production lot | Complete lot from first receipt through dispatch | All reporting-manufacturer sites processing the lot | per 1000 kg reference flow | Purchase documents; material certificates; calibrated-scale records; released bill of materials; reconciliation sign-off |
+| `cp_electricity_records` | `component_fabrication_assembly` | Purchased electricity | meter and allocation record | meter start and end; kWh; voltage; grid or on-site source; machine hours; allocation driver; lot identifier | Read dedicated meters where available; otherwise allocate site or cell meters using documented machine-hour or operating-time drivers. Convert kWh to MJ, allocate consistently, sum all sites, and normalize by finished product mass | kWh and MJ | At least monthly and for each production lot | Representative production period covering the lot | Every manufacturing site in the foreground boundary | per 1000 kg reference flow | Meter identifiers; invoices; calibration or verification record; allocation worksheet |
 | `cp_product_mass` | `component_fabrication_assembly` | Finished reference product | shipping-scale and dispatch record | product identifier; serial number; configuration; gross mass; excluded packaging mass; net product mass; calibration status | Weigh the finished product or reconcile an as-built mass statement to calibrated component weights | kg | Each finished unit or dispatch lot | At factory-gate release | Final assembly and dispatch sites | Sum net finished units and normalize all exchanges to exactly 1,000 kg | Scale certificate; dispatch note; as-built mass statement; acceptance release |
-| `cp_steel_scrap` | `component_fabrication_assembly` | Segregated steel scrap | waste-scale and transfer record | waste type; steel grade class; container tare; gross mass; contamination; destination; lot allocation | Weigh segregated scrap containers and reconcile transfers to production lots | kg | Each transfer, aggregated by lot | Same period as material inputs | All fabrication sites | Subtract tare, exclude internal reuse, allocate shared containers by documented physical driver, and normalize by finished product mass | Scale record; waste transfer note; recycling receipt; mass-balance reconciliation |
-| `cp_natural_gas_records` | `fuel_fired_heat` | Natural gas input | gas-meter and invoice record | meter start and end; volume; reference temperature and pressure; equipment; operating hours; lot allocation | Read dedicated equipment meters or allocate verified site meters using burner operating time and rated flow | m3 | Each applicable lot, reconciled monthly | Full applicable heat-treatment or curing period | All sites combusting gas for the lot | Convert volumes to one declared reference condition, sum applicable equipment, and normalize by finished product mass | Meter or invoice; burner log; reference-condition statement; allocation worksheet |
-| `cp_fuel_emission_calculation` | `fuel_fired_heat` | Direct fossil carbon dioxide | calculated emission record | normalized natural-gas quantity; gas composition or selected factor; factor source; oxidation assumption | Multiply collected fuel quantity by a documented supplier-specific or jurisdictional fossil-CO2 factor using consistent units | kg CO2 | Each applicable lot | Same period as natural-gas records | All included combustion sources | Sum source-level fossil CO2 and normalize by finished product mass; exclude upstream fuel emissions | Calculation worksheet; factor publication or supplier analysis; reviewer sign-off |
-| `cp_oxygen_records` | `oxygen_assisted_cutting` | Industrial oxygen input | meter, cylinder, or supplier record | delivered volume; returned inventory; pressure; reference conditions; purity; lot allocation | Use flowmeter records or reconcile full and returned cylinder inventories | m3 | Each applicable lot | Full cutting period for the lot | All sites using oxygen-assisted cutting | Convert to the declared reference condition, subtract returns, and normalize by finished product mass | Meter calibration; cylinder tickets; supplier certificate; cutting log |
-| `cp_water_records` | `aqueous_cleaning_testing` | Process-water make-up | water-meter and test-loop record | inlet meter; make-up volume; recirculated volume; discharge; evaporation estimate; density; lot identifier | Read dedicated inlet and make-up meters; reconcile the test-loop balance | kg or m3 | Each cleaning or hydraulic-test campaign | Full applicable campaign | All cleaning and test-loop sites | Count only net boundary-crossing water, convert volume to mass with documented density, and normalize by finished product mass | Meter identifiers; calibration checks; test log; water-balance worksheet |
-| `cp_cleaning_chemical_records` | `aqueous_cleaning_testing` | Sodium hydroxide input | chemical issue and formulation record | solution mass; NaOH concentration; returned mass; batch; application; lot identifier | Reconcile weighed chemical issues and returns with supplier concentration certificates | kg solution and kg NaOH equivalent | Each applicable batch | Full cleaning campaign | All sites using sodium hydroxide | Multiply net solution mass by certified mass fraction, sum by lot, and normalize by finished product mass | Purchase and issue records; safety data sheet or certificate of analysis; formulation sheet |
-| `cp_wastewater_records` | `aqueous_cleaning_testing` | Process wastewater output | discharge meter or tank-transfer record | discharge volume or mass; density; source operation; recirculation; destination; lot allocation | Read discharge meters or weigh transferred tanks and exclude unrelated sanitary flows | kg or m3 | Each discharge, aggregated by lot | Same period as water and chemical inputs | All included cleaning and test operations | Convert to mass where needed, subtract recirculated water, allocate shared discharges by documented water balance, and normalize by finished product mass | Meter or weigh record; treatment manifest; water balance; sampling record when available |
-| `cp_coating_records` | `surface_coating` | Anticorrosion coating input | coating issue and return record | product name; resin family; component masses; solids content; issued mass; unopened return; residue; coated area; lot identifier | Weigh or reconcile issued coating kits, unopened returns, and residues by product | kg as supplied | Each coating batch | Full applicable coating campaign | All included coating sites | Report each declared coating product separately; calculate net issued mass and normalize by finished product mass | Purchase and issue records; technical data sheet; batch sheet; residue reconciliation |
+| `cp_steel_scrap` | `component_fabrication_assembly` | Segregated steel scrap | waste-scale and transfer record | waste type; steel grade class; container tare; gross mass; contamination; destination; lot allocation | Weigh segregated scrap containers and reconcile transfers to production lots. Subtract tare, exclude internal reuse, allocate shared containers by documented physical driver, and normalize by finished product mass | kg | Each transfer, aggregated by lot | Same period as material inputs | All fabrication sites | per 1000 kg reference flow | Scale record; waste transfer note; recycling receipt; mass-balance reconciliation |
+| `cp_natural_gas_records` | `fuel_fired_heat` | Natural gas input | gas-meter and invoice record | meter start and end; volume; reference temperature and pressure; equipment; operating hours; lot allocation | Read dedicated equipment meters or allocate verified site meters using burner operating time and rated flow. Convert volumes to one declared reference condition, sum applicable equipment, and normalize by finished product mass | m3 | Each applicable lot, reconciled monthly | Full applicable heat-treatment or curing period | All sites combusting gas for the lot | per 1000 kg reference flow | Meter or invoice; burner log; reference-condition statement; allocation worksheet |
+| `cp_fuel_emission_calculation` | `fuel_fired_heat` | Direct fossil carbon dioxide | calculated emission record | normalized natural-gas quantity; gas composition or selected factor; factor source; oxidation assumption | Multiply collected fuel quantity by a documented supplier-specific or jurisdictional fossil-CO2 factor using consistent units. Sum source-level fossil CO2 and normalize by finished product mass; exclude upstream fuel emissions | kg CO2 | Each applicable lot | Same period as natural-gas records | All included combustion sources | per 1000 kg reference flow | Calculation worksheet; factor publication or supplier analysis; reviewer sign-off |
+| `cp_oxygen_records` | `oxygen_assisted_cutting` | Industrial oxygen input | meter, cylinder, or supplier record | delivered volume; returned inventory; pressure; reference conditions; purity; lot allocation | Use flowmeter records or reconcile full and returned cylinder inventories. Convert to the declared reference condition, subtract returns, and normalize by finished product mass | m3 | Each applicable lot | Full cutting period for the lot | All sites using oxygen-assisted cutting | per 1000 kg reference flow | Meter calibration; cylinder tickets; supplier certificate; cutting log |
+| `cp_water_records` | `aqueous_cleaning_testing` | Process-water make-up | water-meter and test-loop record | inlet meter; make-up volume; recirculated volume; discharge; evaporation estimate; density; lot identifier | Read dedicated inlet and make-up meters; reconcile the test-loop balance. Count only net boundary-crossing water, convert volume to mass with documented density, and normalize by finished product mass | kg or m3 | Each cleaning or hydraulic-test campaign | Full applicable campaign | All cleaning and test-loop sites | per 1000 kg reference flow | Meter identifiers; calibration checks; test log; water-balance worksheet |
+| `cp_cleaning_chemical_records` | `aqueous_cleaning_testing` | Sodium hydroxide input | chemical issue and formulation record | solution mass; NaOH concentration; returned mass; batch; application; lot identifier | Reconcile weighed chemical issues and returns with supplier concentration certificates. Multiply net solution mass by certified mass fraction, sum by lot, and normalize by finished product mass | kg solution and kg NaOH equivalent | Each applicable batch | Full cleaning campaign | All sites using sodium hydroxide | per 1000 kg reference flow | Purchase and issue records; safety data sheet or certificate of analysis; formulation sheet |
+| `cp_wastewater_records` | `aqueous_cleaning_testing` | Process wastewater output | discharge meter or tank-transfer record | discharge volume or mass; density; source operation; recirculation; destination; lot allocation | Read discharge meters or weigh transferred tanks and exclude unrelated sanitary flows. Convert to mass where needed, subtract recirculated water, allocate shared discharges by documented water balance, and normalize by finished product mass | kg or m3 | Each discharge, aggregated by lot | Same period as water and chemical inputs | All included cleaning and test operations | per 1000 kg reference flow | Meter or weigh record; treatment manifest; water balance; sampling record when available |
+| `cp_coating_records` | `surface_coating` | Anticorrosion coating input | coating issue and return record | product name; resin family; component masses; solids content; issued mass; unopened return; residue; coated area; lot identifier | Weigh or reconcile issued coating kits, unopened returns, and residues by product. Report each declared coating product separately; calculate net issued mass and normalize by finished product mass | kg as supplied | Each coating batch | Full applicable coating campaign | All included coating sites | per 1000 kg reference flow | Purchase and issue records; technical data sheet; batch sheet; residue reconciliation |
 
 ### Calculation Rules
 

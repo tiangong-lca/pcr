@@ -35,11 +35,11 @@ The foreground gate-to-gate boundary begins with received nuts, groundnuts or se
 | How much | 1 kg net mass of saleable product, excluding packaging. |
 | How well | Meets the declared product specification, route, salt/seasoning or coating formulation, moisture or water-activity state, and food-safety release criteria. |
 | How long or cycle | One production lot at the preparation-facility gate; no use-duration function is assigned. |
-| reference_flow_link | The reference flow is exactly the 1 kg net saleable product output defined below. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass of saleable prepared product, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Nuts, groundnuts and other seeds, roasted, salted or otherwise prepared, n.e.c. `eb6332a4-c0e9-4213-a00d-77f9fd3bdacc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The foreground gate-to-gate boundary begins with received nuts, groundnuts or se
 | Required qualifiers | nut or seed species and physical form; route family or families; roasting medium and technology when roasted; salting method and salt concentration or formulation when salted; other-preparation technology and preservation medium when applicable; ingredient formulation; net product mass; moisture content or water activity and test basis when relevant; packaging format; facility geography; production technology; reporting period |
 
 When constructing a foreground data package, all `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, product description or equivalent fields. Missing route or product-state qualifiers make the reference flow incomplete and prevent comparison with another data package.
+
+Product and gate — The reference flow is exactly the 1 kg net saleable product output defined below.
+
+Quantity basis — 1 kg net mass of saleable prepared product, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +110,7 @@ Record each species and physical form entering the facility, including any input
 - Amount rule: measured as-received mass by species, lot and physical form
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_received_materials`
@@ -123,13 +127,15 @@ Record each species and physical form entering the facility, including any input
 
 Record metered or sub-metered electricity for receiving conveyors, cleaning, sorting, shelling, peeling and related preparation equipment.
 
+Source basis — per kg prepared nut or seed output.
+
 - Selected flow: Geography-specific electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: measured electricity allocated to preparation using operating hours only when sub-metering is unavailable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared nut or seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Range: Provisional preparation-electricity screening estimate; replace when meter data cover the reporting period
@@ -153,13 +159,15 @@ Record metered or sub-metered electricity for receiving conveyors, cleaning, sor
 
 Record the mass transferred to the next active route process or directly to finishing and packaging.
 
+Source basis — per receiving and preparation lot.
+
 - Selected flow: Facility-specific prepared nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving and preparation lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_outputs`
 
@@ -169,13 +177,15 @@ Record the mass transferred to the next active route process or directly to fini
 
 Record each separately managed residue or reject stream, its destination and whether it is sold, recovered, treated or disposed.
 
+Source basis — per kg received nut or seed input.
+
 - Selected flow: Facility-specific preparation residue or waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing residue and reject mass by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg received nut or seed input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
 - Range: Provisional preparation-loss screening estimate; replace with weighed residue records
@@ -199,13 +209,15 @@ Record each separately managed residue or reject stream, its destination and whe
 
 Record the measured prepared feed transferred into each roaster or thermal-treatment campaign.
 
+Source basis — per kg roasted intermediate output.
+
 - Selected flow: Facility-specific prepared nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by campaign and species
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg roasted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_materials`
 
@@ -213,13 +225,15 @@ Record the measured prepared feed transferred into each roaster or thermal-treat
 
 Keep fuel, steam and purchased heat carriers separate. Record meter, invoice and equipment data for the active roasting technology and include startup, shutdown and failed batches consistently.
 
+Source basis — per kg roasted intermediate output.
+
 - Selected flow: Technology- and geography-specific fuel, steam or heat supply
 - Flow property / unit: Energy or carrier mass / MJ or kg
 - Amount rule: measured carrier consumption converted to MJ using documented net calorific value only when needed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg roasted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Range: Provisional roasting-energy screening estimate; replace with route-specific metering and batch output
@@ -235,13 +249,15 @@ Keep fuel, steam and purchased heat carriers separate. Record meter, invoice and
 
 Record electricity for electric heating, drives, fans, controls, cooling and exhaust treatment without merging it with thermal carriers.
 
+Source basis — per kg roasted intermediate output.
+
 - Selected flow: Geography-specific electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered campaign electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg roasted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Range: Provisional roasting-electricity screening estimate; replace with sub-metered data
@@ -265,13 +281,15 @@ Record electricity for electric heating, drives, fans, controls, cooling and exh
 
 Record measured output after the declared endpoint and cooling condition. For a low-moisture food, retain records demonstrating that the applicable treatment and post-treatment controls were followed.
 
+Source basis — per roasting campaign.
+
 - Selected flow: Facility-specific roasted or thermally treated nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured cooled output accepted for the next operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per roasting campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_outputs`
 - Sources: codex-cxc-75-2015
@@ -282,13 +300,15 @@ Record measured output after the declared endpoint and cooling condition. For a 
 
 Record separately measured entrained fines, spills, burned or off-specification product and other removed material; moisture loss is calculated through mass balance rather than treated as a waste flow unless physically collected.
 
+Source basis — per kg roasting feed.
+
 - Selected flow: Facility-specific roasting reject or residue flow
 - Flow property / unit: Mass / kg
 - Amount rule: weighed reject and residue mass by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg roasting feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
 - Range: Provisional roasting-loss screening estimate; replace with campaign mass balance and moisture measurements
@@ -312,13 +332,15 @@ Record separately measured entrained fines, spills, burned or off-specification 
 
 Record the measured intermediate mass entering dry-salt, slurry, spray or brine application.
 
+Source basis — per kg salted intermediate output.
+
 - Selected flow: Facility-specific nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by salting campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg salted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_materials`
 
@@ -326,13 +348,15 @@ Record the measured intermediate mass entering dry-salt, slurry, spray or brine 
 
 Record each salt and seasoning ingredient actually issued to the campaign and reconcile unused or recovered material.
 
+Source basis — per kg salted intermediate output.
+
 - Selected flow: Ingredient-specific salt or seasoning product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured ingredient issue minus separately recorded return or recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg salted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_use`
 - Range: Provisional salt-and-seasoning screening estimate; replace with formulation and retained-mass records
@@ -348,13 +372,15 @@ Record each salt and seasoning ingredient actually issued to the campaign and re
 
 Include only for wet or brine routes and separately record reused brine. Do not assign water to dry salting.
 
+Source basis — per kg wet-salted intermediate output.
+
 - Selected flow: Geography-specific process water
 - Flow property / unit: Mass / kg
 - Amount rule: metered makeup water plus other water entering the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg wet-salted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_brine`
 - Range: Provisional wet-salting water screening estimate; replace with make-up and discharge meters
@@ -370,13 +396,15 @@ Include only for wet or brine routes and separately record reused brine. Do not 
 
 Include mixing, pumping and any drying energy used by the active salting route; preserve electricity and thermal carriers separately in underlying records.
 
+Source basis — per kg salted intermediate output.
+
 - Selected flow: Route-specific electricity, fuel, steam or heat supply
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: metered route energy by carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg salted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Range: Provisional wet/dry-salting energy screening estimate; replace with carrier-specific meter records
@@ -400,13 +428,15 @@ Include mixing, pumping and any drying energy used by the active salting route; 
 
 Record accepted output after any draining, drying or equilibration endpoint.
 
+Source basis — per salting campaign.
+
 - Selected flow: Facility-specific salted or seasoned nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per salting campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_outputs`
 
@@ -416,13 +446,15 @@ Record accepted output after any draining, drying or equilibration endpoint.
 
 Record each discharged or treated wet stream and solid seasoning residue separately, with concentration or dry-solids information when available.
 
+Source basis — per kg salted intermediate output.
+
 - Selected flow: Facility-specific wastewater, spent brine or seasoning-residue flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge or weighed residue by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg salted intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_brine`
 - Range: Provisional wet-stream screening estimate; replace with route-specific discharge and concentration records
@@ -446,13 +478,15 @@ Record each discharged or treated wet stream and solid seasoning residue separat
 
 Record the measured intermediate entering the explicitly named other-preparation operation.
 
+Source basis — per kg otherwise prepared intermediate output.
+
 - Selected flow: Facility-specific nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by operation and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg otherwise prepared intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_materials`
 
@@ -460,13 +494,15 @@ Record the measured intermediate entering the explicitly named other-preparation
 
 Record coating oils, flavours, acids, gases, osmotic media, processing aids and other materials separately. Do not use this generic row to hide a material ingredient.
 
+Source basis — per kg otherwise prepared intermediate output.
+
 - Selected flow: Ingredient- or medium-specific product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue minus documented return or recovery for each material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg otherwise prepared intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_use`
 - Range: Provisional other-ingredient screening estimate; replace with the declared recipe and retained-mass balance
@@ -482,13 +518,15 @@ Record coating oils, flavours, acids, gases, osmotic media, processing aids and 
 
 Record carrier-specific energy for sterilization, dehydration, pumping, coating, airtight preservation or the actual declared operation.
 
+Source basis — per kg otherwise prepared intermediate output.
+
 - Selected flow: Technology- and geography-specific electricity, fuel, steam or heat supply
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: metered operation energy by carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg otherwise prepared intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Range: Provisional other-preparation energy screening estimate; replace once the actual technology and meter boundary are known
@@ -512,13 +550,15 @@ Record carrier-specific energy for sterilization, dehydration, pumping, coating,
 
 Record accepted output at the declared operation endpoint and identify the preparation method.
 
+Source basis — per preparation lot.
+
 - Selected flow: Facility-specific otherwise prepared nut or seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_outputs`
 - Sources: unsd-cpc-3-0-21495
@@ -529,13 +569,15 @@ Record accepted output at the declared operation endpoint and identify the prepa
 
 Record solids, liquids and off-specification product separately by treatment destination and do not combine physical waste with evaporated moisture.
 
+Source basis — per kg other-preparation feed.
+
 - Selected flow: Facility-specific waste or effluent flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste or effluent by stream and fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg other-preparation feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
 - Range: Provisional other-preparation loss screening estimate; replace with operation-specific mass balance
@@ -564,7 +606,7 @@ Record all intermediate products and any final blending proportions entering the
 - Amount rule: measured bulk product transferred to packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg final saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -578,7 +620,7 @@ Record primary, secondary and tertiary packaging separately by material and actu
 - Amount rule: measured packaging issue minus documented unused returns, normalized to saleable units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -600,7 +642,7 @@ Record electricity for conveying, blending, inspection, filling, sealing, gas fl
 - Amount rule: metered packing-line electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -625,12 +667,14 @@ Record electricity for conveying, blending, inspection, filling, sealing, gas fl
 
 This is the quantitative reference output. Record net product mass after release checks and exclude packaging mass.
 
+Output measurement — exactly 1 kg net saleable product as the normalized reference output.
+
 - Selected flow: Nuts, groundnuts and other seeds, roasted, salted or otherwise prepared, n.e.c. `eb6332a4-c0e9-4213-a00d-77f9fd3bdacc`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg net saleable product as the normalized reference output
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -645,7 +689,7 @@ Record off-specification food product and packaging scrap as separate waste flow
 - Amount rule: measured reject and scrap mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -675,14 +719,14 @@ Record off-specification food product and packaging scrap as separate waste flow
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_received_materials` | `receiving_preparation` | received nuts, seeds and ingredients | weighbridge, scale and supplier-lot records | species; form; supplier; origin; lot; gross mass; tare; net mass; moisture or water activity when relevant; prior treatment | calibrated scale reconciled to receipt and inventory records | kg | each delivery and lot | representative reporting period covering material sourcing and production variability | all facilities and suppliers in declared scope | sum net received mass by species and lot; separately retain already prepared inputs | calibration certificate; receipt reconciliation; supplier specification |
-| `cp_route_materials` | `roasting_treatment`; `salting_seasoning`; `other_preparation` | route feed and transfers | batch and transfer records | route; batch; species; input mass; output mass; timestamp; recipe; endpoint; moisture or water activity when relevant | calibrated batch scales and transfer meters | kg | each campaign | all campaigns in reporting period | every active line and route | sum by route and reconcile transfers without double counting | scale checks; batch genealogy; exception log |
-| `cp_process_energy` | all active processes | electricity, fuel, steam and heat | meter, invoice and equipment records | carrier; meter boundary; opening and closing reading; quantity; unit; operating hours; batch; allocation driver; calorific value if converted | sub-meter preferred; otherwise reconciled facility meter and documented allocation | native carrier unit, kWh or MJ | continuous or each campaign; invoice reconciliation monthly | representative reporting period including normal startup, shutdown and failed production | every included line and utility system | aggregate by carrier and process; normalize to measured process output; disclose allocation | meter calibration; invoice reconciliation; conversion source; allocation check |
-| `cp_ingredient_use` | `salting_seasoning`; `other_preparation` | salt, seasoning, coating and preparation media | recipe issue, return and inventory records | material identity; lot; issued mass; returned mass; recovered mass; retained estimate; batch | calibrated ingredient scales plus inventory reconciliation | kg | each batch | all applicable batches | every declared formulation and line | net issue equals issued minus documented return or recovery; report materials separately | recipe version; scale check; stock reconciliation |
-| `cp_water_brine` | `salting_seasoning`; `other_preparation` | water, brine and wastewater | flow meter, tank and laboratory records | makeup water; reused volume or mass; salt concentration; discharge mass or volume; total solids; destination; batch | calibrated flow or tank measurement; sampling for concentration where material | kg, m3 and concentration unit | each batch or continuous; discharge sampling at representative frequency | all wet-operation periods in reporting period | every wet-operation line, reuse loop and discharge point in scope | mass-balance water and salt; convert volume using measured or documented density | meter calibration; sample chain; treatment manifest; balance closure |
-| `cp_intermediate_outputs` | all active preparation processes | accepted intermediate output | batch output and quality-release records | batch; route; output mass; endpoint; moisture; water activity if relevant; reject mass; release status | calibrated output scale linked to quality release | kg | each campaign | all campaigns in reporting period | every active preparation route and line | sum accepted outputs only and reconcile with next-process inputs | scale check; release record; batch genealogy |
-| `cp_waste_outputs` | all active processes | residues, rejects, effluent and packaging scrap | waste scale, manifests and treatment records | stream identity; mass; moisture if relevant; hazardous status; destination; sale or fee; batch or period | calibrated scale or documented haulier measurement; effluent meter for liquid streams | kg or m3 | each removal or discharge | reporting period | all included facilities, processes and waste destinations | aggregate separately by stream and fate; no netting against product input | waste manifest; scale record; destination evidence |
-| `cp_final_packaging` | `finishing_packaging` | bulk product, packaging and saleable output | packing-line, bill-of-material and finished-goods records | product SKU; route; formulation; bulk input; net saleable output; package material; unit mass; units used; scrap; gas use if applicable | calibrated checkweigher, packaging BOM verification and inventory reconciliation | kg | each production lot and packaging change | all saleable lots in reporting period | every packaging format and line in the declared scope | normalize packaging and line inputs to net released product mass | checkweigher checks; BOM revision; finished-goods reconciliation |
+| `cp_received_materials` | `receiving_preparation` | received nuts, seeds and ingredients | weighbridge, scale and supplier-lot records | species; form; supplier; origin; lot; gross mass; tare; net mass; moisture or water activity when relevant; prior treatment | calibrated scale reconciled to receipt and inventory records. sum net received mass by species and lot; separately retain already prepared inputs | kg | each delivery and lot | representative reporting period covering material sourcing and production variability | all facilities and suppliers in declared scope | per 1 kg reference flow | calibration certificate; receipt reconciliation; supplier specification |
+| `cp_route_materials` | `roasting_treatment`; `salting_seasoning`; `other_preparation` | route feed and transfers | batch and transfer records | route; batch; species; input mass; output mass; timestamp; recipe; endpoint; moisture or water activity when relevant | calibrated batch scales and transfer meters. sum by route and reconcile transfers without double counting | kg | each campaign | all campaigns in reporting period | every active line and route | per 1 kg reference flow | scale checks; batch genealogy; exception log |
+| `cp_process_energy` | all active processes | electricity, fuel, steam and heat | meter, invoice and equipment records | carrier; meter boundary; opening and closing reading; quantity; unit; operating hours; batch; allocation driver; calorific value if converted | sub-meter preferred; otherwise reconciled facility meter and documented allocation. aggregate by carrier and process; normalize to measured process output; disclose allocation | native carrier unit, kWh or MJ | continuous or each campaign; invoice reconciliation monthly | representative reporting period including normal startup, shutdown and failed production | every included line and utility system | per 1 kg reference flow | meter calibration; invoice reconciliation; conversion source; allocation check |
+| `cp_ingredient_use` | `salting_seasoning`; `other_preparation` | salt, seasoning, coating and preparation media | recipe issue, return and inventory records | material identity; lot; issued mass; returned mass; recovered mass; retained estimate; batch | calibrated ingredient scales plus inventory reconciliation. net issue equals issued minus documented return or recovery; report materials separately | kg | each batch | all applicable batches | every declared formulation and line | per 1 kg reference flow | recipe version; scale check; stock reconciliation |
+| `cp_water_brine` | `salting_seasoning`; `other_preparation` | water, brine and wastewater | flow meter, tank and laboratory records | makeup water; reused volume or mass; salt concentration; discharge mass or volume; total solids; destination; batch | calibrated flow or tank measurement; sampling for concentration where material. mass-balance water and salt; convert volume using measured or documented density | kg, m3 and concentration unit | each batch or continuous; discharge sampling at representative frequency | all wet-operation periods in reporting period | every wet-operation line, reuse loop and discharge point in scope | per 1 kg reference flow | meter calibration; sample chain; treatment manifest; balance closure |
+| `cp_intermediate_outputs` | all active preparation processes | accepted intermediate output | batch output and quality-release records | batch; route; output mass; endpoint; moisture; water activity if relevant; reject mass; release status | calibrated output scale linked to quality release. sum accepted outputs only and reconcile with next-process inputs | kg | each campaign | all campaigns in reporting period | every active preparation route and line | per 1 kg reference flow | scale check; release record; batch genealogy |
+| `cp_waste_outputs` | all active processes | residues, rejects, effluent and packaging scrap | waste scale, manifests and treatment records | stream identity; mass; moisture if relevant; hazardous status; destination; sale or fee; batch or period | calibrated scale or documented haulier measurement; effluent meter for liquid streams. aggregate separately by stream and fate; no netting against product input | kg or m3 | each removal or discharge | reporting period | all included facilities, processes and waste destinations | per 1 kg reference flow | waste manifest; scale record; destination evidence |
+| `cp_final_packaging` | `finishing_packaging` | bulk product, packaging and saleable output | packing-line, bill-of-material and finished-goods records | product SKU; route; formulation; bulk input; net saleable output; package material; unit mass; units used; scrap; gas use if applicable | calibrated checkweigher, packaging BOM verification and inventory reconciliation. normalize packaging and line inputs to net released product mass | kg | each production lot and packaging change | all saleable lots in reporting period | every packaging format and line in the declared scope | per 1 kg reference flow | checkweigher checks; BOM revision; finished-goods reconciliation |
 
 ### Calculation Rules
 
@@ -693,6 +737,7 @@ Record off-specification food product and packaging scrap as separate waste flow
 | `calc_material_balance` | each process and full foreground system | closing discrepancy = total measured mass inputs - total measured product outputs - measured waste outputs - separately estimated evaporation or retained inventory; report sign and percentage of input | input, output, waste, moisture and inventory-change records | process and system mass-balance closure |  |
 | `calc_brine_balance` | wet or brine salting | reconcile water and salt in makeup, reuse, retained product, discharge and inventory change; do not count internal recirculation as a new boundary input | water, salt, concentration, reuse, discharge and product records | net water and salt flows per kg salted output |  |
 | `calc_allocation` | remaining shared processes | apply the selected allocation rule only after subdivision and direct assignment have been attempted; retain driver values and sensitivity where economic allocation is used | shared burden; physical driver or price data; product outputs | allocated foreground flow amounts | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

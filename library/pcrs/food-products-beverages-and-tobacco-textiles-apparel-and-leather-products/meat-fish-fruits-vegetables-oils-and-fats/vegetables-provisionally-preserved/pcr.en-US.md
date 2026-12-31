@@ -33,11 +33,11 @@ The canonical category follows CPC 3.0 subclass 21330. The Tiangong flow `Tomato
 | How much | 1 kg of declared product mass at factory-gate handover |
 | How well | vegetable identity, preparation state, selected preservation route, preservative identity and formulation, product-to-medium mass basis, packaging state and further-processing requirement are declared |
 | How long or cycle | one production batch through the declared preservation and storage duration to factory-gate handover |
-| reference_flow_link | the reference amount is the quantitative reference output of `storage_dispatch` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tomato `4dc258f9-c5fc-47d7-821e-12526fe6b5d7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The canonical category follows CPC 3.0 subclass 21330. The Tiangong flow `Tomato
 | Required qualifiers | vegetable species and cultivar; tomato-only applicability of the selected UUID or verified replacement flow; vegetable form and preparation state; preservation route; preservative agent and formulation; gross, net or drained mass basis; accompanying medium included or excluded; storage temperature and duration; packaging state; factory-gate location; unsuitable-for-immediate-consumption status; required further processing |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent data-package field. The reference amount includes preservation medium only when the declared product mass basis does so; vegetable mass and accompanying-medium mass shall be recorded separately.
+
+Product and gate — the reference amount is the quantitative reference output of `storage_dispatch`
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record the accepted vegetable mass and its species, cultivar, condition and supp
 - Amount rule: calibrated-scale mass of accepted vegetable lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reference product at factory-gate handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_incoming_vegetable`
@@ -119,13 +121,15 @@ Record the accepted vegetable mass and its species, cultivar, condition and supp
 
 Record water entering washing, rinsing or other preparation operations when it crosses the foreground boundary.
 
+Source basis — per kg prepared vegetable output.
+
 - Selected flow: Water supply, facility-appropriate product flow
 - Flow property / unit: Mass / kg
 - Amount rule: metered water supplied to the process, less separately metered water routed outside the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared vegetable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water`
 - Sources: `codex-cxc-1-1969`
@@ -146,13 +150,15 @@ Record water entering washing, rinsing or other preparation operations when it c
 
 Record the mass of prepared vegetable released to exactly one declared preservation route.
 
+Source basis — per kg prepared vegetable output.
+
 - Selected flow: Prepared vegetable, product-specific Tiangong flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated-scale mass transferred to the selected preservation route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared vegetable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prepared_vegetable`
 - Sources:
@@ -171,13 +177,15 @@ Record the mass of prepared vegetable released to exactly one declared preservat
 
 Record trimmings, spoiled material and rejected vegetable fractions by actual destination; do not treat them as co-products without evidence of a product function and market.
 
+Source basis — per kg prepared vegetable output.
+
 - Selected flow: Vegetable preparation waste, destination-specific waste flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared vegetable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_rejects`
 - Sources:
@@ -194,13 +202,15 @@ Record trimmings, spoiled material and rejected vegetable fractions by actual de
 
 Record wastewater leaving preparation, including its treatment destination and any separately measured entrained solids.
 
+Source basis — per kg prepared vegetable output.
+
 - Selected flow: Wastewater, treatment-specific waste flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: metered discharge or validated water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared vegetable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_wastewater`
 - Sources:
@@ -225,13 +235,15 @@ This process is mutually exclusive with `gas_non_solution_preservation` for a mo
 
 Record only prepared vegetable assigned to the solution route.
 
+Source basis — per kg solution-preserved intermediate output.
+
 - Selected flow: Prepared vegetable, product-specific Tiangong flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled to the preparation output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg solution-preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solution_route_inputs`
 - Sources:
@@ -248,13 +260,15 @@ Record only prepared vegetable assigned to the solution route.
 
 Record water, salt and every preservative or formulation component separately in the underlying data package, with actual recipe and concentration basis.
 
+Source basis — per kg solution-preserved intermediate output.
+
 - Selected flow: Preservation solution components, component-specific product flows to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up and replenishment mass less separately measured recovered solution reused in the same batch system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg solution-preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solution_route_inputs`
 - Sources: `codex-cxc-1-1969`
@@ -275,13 +289,15 @@ Record water, salt and every preservative or formulation component separately in
 
 Record treated vegetable and accompanying medium on separately measured mass bases before combination into any declared shipped-product mass.
 
+Source basis — per kg solution-preserved intermediate output.
+
 - Selected flow: Provisionally preserved vegetable, product-specific Tiangong flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured vegetable mass plus only the accompanying medium included by the declared product-mass basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg solution-preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solution_product_mass`
 - Sources:
@@ -300,13 +316,15 @@ Record treated vegetable and accompanying medium on separately measured mass bas
 
 Record the mass and destination of solution purged from the process; reused solution remaining within the same batch system is not a boundary output.
 
+Source basis — per kg solution-preserved intermediate output.
+
 - Selected flow: Spent preservation solution, treatment-specific waste flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured purge mass or validated solution mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg solution-preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_spent_solution`
 - Sources:
@@ -331,13 +349,15 @@ This process is mutually exclusive with `solution_preservation` for a modelled l
 
 Record only prepared vegetable assigned to this route.
 
+Source basis — per kg gas/non-solution-treated intermediate output.
+
 - Selected flow: Prepared vegetable, product-specific Tiangong flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled to the preparation output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg gas/non-solution-treated intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_route_inputs`
 - Sources:
@@ -354,13 +374,15 @@ Record only prepared vegetable assigned to this route.
 
 Record each actual treatment agent and carrier separately; no particular chemical is mandatory under this candidate PCR.
 
+Source basis — per kg gas/non-solution-treated intermediate output.
+
 - Selected flow: Preservative agent, agent-specific product flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass from batch issue, cylinder change or calibrated dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg gas/non-solution-treated intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_route_inputs`
 - Sources: `codex-cxc-1-1969`
@@ -381,13 +403,15 @@ Record each actual treatment agent and carrier separately; no particular chemica
 
 Record the measured treated vegetable mass and declared treatment condition.
 
+Source basis — per kg gas/non-solution-treated intermediate output.
+
 - Selected flow: Provisionally preserved vegetable, product-specific Tiangong flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated-scale mass released from the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg gas/non-solution-treated intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_product_mass`
 - Sources:
@@ -406,13 +430,15 @@ Record the measured treated vegetable mass and declared treatment condition.
 
 Include only an actual direct release crossing to air, water or soil. Identify the substance and compartment; do not equate charged agent mass with emitted mass.
 
+Source basis — per kg gas/non-solution-treated intermediate output.
+
 - Selected flow: Substance- and compartment-specific elementary flow to be selected
 - Flow property / unit: Mass / kg
 - Amount rule: direct measurement or calculation from charged, retained, recovered and captured quantities
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg gas/non-solution-treated intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_agent_release`
 - Sources:
@@ -440,7 +466,7 @@ Record output from exactly one preservation route and preserve the route identif
 - Amount rule: measured route-output mass received into storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reference product at factory-gate handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_selected_route_intermediate`
@@ -463,7 +489,7 @@ Record primary, secondary and transport packaging that remains with the dispatch
 - Amount rule: purchased or issued packaging mass allocated to dispatched compliant product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reference product at factory-gate handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_packaging`
@@ -486,7 +512,7 @@ Use this row when representative meters or a validated submeter allocation are a
 - Amount rule: metered consumption attributable to storage and dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product at factory-gate handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_energy`
@@ -509,7 +535,7 @@ Use only for candidate screening when the same equipment and time interval are n
 - Amount rule: sum(nameplate kW × logged operating h × documented load factor) / compliant reference-product kg
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg reference product at factory-gate handover for the declared equipment and operating scenario
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 - Sources:
@@ -530,12 +556,14 @@ Use only for candidate screening when the same equipment and time interval are n
 
 This is the quantitative reference output. For the representative tomato dataset use the selected Tiangong flow; another vegetable requires a semantically appropriate flow before publication.
 
+Output measurement — exactly 1 kg on the declared product-mass basis.
+
 - Selected flow: Tomato `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg on the declared product-mass basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product at factory-gate handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `eu-pef-2021-2279`
@@ -564,20 +592,20 @@ This is the quantitative reference output. For the representative tomato dataset
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_incoming_vegetable | receipt_preparation | accepted incoming vegetable lot | receiving and scale record | lot id; species; cultivar; supplier; incoming condition; gross mass; tare; accepted mass; timestamp | calibrated scale linked to receiving record | kg | per lot | declared representative production period | all supplying lots for the foreground site | sum accepted mass by product and batch; normalize to reference output | scale calibration; lot traceability; rejection record |
-| cp_preparation_water | receipt_preparation | preparation water | water-meter record | meter id; opening; closing; batch id; routed-away water | calibrated meter or verified vessel-volume log | kg | per batch or continuous meter interval | declared representative production period | all preparation lines in scope | subtract separately routed water and normalize to prepared output | meter calibration or vessel verification; batch linkage |
-| cp_prepared_vegetable | receipt_preparation | prepared vegetable | transfer-scale record | batch id; vegetable identity; gross mass; tare; net mass; destination route | calibrated scale at route transfer | kg | per batch transfer | declared representative production period | all preparation lines in scope | sum net transfer mass by selected route | scale calibration; route reconciliation |
-| cp_preparation_rejects | receipt_preparation | removed vegetable matter and rejects | waste log | batch id; waste type; mass; destination; timestamp | calibrated scale or destination weigh ticket | kg | per waste movement | declared representative production period | all preparation lines in scope | sum separately by destination and normalize to prepared output | scale calibration; transporter or treatment receipt |
-| cp_preparation_wastewater | receipt_preparation | preparation wastewater | discharge and water-balance record | batch id; discharge meter; water input; retained water; entrained solids; destination | discharge meter or validated input-output balance | kg | per batch or discharge interval | declared representative production period | all preparation lines in scope | measured discharge, or water input minus measured retained/routed quantities | meter calibration; signed mass-balance review |
-| cp_solution_route_inputs | solution_preservation | solution-route vegetable and formulation inputs | recipe and issue record | batch id; vegetable mass; component id; component mass; concentration basis; replenishment; recovered reuse | calibrated dosing, scale and recipe-control records | kg | per solution batch | declared representative production period | every solution-preservation line in scope | sum each component separately; subtract only measured same-system reuse | scale/doser calibration; approved recipe; batch reconciliation |
-| cp_solution_product_mass | solution_preservation | solution-preserved intermediate | product and medium mass record | batch id; vegetable mass; accompanying-medium mass; product-mass basis; release timestamp | calibrated scale with separate component measurement or validated component mass balance | kg | per batch release | declared representative production period | every solution-preservation line in scope | combine components only as specified by the declared reference-mass basis | calibration; batch release; component reconciliation |
-| cp_spent_solution | solution_preservation | spent or purged solution | purge and destination record | batch id; purge mass; recovered mass; treatment destination; solids content if measured | calibrated tank/scale record or validated solution balance | kg | per purge | declared representative production period | every solution-preservation line in scope | sum purge by destination and normalize to route output | calibration; balance closure; treatment receipt |
-| cp_gas_route_inputs | gas_non_solution_preservation | gas-route vegetable and treatment agents | treatment batch record | batch id; vegetable mass; agent identity; charged mass; carrier mass; dose setting; cylinder or inventory change | calibrated scale, dosing system or reconciled cylinder/inventory record | kg | per treatment batch | declared representative production period | every gas/non-solution line in scope | sum each agent separately and normalize to treated output | scale/doser calibration; inventory reconciliation; approved treatment specification |
-| cp_gas_product_mass | gas_non_solution_preservation | gas/non-solution-treated intermediate | release-scale record | batch id; product identity; gross mass; tare; net mass; treatment condition | calibrated scale at treatment release | kg | per batch release | declared representative production period | every gas/non-solution line in scope | sum compliant released mass | calibration; batch release record |
-| cp_treatment_agent_release | gas_non_solution_preservation | uncaptured treatment-agent release | emission measurement or agent balance | batch id; substance; compartment; charged; retained; recovered; captured; measured release; method | direct monitor where available, otherwise validated agent balance | kg | per batch or monitoring interval | declared representative production period | every emission point in scope | report separately by substance and compartment; do not use charged mass as release | monitor calibration or signed balance and capture-efficiency evidence |
-| cp_selected_route_intermediate | storage_dispatch | intermediate from selected route | storage receiving record | batch id; route id; product identity; vegetable mass; medium mass; total received mass; timestamp | calibrated receiving scale and batch-link record | kg | per storage intake | declared representative production period | all in-scope storage intakes | accept one route id per lot and sum received mass | scale calibration; route genealogy; duplicate-route check |
-| cp_dispatch_packaging | storage_dispatch | packaging supplied to product | packaging issue record | batch id; material id; packaging mass; units; reuse status; product mass | purchase/issue records checked by sample weighing | kg | per packaging configuration and batch | declared representative production period | all packaging used for dispatched product | sum by material and reuse status; normalize to dispatched product | invoice/issue record; sample-scale calibration |
-| cp_dispatch_energy | storage_dispatch | metered storage and dispatch electricity | energy-meter record | meter id; opening; closing; interval; batch ids; storage duration; allocation driver | calibrated dedicated meter or validated submeter allocation | kWh | continuous or per dispatch interval | representative seasons and operating modes in the declared period | all storage and dispatch equipment in scope | subtract out-of-scope loads; allocate by documented causal driver; normalize to dispatched product | meter calibration; load map; allocation reconciliation |
+| cp_incoming_vegetable | receipt_preparation | accepted incoming vegetable lot | receiving and scale record | lot id; species; cultivar; supplier; incoming condition; gross mass; tare; accepted mass; timestamp | calibrated scale linked to receiving record. sum accepted mass by product and batch; normalize to reference output | kg | per lot | declared representative production period | all supplying lots for the foreground site | per 1 kg reference flow | scale calibration; lot traceability; rejection record |
+| cp_preparation_water | receipt_preparation | preparation water | water-meter record | meter id; opening; closing; batch id; routed-away water | calibrated meter or verified vessel-volume log. subtract separately routed water and normalize to prepared output | kg | per batch or continuous meter interval | declared representative production period | all preparation lines in scope | per 1 kg reference flow | meter calibration or vessel verification; batch linkage |
+| cp_prepared_vegetable | receipt_preparation | prepared vegetable | transfer-scale record | batch id; vegetable identity; gross mass; tare; net mass; destination route | calibrated scale at route transfer. sum net transfer mass by selected route | kg | per batch transfer | declared representative production period | all preparation lines in scope | per 1 kg reference flow | scale calibration; route reconciliation |
+| cp_preparation_rejects | receipt_preparation | removed vegetable matter and rejects | waste log | batch id; waste type; mass; destination; timestamp | calibrated scale or destination weigh ticket. sum separately by destination and normalize to prepared output | kg | per waste movement | declared representative production period | all preparation lines in scope | per 1 kg reference flow | scale calibration; transporter or treatment receipt |
+| cp_preparation_wastewater | receipt_preparation | preparation wastewater | discharge and water-balance record | batch id; discharge meter; water input; retained water; entrained solids; destination | discharge meter or validated input-output balance. measured discharge, or water input minus measured retained/routed quantities | kg | per batch or discharge interval | declared representative production period | all preparation lines in scope | per 1 kg reference flow | meter calibration; signed mass-balance review |
+| cp_solution_route_inputs | solution_preservation | solution-route vegetable and formulation inputs | recipe and issue record | batch id; vegetable mass; component id; component mass; concentration basis; replenishment; recovered reuse | calibrated dosing, scale and recipe-control records. sum each component separately; subtract only measured same-system reuse | kg | per solution batch | declared representative production period | every solution-preservation line in scope | per 1 kg reference flow | scale/doser calibration; approved recipe; batch reconciliation |
+| cp_solution_product_mass | solution_preservation | solution-preserved intermediate | product and medium mass record | batch id; vegetable mass; accompanying-medium mass; product-mass basis; release timestamp | calibrated scale with separate component measurement or validated component mass balance. combine components only as specified by the declared reference-mass basis | kg | per batch release | declared representative production period | every solution-preservation line in scope | per 1 kg reference flow | calibration; batch release; component reconciliation |
+| cp_spent_solution | solution_preservation | spent or purged solution | purge and destination record | batch id; purge mass; recovered mass; treatment destination; solids content if measured | calibrated tank/scale record or validated solution balance. sum purge by destination and normalize to route output | kg | per purge | declared representative production period | every solution-preservation line in scope | per 1 kg reference flow | calibration; balance closure; treatment receipt |
+| cp_gas_route_inputs | gas_non_solution_preservation | gas-route vegetable and treatment agents | treatment batch record | batch id; vegetable mass; agent identity; charged mass; carrier mass; dose setting; cylinder or inventory change | calibrated scale, dosing system or reconciled cylinder/inventory record. sum each agent separately and normalize to treated output | kg | per treatment batch | declared representative production period | every gas/non-solution line in scope | per 1 kg reference flow | scale/doser calibration; inventory reconciliation; approved treatment specification |
+| cp_gas_product_mass | gas_non_solution_preservation | gas/non-solution-treated intermediate | release-scale record | batch id; product identity; gross mass; tare; net mass; treatment condition | calibrated scale at treatment release. sum compliant released mass | kg | per batch release | declared representative production period | every gas/non-solution line in scope | per 1 kg reference flow | calibration; batch release record |
+| cp_treatment_agent_release | gas_non_solution_preservation | uncaptured treatment-agent release | emission measurement or agent balance | batch id; substance; compartment; charged; retained; recovered; captured; measured release; method | direct monitor where available, otherwise validated agent balance. report separately by substance and compartment; do not use charged mass as release | kg | per batch or monitoring interval | declared representative production period | every emission point in scope | per 1 kg reference flow | monitor calibration or signed balance and capture-efficiency evidence |
+| cp_selected_route_intermediate | storage_dispatch | intermediate from selected route | storage receiving record | batch id; route id; product identity; vegetable mass; medium mass; total received mass; timestamp | calibrated receiving scale and batch-link record. accept one route id per lot and sum received mass | kg | per storage intake | declared representative production period | all in-scope storage intakes | per 1 kg reference flow | scale calibration; route genealogy; duplicate-route check |
+| cp_dispatch_packaging | storage_dispatch | packaging supplied to product | packaging issue record | batch id; material id; packaging mass; units; reuse status; product mass | purchase/issue records checked by sample weighing. sum by material and reuse status; normalize to dispatched product | kg | per packaging configuration and batch | declared representative production period | all packaging used for dispatched product | per 1 kg reference flow | invoice/issue record; sample-scale calibration |
+| cp_dispatch_energy | storage_dispatch | metered storage and dispatch electricity | energy-meter record | meter id; opening; closing; interval; batch ids; storage duration; allocation driver | calibrated dedicated meter or validated submeter allocation. subtract out-of-scope loads; allocate by documented causal driver; normalize to dispatched product | kWh | continuous or per dispatch interval | representative seasons and operating modes in the declared period | all storage and dispatch equipment in scope | per 1 kg reference flow | meter calibration; load map; allocation reconciliation |
 | cp_final_product_mass | storage_dispatch | provisionally preserved vegetable at factory gate | dispatch-scale and release record | batch id; vegetable identity; route; product-mass basis; vegetable mass; medium mass; gross mass; tare; compliant net mass; gate; timestamp | calibrated dispatch scale linked to release certificate | kg | per dispatched lot | declared representative production period | all compliant factory-gate output | sum compliant mass on one declared basis; normalize all inventory to 1 kg | calibration; release certificate; route and formulation traceability |
 
 ### Calculation Rules
@@ -589,6 +617,7 @@ This is the quantitative reference output. For the representative tomato dataset
 | `calc_route_mass_balance` | each foreground process | reconcile measured inputs = product outputs + waste outputs + direct releases + measured inventory change; report residual and facility acceptance rationale | process-specific mass protocols | batch mass-balance residual and normalized flows |  |
 | `calc_agent_release` | direct treatment-agent release | release = charged agent - agent retained in product - recovered agent - captured agent - closing inventory adjustment, separately by substance and compartment | cp_gas_route_inputs; cp_treatment_agent_release | kg direct elementary flow |  |
 | `calc_unmetered_energy_screening` | temporary candidate energy estimate | estimate = sum(nameplate power × logged operating time × documented load factor) / compliant product mass; apply only to declared equipment and operating scenario, and never together with metered energy for the same interval | equipment nameplates; operating logs; documented load-factor rationale; cp_final_product_mass | provisional kWh/kg reasoned estimate |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

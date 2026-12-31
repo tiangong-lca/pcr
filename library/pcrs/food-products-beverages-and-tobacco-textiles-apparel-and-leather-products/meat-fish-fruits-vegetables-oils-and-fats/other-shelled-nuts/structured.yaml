@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link product-specific upstream datasets for received nut material, electricity, fuels, water supply, packaging materials, transport, and treatment services needed by the study boundary. Unresolved product identity requires manual review."
   disclosure: "Declare species, product-flow decision, origin, lot or crop year, receipt state, processing and treatment route, mass and moisture bases, yield, reject and co-product disposition, packaging, storage conditions, geography, technology, time period, and all foreground exclusions."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Almond"
     uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
@@ -138,13 +138,13 @@ process_inventory:
           name: "Product-specific received nut material; UUID required when a verified Tiangong flow exists"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the lot entering foreground control. The selected flow must describe the actual species and in-shell or shelled state; the Almond UUID is not used for non-almond inputs."
+          description: "Record the lot entering foreground control. The selected flow must describe the actual species and in-shell or shelled state; the Almond UUID is not used for non-almond inputs. Source basis — per lot and per 1 kg reference product after calculation."
           amount:
             expression: "measured net mass accepted at receipt, with moisture basis recorded"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per lot and per 1 kg reference product after calculation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -164,13 +164,13 @@ process_inventory:
           name: "Product-specific accepted nut material"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the mass released to processing after identity and acceptance checks."
+          description: "Record the mass released to processing after identity and acceptance checks. Source basis — per lot and per 1 kg reference product after calculation."
           amount:
             expression: "measured accepted mass from the same receipt lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per lot and per 1 kg reference product after calculation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,13 +184,13 @@ process_inventory:
           name: "Product-specific rejected nut material"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record rejected, contaminated, infested, mould-affected, foreign, or otherwise unfit material and its actual destination."
+          description: "Record rejected, contaminated, infested, mould-affected, foreign, or otherwise unfit material and its actual destination. Source basis — per lot and per 1 kg reference product after calculation."
           amount:
             expression: "measured reject mass by disposition category"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per lot and per 1 kg reference product after calculation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -209,14 +209,14 @@ process_inventory:
           name: "Product-specific accepted in-shell nut"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only when shelling is performed in the foreground facility."
+          description: "Record only when shelling is performed in the foreground facility. Source basis — per shelling batch and per 1 kg reference product after calculation."
           amount:
             expression: "measured mass charged to shelling"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per shelling batch and per 1 kg reference product after calculation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_lot_identity_mass
@@ -228,14 +228,14 @@ process_inventory:
           name: "Product-specific purchased electricity and fuel flows"
           flow_type: "product"
           property_unit: "Energy / native meter or invoice unit and kWh or MJ after documented conversion"
-          description: "Record metered or allocated electricity and fuel used by shelling, separation, aspiration, and conveying equipment."
+          description: "Record metered or allocated electricity and fuel used by shelling, separation, aspiration, and conveying equipment. Source basis — per kg shelled kernel intermediate."
           amount:
             expression: "measured use or documented equipment-level allocation for the shelling batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg shelled kernel intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_resources_operations
@@ -247,14 +247,14 @@ process_inventory:
           name: "Product-specific water supply flow"
           flow_type: "product"
           property_unit: "recorded mass or volume / kg or m3"
-          description: "Record water only when washing, wet shelling, or cleaning crosses the process boundary."
+          description: "Record water only when washing, wet shelling, or cleaning crosses the process boundary. Source basis — per kg shelled kernel intermediate."
           amount:
             expression: "measured water supplied to the shelling batch; mark not applicable for dry routes"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg shelled kernel intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_resources_operations
@@ -272,14 +272,14 @@ process_inventory:
           name: "Product-specific shelled kernel intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the edible kernel mass leaving shelling before final grading."
+          description: "Record the edible kernel mass leaving shelling before final grading. Source basis — per shelling batch."
           amount:
             expression: "measured kernel mass on the declared moisture basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per shelling batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_outputs_disposition
@@ -291,14 +291,14 @@ process_inventory:
           name: "Product-specific shell, hull, or downgraded-material co-product"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this row only when the material has a documented customer or internal productive use and is treated as a co-product rather than waste."
+          description: "Record this row only when the material has a documented customer or internal productive use and is treated as a co-product rather than waste. Source basis — per shelling batch and per 1 kg reference product after allocation."
           amount:
             expression: "measured mass transferred as co-product by documented destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per shelling batch and per 1 kg reference product after allocation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_outputs_disposition
@@ -311,14 +311,14 @@ process_inventory:
           name: "Product-specific shell, hull, fines, and reject waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only material managed as waste; do not duplicate mass already reported as a co-product."
+          description: "Record only material managed as waste; do not duplicate mass already reported as a co-product. Source basis — per shelling batch and per 1 kg reference product after calculation."
           amount:
             expression: "measured waste mass by treatment or disposal destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per shelling batch and per 1 kg reference product after calculation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_outputs_disposition
@@ -330,14 +330,14 @@ process_inventory:
           name: "Product-specific wastewater to treatment"
           flow_type: "waste"
           property_unit: "recorded mass or volume / kg or m3"
-          description: "Record wastewater when wet operations are used, including the destination and treatment route."
+          description: "Record wastewater when wet operations are used, including the destination and treatment route. Source basis — per kg shelled kernel intermediate."
           amount:
             expression: "measured discharge or calculated water balance for the shelling batch"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg shelled kernel intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_resources_operations
@@ -355,14 +355,14 @@ process_inventory:
           name: "Product-specific shelled kernel intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the product-specific lot entering cleaning, inspection, conditioning, and grading."
+          description: "Record the product-specific lot entering cleaning, inspection, conditioning, and grading. Source basis — per conditioning and grading batch."
           amount:
             expression: "measured kernel mass entering the process"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per conditioning and grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_lot_identity_mass
@@ -374,14 +374,14 @@ process_inventory:
           name: "Product-specific purchased electricity and fuel flows"
           flow_type: "product"
           property_unit: "Energy / native meter or invoice unit and kWh or MJ after documented conversion"
-          description: "Record electricity and fuel for cleaning, conveying, drying, aspiration, optical or manual sorting, grading, and any declared food-safety treatment."
+          description: "Record electricity and fuel for cleaning, conveying, drying, aspiration, optical or manual sorting, grading, and any declared food-safety treatment. Source basis — per kg graded shelled nuts."
           amount:
             expression: "measured use or documented equipment-level allocation for the batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg graded shelled nuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_resources_operations
@@ -394,14 +394,14 @@ process_inventory:
           name: "Product-specific water and process-aid flows"
           flow_type: "product"
           property_unit: "applicable recorded property / native purchase or meter unit"
-          description: "Record water and process aids when used for washing, blanching, sanitation, or another declared operation; identify each material separately in the produced dataset."
+          description: "Record water and process aids when used for washing, blanching, sanitation, or another declared operation; identify each material separately in the produced dataset. Source basis — per kg graded shelled nuts."
           amount:
             expression: "measured issued or metered quantity by material and batch; mark not applicable for dry routes"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg graded shelled nuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_resources_operations
@@ -421,14 +421,14 @@ process_inventory:
           flow_ref:
             uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the product mass meeting the declared species-specific and buyer or regulatory specification."
+          description: "Record the product mass meeting the declared species-specific and buyer or regulatory specification. Source basis — per conditioning and grading batch."
           amount:
             expression: "measured compliant product mass at the declared moisture basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per conditioning and grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_quality_and_product_release
@@ -442,14 +442,14 @@ process_inventory:
           name: "Product-specific conditioning and grading reject"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record foreign matter, defective kernels, dust collections, and other removed material separately by destination; reclassify saleable downgraded product as a co-product and apply section 7."
+          description: "Record foreign matter, defective kernels, dust collections, and other removed material separately by destination; reclassify saleable downgraded product as a co-product and apply section 7. Source basis — per conditioning and grading batch and per 1 kg reference product after calculation."
           amount:
             expression: "measured mass by reject type and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per conditioning and grading batch and per 1 kg reference product after calculation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_outputs_disposition
@@ -461,14 +461,14 @@ process_inventory:
           name: "Product-specific wastewater to treatment"
           flow_type: "waste"
           property_unit: "recorded mass or volume / kg or m3"
-          description: "Record wastewater from washing, blanching, or sanitation when it crosses the foreground boundary."
+          description: "Record wastewater from washing, blanching, or sanitation when it crosses the foreground boundary. Source basis — per kg graded shelled nuts."
           amount:
             expression: "measured discharge or calculated water balance by batch"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg graded shelled nuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_resources_operations
@@ -481,14 +481,14 @@ process_inventory:
           name: "Product- and technology-specific direct elementary flows; UUID required before publication of the dataset"
           flow_type: "elementary"
           property_unit: "applicable flow property / measured or calculated unit"
-          description: "Record direct elementary flows only when emitted from foreground equipment; select verified elementary-flow UUIDs during dataset construction."
+          description: "Record direct elementary flows only when emitted from foreground equipment; select verified elementary-flow UUIDs during dataset construction. Source basis — per kg graded shelled nuts."
           amount:
             expression: "measured emissions or calculation from collected fuel, refrigerant, or abatement records using a cited factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg graded shelled nuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_resources_operations
@@ -506,13 +506,13 @@ process_inventory:
           flow_ref:
             uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the released product lot transferred to packing."
+          description: "Record the released product lot transferred to packing. Source basis — per packing lot."
           amount:
             expression: "measured product mass entering packing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packing lot"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -531,7 +531,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -544,13 +544,13 @@ process_inventory:
           name: "Product-specific purchased electricity and fuel flows"
           flow_type: "product"
           property_unit: "Energy / native meter or invoice unit and kWh or MJ after documented conversion"
-          description: "Record packing-line energy and energy for the actual controlled storage period, including documented allocation of shared meters."
+          description: "Record packing-line energy and energy for the actual controlled storage period, including documented allocation of shared meters. Source basis — per 1 kg net reference product."
           amount:
             expression: "measured use or documented allocation over the lot's packing and storage period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -572,13 +572,13 @@ process_inventory:
           flow_ref:
             uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference. The Almond UUID is valid only for the confirmed almond representative; every non-almond product requires a verified product-specific flow or manual review."
+          description: "This is the quantitative reference. The Almond UUID is valid only for the confirmed almond representative; every non-almond product requires a verified product-specific flow or manual review. Output measurement — 1 kg net dispatched product after tare subtraction, normalized from foreground release records."
           amount:
-            expression: "1 kg net dispatched product after tare subtraction, normalized from foreground release records"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -598,7 +598,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -612,13 +612,13 @@ process_inventory:
           name: "Refrigerant-specific elementary flow; UUID required before publication of the dataset"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only when refrigerated storage equipment under foreground control leaks refrigerant during the reporting period."
+          description: "Record only when refrigerated storage equipment under foreground control leaks refrigerant during the reporting period. Source basis — per 1 kg net reference product and actual storage duration."
           amount:
             expression: "calculated lot share from measured recharge and recovery records, excluding documented transfers"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net reference product and actual storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -654,60 +654,60 @@ dataset_production:
       flow_role: "received, accepted, and transferred nut material"
       record_type: "receiving ticket, scale record, lot genealogy record"
       raw_fields: "lot_id; supplier; common_name; scientific_name; origin; crop_year; receipt_state; treatment_state; gross_mass; tare_mass; net_mass; moisture_value; moisture_method; product_flow_uuid_decision"
-      collection_method: "calibrated scales plus identity and traceability review"
+      collection_method: "calibrated scales plus identity and traceability review. retain lot-level records; aggregate only after reconciling transfers and moisture bases"
       unit: "kg; percent moisture"
       frequency: "every lot and transfer"
       temporal_coverage: "declared reporting period"
       site_scope: "each reporting facility and line"
-      aggregation_rule: "retain lot-level records; aggregate only after reconciling transfers and moisture bases"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration record; signed receiving record; supplier specification; flow-identity review decision"
     - protocol_id: cp_mass_outputs_disposition
       process_id: "lot_receipt_shelling_separation_kernel_conditioning_grading"
       flow_role: "products, co-products, rejects, shells, hulls, fines, and wastewater"
       record_type: "scale ticket, bin count with item mass, waste manifest, transfer record"
       raw_fields: "lot_id; output_type; mass_or_volume; moisture_basis; destination; product_or_waste_status; customer_or_treatment"
-      collection_method: "weigh each stream or use documented container count conversion; meter wastewater when applicable"
+      collection_method: "weigh each stream or use documented container count conversion; meter wastewater when applicable. sum by process, output status, and destination; prevent duplicate product/waste classification"
       unit: "kg; m3"
       frequency: "every batch or removal event"
       temporal_coverage: "same period as product output"
       site_scope: "each reporting facility and process"
-      aggregation_rule: "sum by process, output status, and destination; prevent duplicate product/waste classification"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; destination receipt; waste manifest; conversion record"
     - protocol_id: cp_resources_operations
       process_id: "shelling_separation_kernel_conditioning_grading"
       flow_role: "electricity, fuel, water, process aids, wastewater, and direct emissions"
       record_type: "meter, invoice, fuel issue, chemical issue, maintenance and abatement log"
       raw_fields: "timestamp; meter_id; opening_reading; closing_reading; fuel_or_material; quantity; unit; process; allocation_driver; production_lot; emission_factor_source"
-      collection_method: "direct submetering preferred; otherwise documented allocation from shared records"
+      collection_method: "direct submetering preferred; otherwise documented allocation from shared records. subtract documented non-production use; allocate shared records using the declared driver; normalize after lot mass reconciliation"
       unit: "native unit; kWh; MJ; kg; m3"
       frequency: "each batch or at the shortest available meter interval"
       temporal_coverage: "same period as covered production"
       site_scope: "each reporting facility and relevant equipment"
-      aggregation_rule: "subtract documented non-production use; allocate shared records using the declared driver; normalize after lot mass reconciliation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; issue logs; factor reference; allocation worksheet"
     - protocol_id: cp_quality_and_product_release
       process_id: "kernel_conditioning_grading_packing_storage"
       flow_role: "graded and released shelled product"
       record_type: "laboratory result, inspection sheet, release certificate"
       raw_fields: "lot_id; common_name; scientific_name; form; treatment_state; moisture_value; moisture_method; defects; grade_or_specification; origin; crop_year; release_mass; standard_claim"
-      collection_method: "product-specific sampling and recognized test or inspection method"
+      collection_method: "product-specific sampling and recognized test or inspection method. no cross-species averaging; retain result with the released lot"
       unit: "kg; percent; declared defect unit"
       frequency: "every released lot"
       temporal_coverage: "same period as production"
       site_scope: "each product and facility"
-      aggregation_rule: "no cross-species averaging; retain result with the released lot"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory accreditation or method; inspector record; applicable standard and scope decision"
     - protocol_id: cp_packing_storage
       process_id: "packing_storage"
       flow_role: "packaging, packed product, storage energy, losses, and refrigerant"
       record_type: "packaging issue, packing line record, warehouse log, meter, refrigerant service record"
       raw_fields: "lot_id; package_component; material; issued_quantity; returned_quantity; packed_gross_mass; tare_mass; storage_start; storage_end; storage_condition; energy; refrigerant_recharge; refrigerant_recovery; loss_destination"
-      collection_method: "measured issue and mass records linked to warehouse and maintenance logs"
+      collection_method: "measured issue and mass records linked to warehouse and maintenance logs. calculate net dispatched mass; aggregate storage loads over actual lot residence time; reconcile refrigerant recharge and recovery"
       unit: "kg; count; kWh; MJ; day"
       frequency: "every packing lot and storage period"
       temporal_coverage: "same period as dispatch output"
       site_scope: "each reporting facility and storage system"
-      aggregation_rule: "calculate net dispatched mass; aggregate storage loads over actual lot residence time; reconcile refrigerant recharge and recovery"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "package specification; scale and meter calibration; warehouse log; service invoice"
   calculation_rules:
     - id: calc_net_reference_mass
@@ -760,6 +760,15 @@ dataset_production:
       output: "documented allocation factors and allocated inventory"
       source_ids:
         - eu-recommendation-2021-2279-pef
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "every foreground data package"
@@ -848,18 +857,18 @@ data_sources:
     used_for: "Functional or declared unit, reference flow, supply-chain boundary disclosure, multifunctionality hierarchy, company-specific data, and data-quality dimensions; not nut process evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:424d134f29f0a16e74856fb4f4018e88ac633c4a1a79dead77203532644d768e"
+  source_sha256: "sha256:8be10fd43b4e52f6137a8f86f7fa20bb4381154dbda759d494c67cc5f1072411"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6962"
+    - unit_id: "normative_6961"
       family: "system_boundary"
       span:
         start:
-          offset: 6962
+          offset: 6961
           line: 62
           column: 1
         end:
-          offset: 10152
+          offset: 10151
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Nut material received at the first foreground-controlled operation, identified by species, origin, crop year or lot, in-shell or shelled state, moisture basis, prior treatment, and supplier. |\n| starting_condition_role | Foreground gate input. Include shelling when in-shell material is received; treat already-shelled material as a same-category recursive input rather than recreating its upstream production. |\n| product_classification_scope | Output product must be confirmed within CPC 3.0 subclass 21429. The Almond UUID is an almond-only representative and is not a scope-equivalent identity for the subclass. |\n| recursive_input_rule | Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the Almond UUID. |\n| upstream_dataset_requirement | Link product-specific upstream datasets for received nut material, electricity, fuels, water supply, packaging materials, transport, and treatment services needed by the study boundary. Unresolved product identity requires manual review. |\n| disclosure | Declare species, product-flow decision, origin, lot or crop year, receipt state, processing and treatment route, mass and moisture bases, yield, reject and co-product disposition, packaging, storage conditions, geography, technology, time period, and all foreground exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_gate` | foreground production | Include lot receipt and identity control, applicable shelling and separation, cleaning or conditioning, sorting and grading, optional product-specific safety treatment, packing, and controlled on-site storage through dispatch. An omitted listed operation must be marked not applicable with the product and route reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `sb_upstream_links` | cradle-to-gate projection | Keep agricultural production, supplier processing, purchased energy and materials, and inbound transport outside the foreground gate only when their product-specific upstream datasets are linked and the exclusion from direct foreground collection is disclosed. | `eu-recommendation-2021-2279-pef` |\n| `sb_downstream_limit` | dataset use | Distribution beyond facility dispatch, retail, consumer preparation or consumption, and end-of-life are outside this foreground dataset. A full life-cycle study must add and justify the applicable downstream stages and may not present this gate-to-gate dataset alone as a complete PEF study. | `eu-recommendation-2021-2279-pef` |\n| `sb_standard_scope` | product-specific standard use | Use CXC 6-1972 process and hygiene provisions only for tree nuts covered by its scope. Use DDP-06 only for qualifying sweet whole almond kernels. For non-tree nuts and other product forms, apply verified product-specific legal or technical rules or require manual review. | `codex-cxc-6-1972-tree-nuts`; `unece-ddp-06-almond-kernels-2024`; `unsd-cpc-3-0-explanatory-notes-2025` |\n\n"
@@ -879,11 +888,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6962
+              offset: 6961
               line: 62
               column: 1
             end:
-              offset: 6983
+              offset: 6982
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -899,16 +908,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30812"
+    - unit_id: "normative_31642"
       family: "allocation"
       span:
         start:
-          offset: 30812
-          line: 510
+          offset: 31642
+          line: 552
           column: 1
         end:
-          offset: 32402
-          line: 519
+          offset: 33232
+          line: 561
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | all multifunctional foreground processes | First avoid allocation by collecting subdivided process data or, when consistent with the study goal, by system expansion. Keep directly attributable inputs and emissions with the product or function that causes them. | `eu-recommendation-2021-2279-pef` |\n| `alloc_physical` | unavoidable allocation among kernels, shells, hulls, downgraded products, or services | When subdivision or system expansion is not possible, use a documented, quantifiable physical relationship relevant to the functions delivered. Mass allocation is not automatic; justify why mass reflects the underlying relationship and use aligned moisture bases. | `eu-recommendation-2021-2279-pef` |\n| `alloc_economic` | multifunctionality with no defensible physical relationship | If economic allocation is used, document product status, market, price source, averaging period, currency, and calculation; apply the method consistently and disclose a sensitivity check. Do not assign zero burden solely because an output has low value. | `eu-recommendation-2021-2279-pef` |\n| `alloc_disposition` | shells, hulls, rejects, fines, and downgraded product | Classify each output once as reference product, co-product, or waste from documented disposition. Do not duplicate it between product and waste rows. Waste treatment burdens remain linked to the process unless the chosen reviewed method states otherwise. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -927,12 +936,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30812
-              line: 510
+              offset: 31642
+              line: 552
               column: 1
             end:
-              offset: 30852
-              line: 510
+              offset: 31682
+              line: 552
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -947,16 +956,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41025"
+    - unit_id: "normative_42519"
       family: "validation"
       span:
         start:
-          offset: 41025
-          line: 552
+          offset: 42519
+          line: 595
           column: 1
         end:
-          offset: 43366
-          line: 564
+          offset: 44860
+          line: 607
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_scope` | product identity | Fail automated validation if CPC 21429 applicability, species, and product state are missing, or if the Almond UUID is used for a non-almond product. A missing verified product-specific flow for another nut requires manual review. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `val_reference_flow` | reference product | Confirm exactly 1 kg net product on the declared moisture basis, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass must be excluded. | `eu-recommendation-2021-2279-pef` |\n| `val_process_coverage` | foreground boundary | Confirm all four process-map entries are addressed, `shelling_separation` is included for in-shell receipt, and every omitted conditional operation has a documented product- and route-specific reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `val_mass_balance` | each process and full route | Confirm aligned moisture and unit bases, reconcile product, co-product, waste, wastewater, emissions, and inventory change, and report every unexplained residual; this PCR supplies no invented acceptance tolerance. |  |\n| `val_allocation` | multifunctional processes | Confirm allocation was avoided where possible; otherwise verify the selected physical or economic relationship, input records, factor calculation, completeness, consistent application, and disclosure. | `eu-recommendation-2021-2279-pef` |\n| `val_almond_ddp06` | claimed DDP-06 almond product | When and only when DDP-06 conformity is claimed, confirm the product is a qualifying sweet whole almond kernel, excluded forms and treatments are absent, moisture does not exceed 6.5% by mass using the applicable method, and required quality, presentation, and marking evidence is retained. | `unece-ddp-06-almond-kernels-2024` |\n| `val_data_quality` | dataset release | Confirm lot traceability, measurement evidence, calibration, temporal coverage, site and technology coverage, linked upstream datasets, exclusions, and representativeness disclosure. An unresolved product-flow identity or missing major foreground record makes validation inconclusive. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -975,12 +984,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41025
-              line: 552
+              offset: 42519
+              line: 595
               column: 1
             end:
-              offset: 41047
-              line: 552
+              offset: 42541
+              line: 595
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -999,246 +1008,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6962"
+      unit_id: "normative_6961"
       source_span:
         start:
-          offset: 8557
+          offset: 8556
           line: 77
           column: 1
         end:
-          offset: 8993
+          offset: 8992
           line: 77
           column: 437
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6962"
+      unit_id: "normative_6961"
       source_span:
         start:
-          offset: 8994
+          offset: 8993
           line: 78
           column: 1
         end:
-          offset: 9344
+          offset: 9343
           line: 78
           column: 351
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_downstream_limit"
       identity_kind: "explicit"
-      unit_id: "normative_6962"
+      unit_id: "normative_6961"
       source_span:
         start:
-          offset: 9345
+          offset: 9344
           line: 79
           column: 1
         end:
-          offset: 9714
+          offset: 9713
           line: 79
           column: 370
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_standard_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6962"
+      unit_id: "normative_6961"
       source_span:
         start:
-          offset: 9715
+          offset: 9714
           line: 80
           column: 1
         end:
-          offset: 10150
+          offset: 10149
           line: 80
           column: 436
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_30812"
+      unit_id: "normative_31642"
       source_span:
         start:
-          offset: 30925
-          line: 514
+          offset: 31755
+          line: 556
           column: 1
         end:
-          offset: 31241
-          line: 514
+          offset: 32071
+          line: 556
           column: 317
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_30812"
+      unit_id: "normative_31642"
       source_span:
         start:
-          offset: 31242
-          line: 515
+          offset: 32072
+          line: 557
           column: 1
         end:
-          offset: 31652
-          line: 515
+          offset: 32482
+          line: 557
           column: 411
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_economic"
       identity_kind: "explicit"
-      unit_id: "normative_30812"
+      unit_id: "normative_31642"
       source_span:
         start:
-          offset: 31653
-          line: 516
+          offset: 32483
+          line: 558
           column: 1
         end:
-          offset: 32027
-          line: 516
+          offset: 32857
+          line: 558
           column: 375
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_30812"
+      unit_id: "normative_31642"
       source_span:
         start:
-          offset: 32028
-          line: 517
+          offset: 32858
+          line: 559
           column: 1
         end:
-          offset: 32400
-          line: 517
+          offset: 33230
+          line: 559
           column: 373
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 41120
-          line: 556
+          offset: 42614
+          line: 599
           column: 1
         end:
-          offset: 41436
-          line: 556
+          offset: 42930
+          line: 599
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 41437
-          line: 557
+          offset: 42931
+          line: 600
           column: 1
         end:
-          offset: 41736
-          line: 557
+          offset: 43230
+          line: 600
           column: 300
     - pointer: "/validation_rules/2"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 41737
-          line: 558
+          offset: 43231
+          line: 601
           column: 1
         end:
-          offset: 42054
-          line: 558
+          offset: 43548
+          line: 601
           column: 318
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 42055
-          line: 559
+          offset: 43549
+          line: 602
           column: 1
         end:
-          offset: 42327
-          line: 559
+          offset: 43821
+          line: 602
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 42328
-          line: 560
+          offset: 43822
+          line: 603
           column: 1
         end:
-          offset: 42615
-          line: 560
+          offset: 44109
+          line: 603
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "val_almond_ddp06"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 42616
-          line: 561
+          offset: 44110
+          line: 604
           column: 1
         end:
-          offset: 43000
-          line: 561
+          offset: 44494
+          line: 604
           column: 385
     - pointer: "/validation_rules/6"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 43001
-          line: 562
+          offset: 44495
+          line: 605
           column: 1
         end:
-          offset: 43364
-          line: 562
+          offset: 44858
+          line: 605
           column: 364
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6962"
+      unit_id: "normative_6961"
       source_span:
         start:
-          offset: 6962
+          offset: 6961
           line: 62
           column: 1
         end:
-          offset: 6983
+          offset: 6982
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6962"
+      unit_id: "normative_6961"
       source_span:
         start:
-          offset: 7011
+          offset: 7010
           line: 66
           column: 1
         end:
-          offset: 8484
+          offset: 8483
           line: 73
           column: 295
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30812"
+      unit_id: "normative_31642"
       source_span:
         start:
-          offset: 30812
-          line: 510
+          offset: 31642
+          line: 552
           column: 1
         end:
-          offset: 30852
-          line: 510
+          offset: 31682
+          line: 552
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41025"
+      unit_id: "normative_42519"
       source_span:
         start:
-          offset: 41025
-          line: 552
+          offset: 42519
+          line: 595
           column: 1
         end:
-          offset: 41047
-          line: 552
+          offset: 42541
+          line: 595
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1247,5 +1256,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:424d134f29f0a16e74856fb4f4018e88ac633c4a1a79dead77203532644d768e"
-  generated_content_sha256: "sha256:14ba44d88f4afa5073d66ae40340513894d4e74fb6525ea7845e0601ddbc51e6"
+    sha256: "sha256:8be10fd43b4e52f6137a8f86f7fa20bb4381154dbda759d494c67cc5f1072411"
+  generated_content_sha256: "sha256:7c78494e408d48600042ba99c5821c796a472da25e8e358cc5da486ed669a7de"

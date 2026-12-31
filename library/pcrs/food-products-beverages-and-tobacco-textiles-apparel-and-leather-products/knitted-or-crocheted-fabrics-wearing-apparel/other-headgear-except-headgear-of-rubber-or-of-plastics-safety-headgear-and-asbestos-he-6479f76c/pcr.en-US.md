@@ -37,11 +37,11 @@ Headgear of rubber or plastics, safety headgear, asbestos headgear, and products
 | How much | 1 kg net mass of conforming product, excluding packaging |
 | How well | Meets the declared article or part specification, material composition, dimensions or size, workmanship, and acceptance criteria |
 | How long or cycle | One completed production lot at the factory gate; use-stage service duration is not represented |
-| reference_flow_link | The reference amount is the net mass of conforming CPC 28269 output from the declared foreground route |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other headgear except headgear of rubber or of plastics, safety headgear and asbestos headgear, head-bands, linings, covers, hat foundations, hat frames, peaks and chinstraps, for headgear `0300f33f-f723-4c63-901f-6f0d58ebfbb7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Headgear of rubber or plastics, safety headgear, asbestos headgear, and products
 | Required qualifiers | exact article or part type; CPC 28269 inclusion statement; material composition and mass fractions; construction and joining route; size or dimensional specification; net product mass method; finished and packaged state; manufacturing location; reporting period; forming applicability; steam applicability; purchased-heat applicability; fuel applicability; adhesive applicability; water applicability; controlled-cooling applicability; packaging specification; yield treatment; scrap treatment; reject treatment; rework treatment |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the net mass of conforming CPC 28269 output from the declared foreground route
 
 ## 4. Measurement and Unit Rules
 
@@ -103,13 +105,15 @@ This process represents the product-specific sequence that transforms received m
 
 Record woven cotton fabric only when it is an actual material of the declared product.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Woven cotton fabric
 - Flow property / unit: Mass / kg
 - Amount rule: supplier receipts adjusted for inventory change and assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `eu-pef-2021-2279`
@@ -118,13 +122,15 @@ Record woven cotton fabric only when it is an actual material of the declared pr
 
 Record paperboard sheet only when it is cut or formed into the declared foundation, frame component, or peak.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Paperboard sheet
 - Flow property / unit: Mass / kg
 - Amount rule: supplier receipts adjusted for inventory change and assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `eu-pef-2021-2279`
@@ -133,13 +139,15 @@ Record paperboard sheet only when it is cut or formed into the declared foundati
 
 Record mild steel wire only when it is formed into the declared hat frame or reinforcement.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Mild steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: supplier receipts adjusted for inventory change and assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `eu-pef-2021-2279`
@@ -148,13 +156,15 @@ Record mild steel wire only when it is formed into the declared hat frame or rei
 
 Record polyester elastic webbing only when it is incorporated into the declared head-band or chinstrap.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Polyester elastic webbing
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated mass of issued webbing assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `eu-pef-2021-2279`
@@ -163,13 +173,15 @@ Record polyester elastic webbing only when it is incorporated into the declared 
 
 Record polyester sewing thread when sewing joins or finishes the declared product.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: issued spool mass less closing inventory, assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `ncci-hat-manufacturing-2014`; `eu-pef-2021-2279`
@@ -178,13 +190,15 @@ Record polyester sewing thread when sewing joins or finishes the declared produc
 
 Record a stainless steel buckle only when it is attached to the declared head-band or chinstrap.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Stainless steel buckle
 - Flow property / unit: Mass / kg
 - Amount rule: accepted component count multiplied by measured unit mass, plus recorded component rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `eu-pef-2021-2279`
@@ -193,13 +207,15 @@ Record a stainless steel buckle only when it is attached to the declared head-ba
 
 Record water-based polyurethane adhesive only when it is applied during assembly or finishing.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Water-based polyurethane adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: issued container mass less returned material and closing inventory, assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `eu-pef-2021-2279`
@@ -208,13 +224,15 @@ Record water-based polyurethane adhesive only when it is applied during assembly
 
 Record metered purchased electricity for cutting, forming, sewing, pressing, inspection, ventilation, and allocated plant services.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Purchased electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: product-line or facility meter reading allocated to the declared lot using documented machine time or another causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_energy`
 - Sources: `eu-pef-2021-2279`
@@ -223,13 +241,15 @@ Record metered purchased electricity for cutting, forming, sewing, pressing, ins
 
 Record purchased steam separately when it is used for shaping, blocking, pressing, or finishing.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: steam meter or invoice quantity converted to delivered energy using documented pressure and enthalpy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_energy`
 - Sources: `ncci-hat-manufacturing-2014`; `eu-pef-2021-2279`
@@ -238,13 +258,15 @@ Record purchased steam separately when it is used for shaping, blocking, pressin
 
 Record purchased heat separately when heat is delivered without purchased steam.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Purchased process heat
 - Flow property / unit: Energy / MJ
 - Amount rule: heat meter or invoice quantity assigned to the declared production lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_energy`
 - Sources: `eu-pef-2021-2279`
@@ -253,13 +275,15 @@ Record purchased heat separately when heat is delivered without purchased steam.
 
 Record liquid process water separately when used for steam conditioning, cleaning, or a declared wet forming step.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: submeter reading or documented allocation of the facility water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-pef-2021-2279`
@@ -276,13 +300,15 @@ Record liquid process water separately when used for steam conditioning, cleanin
 
 The declared article or part is weighed after final manufacturing inspection and before packaging.
 
+Source basis — per manufacturing lot.
+
 - Selected flow: Declared conforming unpackaged CPC 28269 product
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted net product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per manufacturing lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_reject_mass`
 - Sources: `eu-pef-2021-2279`
@@ -293,13 +319,15 @@ The declared article or part is weighed after final manufacturing inspection and
 
 Record clean and contaminated cotton fabric offcuts separately from other waste materials.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Cotton fabric cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing waste mass plus closing accumulation less opening accumulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_waste`
 - Sources: `bhuiyan-2023-apparel-cutting-waste`
@@ -308,13 +336,15 @@ Record clean and contaminated cotton fabric offcuts separately from other waste 
 
 Record paperboard offcuts separately when paperboard foundations or peaks are cut or formed.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Paperboard cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing waste mass plus closing accumulation less opening accumulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_waste`
 - Sources: `eu-pef-2021-2279`
@@ -323,13 +353,15 @@ Record paperboard offcuts separately when paperboard foundations or peaks are cu
 
 Record mild steel wire offcuts separately when frames or reinforcements are formed.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Mild steel wire offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing waste mass plus closing accumulation less opening accumulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_waste`
 - Sources: `eu-pef-2021-2279`
@@ -338,13 +370,15 @@ Record mild steel wire offcuts separately when frames or reinforcements are form
 
 Record polyester elastic webbing offcuts separately from cotton fabric and other textile wastes.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Polyester elastic webbing offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing waste mass plus closing accumulation less opening accumulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_waste`
 - Sources: `bhuiyan-2023-apparel-cutting-waste`
@@ -353,13 +387,15 @@ Record polyester elastic webbing offcuts separately from cotton fabric and other
 
 Record rejected finished product separately from material offcuts and disclose whether it is reworked, recycled, or disposed.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Rejected declared CPC 28269 product
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected product mass leaving the rework loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_reject_mass`
 - Sources: `bhuiyan-2023-apparel-cutting-waste`; `eu-pef-2021-2279`
@@ -368,13 +404,15 @@ Record rejected finished product separately from material offcuts and disclose w
 
 Record wastewater only when liquid water or steam condensate is discharged from the declared route.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Manufacturing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: effluent meter reading or documented site water-balance calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-pef-2021-2279`
@@ -385,13 +423,15 @@ Record wastewater only when liquid water or steam condensate is discharged from 
 
 Record non-methane volatile organic compounds to air when adhesive, coating, ink, or cleaning-agent records and emission controls demonstrate an applicable source.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: product-specific material balance or measured emission multiplied by operating time, net of documented capture
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-pef-2021-2279`
@@ -400,13 +440,15 @@ Record non-methane volatile organic compounds to air when adhesive, coating, ink
 
 Record this row only for equipment containing R-410A. Every other refrigerant shall be represented by its own chemically specific row.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Refrigerant R-410A to air
 - Flow property / unit: Mass / kg
 - Amount rule: beginning charge plus additions minus recovered charge and ending charge, allocated to the declared production lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `eu-pef-2021-2279`
@@ -423,12 +465,14 @@ Include this process only when natural gas is combusted on site. Do not also rec
 
 Record natural gas consumed by the boiler, heater, dryer, or press serving the declared route.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: fuel meter or invoice quantity converted using documented lower or higher heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_fuel`
@@ -446,13 +490,15 @@ Record natural gas consumed by the boiler, heater, dryer, or press serving the d
 
 Record useful heat delivered to the manufacturing process without assigning an external product credit.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Useful process heat
 - Flow property / unit: Energy / MJ
 - Amount rule: measured delivered heat or fuel input multiplied by documented boiler efficiency
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_fuel`
 - Sources: `eu-pef-2021-2279`
@@ -465,12 +511,14 @@ Record useful heat delivered to the manufacturing process without assigning an e
 
 Calculate direct fossil carbon dioxide from the site-specific natural-gas record and a documented fuel carbon or emission factor.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: natural gas quantity multiplied by the documented site, supplier, or jurisdictional emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_fuel`
@@ -480,12 +528,14 @@ Calculate direct fossil carbon dioxide from the site-specific natural-gas record
 
 Calculate direct nitrogen oxides from stack measurements or a documented source-specific factor.
 
+Source basis — per 1 kg conforming unpackaged product.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or natural gas quantity multiplied by a documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming unpackaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_fuel`
@@ -503,12 +553,14 @@ Package the conforming product according to the declared factory-gate state. Pri
 
 Transfer the accepted unpackaged product from manufacturing without adding its mass a second time to the foreground balance.
 
+Source basis — per packaging lot.
+
 - Selected flow: Declared conforming unpackaged CPC 28269 product
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted net product mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_reject_mass`
@@ -523,7 +575,7 @@ Record corrugated paperboard cartons separately from plastic film and other pack
 - Amount rule: carton count multiplied by measured unit mass, adjusted for packaging rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -538,7 +590,7 @@ Record low-density polyethylene film separately when used as a bag, wrap, or lin
 - Amount rule: film count or length multiplied by measured unit mass, adjusted for packaging rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -553,7 +605,7 @@ Record electricity for packaging equipment separately from manufacturing electri
 - Amount rule: packaging-line meter reading or documented machine-time allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_energy`
@@ -571,12 +623,14 @@ Record electricity for packaging equipment separately from manufacturing electri
 
 The flow quantity is the net conforming product mass; packaging mass is not included in the reference amount.
 
+Output measurement — exactly 1 kg net conforming product; report packaging as separate input mass.
+
 - Selected flow: Other headgear except headgear of rubber or of plastics, safety headgear and asbestos headgear, head-bands, linings, covers, hat foundations, hat frames, peaks and chinstraps, for headgear `0300f33f-f723-4c63-901f-6f0d58ebfbb7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming product; report packaging as separate input mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -593,7 +647,7 @@ Record damaged cartons and carton trimming scrap separately from manufacturing p
 - Amount rule: measured packaging scrap assigned to the packaging lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -608,7 +662,7 @@ Record rejected or trimmed LDPE packaging film separately from paperboard scrap.
 - Amount rule: measured packaging scrap assigned to the packaging lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -632,15 +686,15 @@ Record rejected or trimmed LDPE packaging film separately from paperboard scrap.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `component_forming_assembly` | atomic material and component input | purchase, issue, inventory, and specification records | material identity; composition; supplier; opening and closing inventory; issued quantity; unit mass or conversion factor; lot | reconcile purchasing and stores records to the product order | kg | each production lot, aggregated monthly | representative continuous 12-month period or full shorter campaign | all lines making the declared product | inputs = issues + allocated inventory change; normalize by accepted net product mass | invoices; issue slips; weighed unit samples; specifications; inventory reconciliation |
-| `cp_manufacturing_energy` | `component_forming_assembly`; `product_packaging` | purchased electricity, steam, and heat | meter, invoice, machine-hour, pressure, and temperature records | carrier; meter start/end; delivered unit; pressure; temperature; machine time; allocation driver | read submeter where available; otherwise reconcile invoice and allocate causally | kWh or MJ | monthly and each campaign | same period as production data | all included manufacturing and packaging operations | keep each carrier separate; no double counting between process and facility meters | calibrated meter record; invoice; allocation worksheet |
-| `cp_process_water` | `component_forming_assembly` | process water and wastewater | water and effluent meter or balance records | inlet volume; discharge volume; density; steam condensate; inventory change | read meters or construct a documented site water balance | kg | monthly and each wet campaign | same period as production data | all included wet, steam, cleaning, and discharge points | normalize inlet and discharge separately by accepted net product mass | meter calibration; water bill; balance closure |
-| `cp_manufacturing_waste` | `component_forming_assembly` | each atomic offcut waste | segregated waste-bin and dispatch records | material identity; bin mass; contamination; destination; opening and closing accumulation | weigh each waste stream before internal reuse or dispatch | kg | each lot or waste pickup | same period as production data | all cutting, forming, and trimming operations | opening accumulation + generated - closing accumulation; allocate by product order or causal driver | scale calibration; waste transfer note; segregation inspection |
-| `cp_product_and_reject_mass` | `component_forming_assembly`; `product_packaging` | accepted product and rejected product | scale, inspection, and rework records | gross mass; tare; net accepted mass; rejected mass; rework return; article or part identity | weigh accepted and rejected outputs after inspection | kg | each lot | every included production lot | final inspection and packaging | accepted net mass is denominator; exclude packaging and rejects | scale calibration; inspection release; rework log |
-| `cp_direct_emissions` | `component_forming_assembly` | NMVOC to air | material safety data, volatile-content, capture, and stack records | material input; volatile fraction; retained fraction; captured mass; measured concentration; flow and time | use measured release where available; otherwise close a product-specific material balance | kg | each campaign and annual stack test where applicable | same period as production data | all adhesive, coating, ink, and cleaning emission points | emitted mass = volatile input - retained - recovered - captured | supplier composition; stack report; control-device log |
-| `cp_refrigerant_balance` | `component_forming_assembly` | each chemically specific refrigerant to air | equipment charge and service records | refrigerant identity; beginning charge; additions; recovered mass; ending charge; equipment allocation | mass balance each refrigerant separately | kg | each service event and annually | same period as production data | cooling equipment serving included operations | loss = beginning + additions - recovered - ending; allocate by causal cooling service | service invoice; charge log; leak test |
-| `cp_onsite_fuel` | `onsite_thermal_supply` | natural gas, useful heat, fossil CO2, and NOx | fuel meter, heating value, efficiency, stack, and factor records | fuel volume or mass; heating value basis; delivered heat; boiler efficiency; emission factor; stack result | reconcile fuel meter and boiler operating records | MJ and kg | monthly | same period as production data | boilers or heaters serving included operations | calculate useful heat and each emission separately; avoid duplicate purchased heat | meter calibration; fuel invoice; factor source; stack test |
-| `cp_packaging_materials` | `product_packaging` | each packaging material and scrap | packaging specification, issue, count, unit-mass, and scrap records | packaging identity; count; measured unit mass; issued quantity; rejects; scrap | weigh representative packaging units and reconcile issued quantities | kg | each packaging specification and lot | same period as production data | all packaging stations for the declared product | normalize each packaging material and its scrap separately by net product mass | packaging specification; scale record; issue and scrap log |
+| `cp_bom_materials` | `component_forming_assembly` | atomic material and component input | purchase, issue, inventory, and specification records | material identity; composition; supplier; opening and closing inventory; issued quantity; unit mass or conversion factor; lot | reconcile purchasing and stores records to the product order. inputs = issues + allocated inventory change; normalize by accepted net product mass | kg | each production lot, aggregated monthly | representative continuous 12-month period or full shorter campaign | all lines making the declared product | per 1 kg reference flow | invoices; issue slips; weighed unit samples; specifications; inventory reconciliation |
+| `cp_manufacturing_energy` | `component_forming_assembly`; `product_packaging` | purchased electricity, steam, and heat | meter, invoice, machine-hour, pressure, and temperature records | carrier; meter start/end; delivered unit; pressure; temperature; machine time; allocation driver | read submeter where available; otherwise reconcile invoice and allocate causally. keep each carrier separate; no double counting between process and facility meters | kWh or MJ | monthly and each campaign | same period as production data | all included manufacturing and packaging operations | per 1 kg reference flow | calibrated meter record; invoice; allocation worksheet |
+| `cp_process_water` | `component_forming_assembly` | process water and wastewater | water and effluent meter or balance records | inlet volume; discharge volume; density; steam condensate; inventory change | read meters or construct a documented site water balance. normalize inlet and discharge separately by accepted net product mass | kg | monthly and each wet campaign | same period as production data | all included wet, steam, cleaning, and discharge points | per 1 kg reference flow | meter calibration; water bill; balance closure |
+| `cp_manufacturing_waste` | `component_forming_assembly` | each atomic offcut waste | segregated waste-bin and dispatch records | material identity; bin mass; contamination; destination; opening and closing accumulation | weigh each waste stream before internal reuse or dispatch. opening accumulation + generated - closing accumulation; allocate by product order or causal driver | kg | each lot or waste pickup | same period as production data | all cutting, forming, and trimming operations | per 1 kg reference flow | scale calibration; waste transfer note; segregation inspection |
+| `cp_product_and_reject_mass` | `component_forming_assembly`; `product_packaging` | accepted product and rejected product | scale, inspection, and rework records | gross mass; tare; net accepted mass; rejected mass; rework return; article or part identity | weigh accepted and rejected outputs after inspection. accepted net mass is denominator; exclude packaging and rejects | kg | each lot | every included production lot | final inspection and packaging | per 1 kg reference flow | scale calibration; inspection release; rework log |
+| `cp_direct_emissions` | `component_forming_assembly` | NMVOC to air | material safety data, volatile-content, capture, and stack records | material input; volatile fraction; retained fraction; captured mass; measured concentration; flow and time | use measured release where available; otherwise close a product-specific material balance. emitted mass = volatile input - retained - recovered - captured | kg | each campaign and annual stack test where applicable | same period as production data | all adhesive, coating, ink, and cleaning emission points | per 1 kg reference flow | supplier composition; stack report; control-device log |
+| `cp_refrigerant_balance` | `component_forming_assembly` | each chemically specific refrigerant to air | equipment charge and service records | refrigerant identity; beginning charge; additions; recovered mass; ending charge; equipment allocation | mass balance each refrigerant separately. loss = beginning + additions - recovered - ending; allocate by causal cooling service | kg | each service event and annually | same period as production data | cooling equipment serving included operations | per 1 kg reference flow | service invoice; charge log; leak test |
+| `cp_onsite_fuel` | `onsite_thermal_supply` | natural gas, useful heat, fossil CO2, and NOx | fuel meter, heating value, efficiency, stack, and factor records | fuel volume or mass; heating value basis; delivered heat; boiler efficiency; emission factor; stack result | reconcile fuel meter and boiler operating records. calculate useful heat and each emission separately; avoid duplicate purchased heat | MJ and kg | monthly | same period as production data | boilers or heaters serving included operations | per 1 kg reference flow | meter calibration; fuel invoice; factor source; stack test |
+| `cp_packaging_materials` | `product_packaging` | each packaging material and scrap | packaging specification, issue, count, unit-mass, and scrap records | packaging identity; count; measured unit mass; issued quantity; rejects; scrap | weigh representative packaging units and reconcile issued quantities. normalize each packaging material and its scrap separately by net product mass | kg | each packaging specification and lot | same period as production data | all packaging stations for the declared product | per 1 kg reference flow | packaging specification; scale record; issue and scrap log |
 
 ### Calculation Rules
 
@@ -653,6 +707,7 @@ Record rejected or trimmed LDPE packaging film separately from paperboard scrap.
 | `calc_refrigerant_loss` | each refrigerant | (beginning charge + additions - recovered charge - ending charge) × allocation share / accepted net product mass | charge and service records, allocation share, product mass | kg refrigerant to air/kg reference product | `eu-pef-2021-2279` |
 | `calc_fuel_emission` | each direct combustion emission | fuel quantity × documented source-specific emission factor / accepted net product mass | fuel record, factor identity and basis, product mass | kg emission/kg reference product | `eu-pef-2021-2279` |
 | `calc_mass_balance_closure` | manufacturing lot | received input mass = accepted product + rejects + each waste + measured or estimated emissions + closing inventory increase - opening inventory increase | all material, product, waste, emission, and inventory records | mass-balance difference and percent closure | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

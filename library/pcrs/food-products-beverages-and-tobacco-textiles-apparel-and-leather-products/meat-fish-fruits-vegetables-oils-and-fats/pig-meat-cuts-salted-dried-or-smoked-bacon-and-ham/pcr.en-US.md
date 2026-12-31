@@ -33,11 +33,11 @@ The PCR excludes pig rearing, slaughter and primary carcass cutting before recei
 | How much | 1 kg net mass of product, excluding packaging, at the end of declared factory-gate refrigerated storage |
 | How well | Conforming to the declared bacon, ham, or other pig-cut specification and to the declared curing, cooking, smoking, drying, slicing, packaging, and storage conditions |
 | How long or cycle | One production batch through the declared factory-gate storage duration; storage duration and temperature shall be reported |
-| reference_flow_link | The reference product output row `packaged_refrigerated_product` realizes the functional unit |
+| reference_flow_link | `packaged_refrigerated_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Pig meat, cuts, salted, dried or smoked (bacon and ham) — Tiangong UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR excludes pig rearing, slaughter and primary carcass cutting before recei
 | Required qualifiers | product form; pig cut; `curing_method` exactly one of `dry_cure`, `brine_injection`, or `brine_immersion`; `cooking_status`; `smoking_status` and smoke source; `drying_ripening_status`; `slicing_status`; ready-to-eat status; recipe ingredient list; packaging component list; refrigeration temperature and duration; production geography; reference period; technology |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product output row `packaged_refrigerated_product` realizes the functional unit
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -112,7 +116,7 @@ This atomic exchange records the quantity of Received pig meat cuts crossing thi
 - Amount rule: Weigh accepted supplier lots at receipt, net of transport packaging and pallets
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_trimming`
@@ -131,7 +135,7 @@ This atomic exchange records the quantity of Trimmed pig meat cut crossing this 
 - Amount rule: Weigh trimmed cuts released to the declared curing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_trimming`
@@ -146,7 +150,7 @@ This atomic exchange records the quantity of Edible pork fat trimmings crossing 
 - Amount rule: Weigh separately when sold or transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_trimming`
@@ -161,7 +165,7 @@ This atomic exchange records the quantity of Edible pork skin trimmings crossing
 - Amount rule: Weigh separately when sold or transferred as an edible co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_trimming`
@@ -178,7 +182,7 @@ This atomic exchange records the quantity of Inedible meat trimmings crossing th
 - Amount rule: Weigh material directed to waste or animal by-product treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_trimming`
@@ -193,7 +197,7 @@ This atomic exchange records the quantity of Rejected received pig meat crossing
 - Amount rule: Weigh rejected or condemned received meat by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_trimming`
@@ -214,7 +218,7 @@ This atomic exchange records the quantity of Pig meat entering dry cure crossing
 - Amount rule: Weigh trimmed pig meat loaded to dry curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -229,7 +233,7 @@ This atomic exchange records the quantity of Sodium chloride for dry cure crossi
 - Amount rule: Record actual sodium chloride mass applied to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -244,7 +248,7 @@ This atomic exchange records the quantity of Sodium nitrite for dry cure crossin
 - Amount rule: Record active sodium nitrite mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -259,7 +263,7 @@ This atomic exchange records the quantity of Sodium nitrate for dry cure crossin
 - Amount rule: Record active sodium nitrate mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -274,7 +278,7 @@ This atomic exchange records the quantity of Sucrose for dry cure crossing this 
 - Amount rule: Record sucrose mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -289,7 +293,7 @@ This atomic exchange records the quantity of Black pepper for dry cure crossing 
 - Amount rule: Record black pepper mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -304,7 +308,7 @@ This atomic exchange records the quantity of Garlic for dry cure crossing this p
 - Amount rule: Record garlic mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -319,7 +323,7 @@ This atomic exchange records the quantity of Sodium ascorbate for dry cure cross
 - Amount rule: Record sodium ascorbate mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -334,7 +338,7 @@ This atomic exchange records the quantity of Sodium phosphate for dry cure cross
 - Amount rule: Record sodium phosphate mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -353,7 +357,7 @@ This atomic exchange records the quantity of Dry-cured pig meat cut crossing thi
 - Amount rule: Weigh product leaving dry curing after the declared equalization or cure hold
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -370,7 +374,7 @@ This atomic exchange records the quantity of Spent dry-cure mixture crossing thi
 - Amount rule: Weigh unused or removed dry-cure mixture sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -385,7 +389,7 @@ This atomic exchange records the quantity of Dry-cure purge crossing this proces
 - Amount rule: Collect and weigh liquid purge separately from removed dry cure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -400,7 +404,7 @@ This atomic exchange records the quantity of Off-specification dry-cured meat cr
 - Amount rule: Weigh rejected dry-cured product by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_curing`
@@ -421,7 +425,7 @@ This atomic exchange records the quantity of Pig meat entering brine cure crossi
 - Amount rule: Weigh trimmed pig meat loaded to the declared injection or immersion route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -436,7 +440,7 @@ This atomic exchange records the quantity of Brine water crossing this process b
 - Amount rule: Meter or weigh water added to the curing brine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -451,7 +455,7 @@ This atomic exchange records the quantity of Sodium chloride in brine crossing t
 - Amount rule: Record actual sodium chloride mass added to brine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -466,7 +470,7 @@ This atomic exchange records the quantity of Sodium nitrite in brine crossing th
 - Amount rule: Record active sodium nitrite mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -481,7 +485,7 @@ This atomic exchange records the quantity of Sodium nitrate in brine crossing th
 - Amount rule: Record active sodium nitrate mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -496,7 +500,7 @@ This atomic exchange records the quantity of Sucrose in brine crossing this proc
 - Amount rule: Record sucrose mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -511,7 +515,7 @@ This atomic exchange records the quantity of Black pepper in brine crossing this
 - Amount rule: Record black pepper mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -526,7 +530,7 @@ This atomic exchange records the quantity of Garlic in brine crossing this proce
 - Amount rule: Record garlic mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -541,7 +545,7 @@ This atomic exchange records the quantity of Sodium ascorbate in brine crossing 
 - Amount rule: Record sodium ascorbate mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -556,7 +560,7 @@ This atomic exchange records the quantity of Sodium phosphate in brine crossing 
 - Amount rule: Record sodium phosphate mass when declared in the formulation; otherwise mark this atomic row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -575,7 +579,7 @@ This atomic exchange records the quantity of Brine-cured pig meat cut crossing t
 - Amount rule: Weigh cured meat after the declared injection or immersion hold and draining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -592,7 +596,7 @@ This atomic exchange records the quantity of Spent curing brine crossing this pr
 - Amount rule: Meter or weigh brine discarded from injection or immersion systems
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -607,7 +611,7 @@ This atomic exchange records the quantity of Brine-cure purge crossing this proc
 - Amount rule: Collect and weigh purge released during draining and cure hold
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -622,7 +626,7 @@ This atomic exchange records the quantity of Off-specification brine-cured meat 
 - Amount rule: Weigh rejected brine-cured product by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_curing`
@@ -643,7 +647,7 @@ This atomic exchange records the quantity of Brine-cured meat entering tumbling 
 - Amount rule: Weigh meat loaded into the tumbler
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tumbling`
@@ -662,7 +666,7 @@ This atomic exchange records the quantity of Tumbled brine-cured pig meat crossi
 - Amount rule: Weigh product discharged from tumbling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tumbling`
@@ -679,7 +683,7 @@ This atomic exchange records the quantity of Tumbling purge crossing this proces
 - Amount rule: Collect and weigh purge remaining in the tumbler or discharged to drainage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tumbling`
@@ -700,7 +704,7 @@ This atomic exchange records the quantity of Cured meat entering cooking crossin
 - Amount rule: Weigh cured pig meat loaded to the cooker or oven
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking`
@@ -719,7 +723,7 @@ This atomic exchange records the quantity of Cooked cured ham crossing this proc
 - Amount rule: Weigh product after cooking and before cooling; retain time-temperature records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking`
@@ -736,7 +740,7 @@ This atomic exchange records the quantity of Cooking drip loss crossing this pro
 - Amount rule: Collect and weigh liquid and fat drip removed from the cooker
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking`
@@ -751,7 +755,7 @@ This atomic exchange records the quantity of Off-specification cooked ham crossi
 - Amount rule: Weigh rejected cooked ham by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking`
@@ -772,7 +776,7 @@ This atomic exchange records the quantity of Meat entering smoking crossing this
 - Amount rule: Weigh cured or cooked pig meat loaded to the smokehouse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -787,7 +791,7 @@ This atomic exchange records the quantity of Hardwood chips crossing this proces
 - Amount rule: Weigh hardwood chips charged to smoke generation; declare wood species
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -802,7 +806,7 @@ This atomic exchange records the quantity of Hardwood sawdust crossing this proc
 - Amount rule: Weigh hardwood sawdust charged to smoke generation; declare wood species; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -821,7 +825,7 @@ This atomic exchange records the quantity of Smoked pig meat cut crossing this p
 - Amount rule: Weigh product leaving the smokehouse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -838,7 +842,7 @@ This atomic exchange records the quantity of Smoke-generator wood ash crossing t
 - Amount rule: Weigh ash removed from the smoke generator
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -853,7 +857,7 @@ This atomic exchange records the quantity of Smoke-scrubber wastewater crossing 
 - Amount rule: Meter wastewater leaving smoke-gas treatment when a wet scrubber is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -868,7 +872,7 @@ This atomic exchange records the quantity of Off-specification smoked meat cross
 - Amount rule: Weigh rejected smoked product by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -885,7 +889,7 @@ This atomic exchange records the quantity of Fine particulate matter to air cros
 - Amount rule: Use stack measurement or a documented smokehouse-specific calculation; record control-device status
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking`
@@ -900,7 +904,7 @@ This atomic exchange records the quantity of Carbon monoxide to air crossing thi
 - Amount rule: Use stack measurement or a documented smokehouse-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking`
@@ -915,7 +919,7 @@ This atomic exchange records the quantity of Acrolein to air crossing this proce
 - Amount rule: Report measured acrolein emissions when monitored; otherwise disclose the unquantified emission gap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -930,7 +934,7 @@ This atomic exchange records the quantity of Acetaldehyde to air crossing this p
 - Amount rule: Report measured acetaldehyde emissions when monitored; otherwise disclose the unquantified emission gap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -945,7 +949,7 @@ This atomic exchange records the quantity of Formaldehyde to air crossing this p
 - Amount rule: Use stack measurement or a documented smokehouse-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking`
@@ -960,7 +964,7 @@ This atomic exchange records the quantity of Acetic acid to air crossing this pr
 - Amount rule: Use stack measurement or a documented smokehouse-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking`
@@ -975,7 +979,7 @@ This atomic exchange records the quantity of Nitrogen oxides to air crossing thi
 - Amount rule: Report measured nitrogen oxides or calculate from fuel and a cited facility-applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking`
@@ -990,7 +994,7 @@ This atomic exchange records the quantity of Sulfur oxides to air crossing this 
 - Amount rule: Report measured sulfur oxides or calculate from fuel sulfur and a cited facility-applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking`
@@ -1005,7 +1009,7 @@ This atomic exchange records the quantity of Benzo[a]pyrene to air crossing this
 - Amount rule: Report measured benzo[a]pyrene when monitored as an individual PAH; otherwise disclose the unquantified emission gap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking`
@@ -1026,7 +1030,7 @@ This atomic exchange records the quantity of Cured meat entering drying or ripen
 - Amount rule: Weigh cured pig meat entering the drying or ripening room
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_ripening`
@@ -1045,7 +1049,7 @@ This atomic exchange records the quantity of Dried or ripened pig meat cut cross
 - Amount rule: Weigh product leaving drying or ripening and retain time, temperature, humidity, and product-criterion records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_ripening`
@@ -1062,7 +1066,7 @@ This atomic exchange records the quantity of Off-specification dried meat crossi
 - Amount rule: Weigh rejected dried or ripened product by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_ripening`
@@ -1083,7 +1087,7 @@ This atomic exchange records the quantity of Product entering cooling or chillin
 - Amount rule: Weigh product entering the declared cooling or chilled-conditioning step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_chilling`
@@ -1102,7 +1106,7 @@ This atomic exchange records the quantity of Cooled or chilled pig meat cut cros
 - Amount rule: Weigh product released after the validated cooling or chilling profile and retain time-temperature records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_chilling`
@@ -1123,7 +1127,7 @@ This atomic exchange records the quantity of Chilled product entering slicing cr
 - Amount rule: Weigh chilled whole or block product loaded to slicing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slicing`
@@ -1142,7 +1146,7 @@ This atomic exchange records the quantity of Sliced cured pig meat crossing this
 - Amount rule: Weigh saleable sliced product released to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slicing`
@@ -1157,7 +1161,7 @@ This atomic exchange records the quantity of Edible slicing offcuts crossing thi
 - Amount rule: Weigh separately when transferred for edible use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slicing`
@@ -1174,7 +1178,7 @@ This atomic exchange records the quantity of Off-specification sliced meat cross
 - Amount rule: Weigh rejected slices by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slicing`
@@ -1195,7 +1199,7 @@ This atomic exchange records the quantity of Product entering packaging crossing
 - Amount rule: Weigh net product entering the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1210,7 +1214,7 @@ This atomic exchange records the quantity of Polyamide-polyethylene vacuum pouch
 - Amount rule: Weigh pouches consumed for conforming packs; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1225,7 +1229,7 @@ This atomic exchange records the quantity of Amorphous PET forming tray crossing
 - Amount rule: Weigh trays consumed for conforming packs; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1240,7 +1244,7 @@ This atomic exchange records the quantity of Polyethylene sealing film crossing 
 - Amount rule: Weigh sealing film consumed for conforming packs; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1255,7 +1259,7 @@ This atomic exchange records the quantity of Corrugated board shipping carton cr
 - Amount rule: Weigh cartons allocated to the packaged reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1270,7 +1274,7 @@ This atomic exchange records the quantity of Graphic paper label crossing this p
 - Amount rule: Weigh labels allocated to the packaged reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1289,7 +1293,7 @@ This atomic exchange records the quantity of Packaged cured pig meat crossing th
 - Amount rule: Weigh conforming net product after packaging, excluding packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1306,7 +1310,7 @@ This atomic exchange records the quantity of PA-PE film packaging waste crossing
 - Amount rule: Weigh pouch and film trim waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1321,7 +1325,7 @@ This atomic exchange records the quantity of PET tray waste crossing this proces
 - Amount rule: Weigh rejected or damaged tray material separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1336,7 +1340,7 @@ This atomic exchange records the quantity of Polyethylene film waste crossing th
 - Amount rule: Weigh sealing-film trim and rejected film separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1351,7 +1355,7 @@ This atomic exchange records the quantity of Corrugated board waste crossing thi
 - Amount rule: Weigh damaged cartons and board trim separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1366,7 +1370,7 @@ This atomic exchange records the quantity of Paper label waste crossing this pro
 - Amount rule: Weigh rejected labels and paper backing waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1381,7 +1385,7 @@ This atomic exchange records the quantity of Off-specification packaged product 
 - Amount rule: Weigh rejected packaged product and record whether product and packaging are separated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1402,7 +1406,7 @@ This atomic exchange records the quantity of Packaged product entering storage c
 - Amount rule: Weigh packaged product placed in factory-gate refrigerated storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerated_storage`
@@ -1416,12 +1420,14 @@ This atomic exchange records the quantity of Packaged product entering storage c
 
 This atomic exchange records the quantity of Packaged refrigerated reference product crossing this process boundary.
 
+Output measurement — Fixed reference output of 1 kg net conforming product after the declared storage period.
+
 - Selected flow: Pig meat, cuts, salted, dried or smoked (bacon and ham) — Tiangong UUID unresolved
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg net product
-- Amount rule: Fixed reference output of 1 kg net conforming product after the declared storage period
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  net product / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `unsd-cpc-3-0`; `mass-balance-identity`
@@ -1441,7 +1447,7 @@ This atomic exchange records the quantity of Grid electricity crossing this proc
 - Amount rule: Meter electricity and allocate to the declared route using process submetering or documented physical drivers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_utilities`
@@ -1456,7 +1462,7 @@ This atomic exchange records the quantity of Purchased steam crossing this proce
 - Amount rule: Meter or calculate purchased steam delivered to the declared route; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_utilities`
@@ -1471,7 +1477,7 @@ This atomic exchange records the quantity of Purchased industrial heat crossing 
 - Amount rule: Meter purchased heat delivered to the declared route; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_utilities`
@@ -1486,7 +1492,7 @@ This atomic exchange records the quantity of Natural gas crossing this process b
 - Amount rule: Meter natural gas combusted on site for the declared route; add one separate atomic row for every other fuel actually used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_utilities`
@@ -1501,7 +1507,7 @@ This atomic exchange records the quantity of Utility process water crossing this
 - Amount rule: Meter process water not already recorded as recipe or sanitation water and allocate by route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_utilities`
@@ -1516,7 +1522,7 @@ This atomic exchange records the quantity of Ammonia refrigerant make-up crossin
 - Amount rule: Calculate make-up attributable to the declared route from refrigerant service and inventory records; otherwise mark this row not applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1531,7 +1537,7 @@ This atomic exchange records the quantity of R-404A refrigerant make-up crossing
 - Amount rule: Calculate make-up attributable to the declared route from refrigerant service and inventory records; otherwise mark this row not applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1550,7 +1556,7 @@ This atomic exchange records the quantity of Fossil carbon dioxide from on-site 
 - Amount rule: Calculate from each on-site fuel record and a cited fuel-specific factor, excluding purchased energy combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1565,7 +1571,7 @@ This atomic exchange records the quantity of Carbon monoxide from on-site fuel c
 - Amount rule: Use stack measurement or calculate from each on-site fuel record and a cited fuel-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1580,7 +1586,7 @@ This atomic exchange records the quantity of Nitrogen oxides from on-site fuel c
 - Amount rule: Use stack measurement or calculate from each on-site fuel record and a cited fuel-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1595,7 +1601,7 @@ This atomic exchange records the quantity of Ammonia refrigerant leakage crossin
 - Amount rule: Calculate route-attributable ammonia leakage from the refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1610,7 +1616,7 @@ This atomic exchange records the quantity of R-404A refrigerant leakage crossing
 - Amount rule: Calculate route-attributable R-404A leakage from the refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -1631,7 +1637,7 @@ This atomic exchange records the quantity of Sanitation water crossing this proc
 - Amount rule: Meter water used for pre-rinse, detergent rinse, disinfection, and final rinse and allocate to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -1646,7 +1652,7 @@ This atomic exchange records the quantity of Sodium hydroxide cleaner crossing t
 - Amount rule: Record active sodium hydroxide mass in alkaline cleaner consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -1661,7 +1667,7 @@ This atomic exchange records the quantity of Nitric acid cleaner crossing this p
 - Amount rule: Record active nitric acid mass in acid cleaner consumed; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -1676,7 +1682,7 @@ This atomic exchange records the quantity of Sodium hypochlorite disinfectant cr
 - Amount rule: Record active sodium hypochlorite mass in disinfectant consumed; otherwise mark this row not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -1695,7 +1701,7 @@ This atomic exchange records the quantity of Meat-processing cleaning wastewater
 - Amount rule: Meter sanitation wastewater sent to on-site treatment, sewer, or off-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -1710,7 +1716,7 @@ This atomic exchange records the quantity of Screened meat solids from cleaning 
 - Amount rule: Weigh solids removed before wastewater discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -1731,7 +1737,7 @@ This atomic exchange records the quantity of Combined meat-processing wastewater
 - Amount rule: Meter wastewater entering the on-site treatment plant, including separately recorded brine, purge, scrubber, and cleaning streams
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1750,7 +1756,7 @@ This atomic exchange records the quantity of Wastewater treatment sludge crossin
 - Amount rule: Weigh dewatered sludge and record dry-matter content and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1765,7 +1771,7 @@ This atomic exchange records the quantity of Treated wastewater to sewer crossin
 - Amount rule: Meter treated effluent transferred to a downstream sewer or off-site treatment; use elementary output rows instead for direct environmental discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1782,7 +1788,7 @@ This atomic exchange records the quantity of Chemical oxygen demand to water cro
 - Amount rule: Calculate discharged COD from measured effluent concentration and direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1797,7 +1803,7 @@ This atomic exchange records the quantity of Total nitrogen to water crossing th
 - Amount rule: Calculate discharged total nitrogen from measured effluent concentration and direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1812,7 +1818,7 @@ This atomic exchange records the quantity of Total phosphorus to water crossing 
 - Amount rule: Calculate discharged total phosphorus from measured effluent concentration and direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1827,7 +1833,7 @@ This atomic exchange records the quantity of Chloride to water crossing this pro
 - Amount rule: Calculate discharged chloride from measured effluent concentration and direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1844,24 +1850,26 @@ This atomic exchange records the quantity of Chloride to water crossing this pro
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_trimming` | `receipt_trimming` | received meat, trimmed product, co-products, trimmings, rejects | weighbridge, scale, lot disposition | lot_id; cut; received_state; gross_mass; tare; accepted_mass; trimmed_mass; each output mass; destination | Calibrated scales reconciled to lot and disposition records | kg | Every lot or batch | Representative production year, including seasonal products | All sites in dataset scope | Sum each atomic exchange; normalize to reference output; reconcile input to outputs and recorded loss | Calibration certificates; supplier lots; disposition records; mass-balance reconciliation |
-| `cp_dry_curing` | `dry_curing` | meat, each dry ingredient, cured output, purge, spent cure, reject | recipe issue, scale, batch sheet | batch_id; ingredient_identity; active_concentration; issued_mass; returned_mass; meat_in; product_out; purge; spent_cure; reject; cure_time; cure_temperature | Calibrated weighing and batch reconciliation | kg | Every batch | Representative production year | Every dry-cure line and site | Sum each ingredient and output separately; normalize by reference output | Approved formula; scale calibration; batch sheet; cure-control records |
-| `cp_brine_curing` | `brine_curing` | meat, water, each brine ingredient, cured output, spent brine, purge, reject | brine make-up, injector or immersion log, scales, meter | batch_id; curing_method; water_mass; each ingredient identity and active mass; meat_in; injection_or_immersion_mass; product_out; spent_brine; purge; reject; hold_time; temperature | Meter and calibrated scales; reconcile prepared, retained, recovered, and discarded brine | kg | Every batch | Representative production year | Every brine line and site | Keep injection and immersion routes separate; normalize atomic exchanges to reference output | Approved recipe; meter and scale calibration; equipment and hold records |
-| `cp_tumbling` | `tumbling` | tumbled meat and purge | batch scale and tumbler log | batch_id; meat_in; meat_out; purge; duration; duty_cycle; temperature | Calibrated weighing and equipment log | kg | Every batch | Representative production year | Every tumbler used | Reconcile mass in, product out, and purge; normalize to reference output | Scale calibration; tumbler batch record |
-| `cp_cooking` | `cooking` | cooked product, drip, reject | cooker batch sheet and scales | batch_id; meat_in; product_out; drip; reject; equipment_id; time_temperature_profile; core_temperature | Calibrated weighing and validated time-temperature recording | kg | Every batch | Representative production year | Every cooker or oven | Reconcile mass and retain route-specific thermal record | Scale and temperature calibration; validated cooking schedule |
-| `cp_smoking` | `smoking` | meat, each smoke material, ash, scrubber wastewater, reject, each air emission | batch sheet, scales, stack test, control-device log | batch_id; meat_in; meat_out; wood_species; chips_mass; sawdust_mass; ash_mass; wastewater_mass; reject; pollutant_identity; concentration; gas_flow; test_duration; control_status | Calibrated weighing; stack measurement or documented pollutant-specific calculation | kg | Each batch for materials; representative tests and required monitoring for emissions | Representative production year and operating/control states | Every smokehouse | Calculate each pollutant separately; do not use a combined VOC or PAH exchange; normalize to reference output | Stack-test report; laboratory QA; control-device log; scale calibration |
-| `cp_drying_ripening` | `drying_ripening` | dried product and reject | batch scales and room control records | batch_id; product_in; product_out; reject; time; temperature; relative_humidity; target_product_criterion | Calibrated weighing and continuous room monitoring | kg | Every batch | Representative production year | Every drying or ripening room | Reconcile mass and preserve declared route conditions | Scale and sensor calibration; validated product criterion |
-| `cp_cooling_chilling` | `cooling_chilling` | product before and after cooling | batch scale and time-temperature logger | batch_id; product_in; product_out; start_time; end_time; product_temperature_profile; room_temperature | Calibrated weighing and continuous temperature recording | kg | Every batch | Representative production year | Every cooling or chilling system | Normalize product mass and retain route-specific cooling profile | Scale and temperature calibration; cooling validation |
-| `cp_slicing` | `slicing` | sliced output, edible offcuts, reject | line scale and production log | batch_id; product_in; sliced_output; edible_offcuts; reject; disposition | Calibrated line scales and mass reconciliation | kg | Every batch | Representative production year | Every slicing line | Reconcile product, co-product, and reject by row_id | Scale calibration; production and disposition records |
-| `cp_packaging` | `packaging` | net product, each packaging component, each packaging waste, reject | bill of materials, issue records, scales, line counters | batch_id; net_product; component_identity; component_mass; issued_count; unit_mass; returned_count; each waste mass; reject_mass | Product-specific bill of materials reconciled to issues and waste | kg | Every packaging campaign | Representative production year | Every packaging line and format | Keep each polymer, tray, carton, and label separate; normalize to net reference product | Supplier specifications; BOM; count-to-mass check; waste records |
-| `cp_refrigerated_storage` | `refrigerated_storage` | stored product and storage service | stock, temperature, volume and time logs | lot_id; net_product_mass; entry_time; exit_time; temperature_profile; occupied_volume | Inventory reconciliation and continuous temperature logging | kg and day | Every lot | Representative production year | Every factory-gate cold store | Normalize product output; allocate shared storage by documented mass-time or volume-time | Inventory records; calibrated temperature loggers; storage allocation worksheet |
-| `cp_facility_utilities` | `facility_utilities` | each energy carrier, fuel, water, refrigerant, and direct emission | meters, invoices, tank and refrigerant logs, stack data | meter_id; process_id; start_reading; end_reading; carrier; fuel_identity; energy_content; water; refrigerant_identity; charge; addition; recovery; ending_inventory; pollutant; factor_source | Prefer process submetering; reconcile invoices and inventories; calculate each emission separately | kWh, MJ, or kg | Continuous or each billing/service period | Representative production year | All facilities and route equipment | Subtract non-production and excluded routes; allocate with documented physical driver; normalize to reference output | Meter calibration; invoices; fuel and refrigerant reconciliation; emission calculation record |
-| `cp_facility_sanitation` | `facility_sanitation` | water, each cleaning or disinfecting chemical, wastewater, screened solids | chemical issue, active concentration, water and effluent meter, solids scale | sanitation_event; area_or_equipment; water; chemical_identity; product_concentration; active_fraction; issued_mass; wastewater; screened_solids | Meter and weigh each chemical as active substance; allocate campaign and period sanitation | kg | Every sanitation event or shift | Representative production year | All included process areas | Keep each chemical atomic; allocate by documented sanitation driver; normalize to reference output | Sanitation SOP; concentration certificate; meter and scale calibration |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | wastewater, sludge, treated effluent, COD, nitrogen, phosphorus, chloride | influent and effluent meter, composite sample, sludge scale | flow_volume; density; sludge_wet_mass; sludge_dry_matter; COD; total_nitrogen; total_phosphorus; chloride; discharge_route | Flow-proportional composite sampling and accredited analysis; calibrated flow meter | kg | Flow continuously; composite samples at permit or representative frequency | Representative production year | Every on-site treatment plant | Concentration times flow for each pollutant; normalize to reference output; distinguish sewer transfer from direct discharge | Laboratory accreditation; chain of custody; meter calibration; discharge records |
+| `cp_receipt_trimming` | `receipt_trimming` | received meat, trimmed product, co-products, trimmings, rejects | weighbridge, scale, lot disposition | lot_id; cut; received_state; gross_mass; tare; accepted_mass; trimmed_mass; each output mass; destination | Calibrated scales reconciled to lot and disposition records. Sum each atomic exchange; normalize to reference output; reconcile input to outputs and recorded loss | kg | Every lot or batch | Representative production year, including seasonal products | All sites in dataset scope | per 1 kg reference flow | Calibration certificates; supplier lots; disposition records; mass-balance reconciliation |
+| `cp_dry_curing` | `dry_curing` | meat, each dry ingredient, cured output, purge, spent cure, reject | recipe issue, scale, batch sheet | batch_id; ingredient_identity; active_concentration; issued_mass; returned_mass; meat_in; product_out; purge; spent_cure; reject; cure_time; cure_temperature | Calibrated weighing and batch reconciliation. Sum each ingredient and output separately; normalize by reference output | kg | Every batch | Representative production year | Every dry-cure line and site | per 1 kg reference flow | Approved formula; scale calibration; batch sheet; cure-control records |
+| `cp_brine_curing` | `brine_curing` | meat, water, each brine ingredient, cured output, spent brine, purge, reject | brine make-up, injector or immersion log, scales, meter | batch_id; curing_method; water_mass; each ingredient identity and active mass; meat_in; injection_or_immersion_mass; product_out; spent_brine; purge; reject; hold_time; temperature | Meter and calibrated scales; reconcile prepared, retained, recovered, and discarded brine. Keep injection and immersion routes separate; normalize atomic exchanges to reference output | kg | Every batch | Representative production year | Every brine line and site | per 1 kg reference flow | Approved recipe; meter and scale calibration; equipment and hold records |
+| `cp_tumbling` | `tumbling` | tumbled meat and purge | batch scale and tumbler log | batch_id; meat_in; meat_out; purge; duration; duty_cycle; temperature | Calibrated weighing and equipment log. Reconcile mass in, product out, and purge; normalize to reference output | kg | Every batch | Representative production year | Every tumbler used | per 1 kg reference flow | Scale calibration; tumbler batch record |
+| `cp_cooking` | `cooking` | cooked product, drip, reject | cooker batch sheet and scales | batch_id; meat_in; product_out; drip; reject; equipment_id; time_temperature_profile; core_temperature | Calibrated weighing and validated time-temperature recording. Reconcile mass and retain route-specific thermal record | kg | Every batch | Representative production year | Every cooker or oven | per 1 kg reference flow | Scale and temperature calibration; validated cooking schedule |
+| `cp_smoking` | `smoking` | meat, each smoke material, ash, scrubber wastewater, reject, each air emission | batch sheet, scales, stack test, control-device log | batch_id; meat_in; meat_out; wood_species; chips_mass; sawdust_mass; ash_mass; wastewater_mass; reject; pollutant_identity; concentration; gas_flow; test_duration; control_status | Calibrated weighing; stack measurement or documented pollutant-specific calculation. Calculate each pollutant separately; do not use a combined VOC or PAH exchange; normalize to reference output | kg | Each batch for materials; representative tests and required monitoring for emissions | Representative production year and operating/control states | Every smokehouse | per 1 kg reference flow | Stack-test report; laboratory QA; control-device log; scale calibration |
+| `cp_drying_ripening` | `drying_ripening` | dried product and reject | batch scales and room control records | batch_id; product_in; product_out; reject; time; temperature; relative_humidity; target_product_criterion | Calibrated weighing and continuous room monitoring. Reconcile mass and preserve declared route conditions | kg | Every batch | Representative production year | Every drying or ripening room | per 1 kg reference flow | Scale and sensor calibration; validated product criterion |
+| `cp_cooling_chilling` | `cooling_chilling` | product before and after cooling | batch scale and time-temperature logger | batch_id; product_in; product_out; start_time; end_time; product_temperature_profile; room_temperature | Calibrated weighing and continuous temperature recording. Normalize product mass and retain route-specific cooling profile | kg | Every batch | Representative production year | Every cooling or chilling system | per 1 kg reference flow | Scale and temperature calibration; cooling validation |
+| `cp_slicing` | `slicing` | sliced output, edible offcuts, reject | line scale and production log | batch_id; product_in; sliced_output; edible_offcuts; reject; disposition | Calibrated line scales and mass reconciliation. Reconcile product, co-product, and reject by row_id | kg | Every batch | Representative production year | Every slicing line | per 1 kg reference flow | Scale calibration; production and disposition records |
+| `cp_packaging` | `packaging` | net product, each packaging component, each packaging waste, reject | bill of materials, issue records, scales, line counters | batch_id; net_product; component_identity; component_mass; issued_count; unit_mass; returned_count; each waste mass; reject_mass | Product-specific bill of materials reconciled to issues and waste. Keep each polymer, tray, carton, and label separate; normalize to net reference product | kg | Every packaging campaign | Representative production year | Every packaging line and format | per 1 kg reference flow | Supplier specifications; BOM; count-to-mass check; waste records |
+| `cp_refrigerated_storage` | `refrigerated_storage` | stored product and storage service | stock, temperature, volume and time logs | lot_id; net_product_mass; entry_time; exit_time; temperature_profile; occupied_volume | Inventory reconciliation and continuous temperature logging. Normalize product output; allocate shared storage by documented mass-time or volume-time | kg and day | Every lot | Representative production year | Every factory-gate cold store | per 1 kg reference flow | Inventory records; calibrated temperature loggers; storage allocation worksheet |
+| `cp_facility_utilities` | `facility_utilities` | each energy carrier, fuel, water, refrigerant, and direct emission | meters, invoices, tank and refrigerant logs, stack data | meter_id; process_id; start_reading; end_reading; carrier; fuel_identity; energy_content; water; refrigerant_identity; charge; addition; recovery; ending_inventory; pollutant; factor_source | Prefer process submetering; reconcile invoices and inventories; calculate each emission separately. Subtract non-production and excluded routes; allocate with documented physical driver; normalize to reference output | kWh, MJ, or kg | Continuous or each billing/service period | Representative production year | All facilities and route equipment | per 1 kg reference flow | Meter calibration; invoices; fuel and refrigerant reconciliation; emission calculation record |
+| `cp_facility_sanitation` | `facility_sanitation` | water, each cleaning or disinfecting chemical, wastewater, screened solids | chemical issue, active concentration, water and effluent meter, solids scale | sanitation_event; area_or_equipment; water; chemical_identity; product_concentration; active_fraction; issued_mass; wastewater; screened_solids | Meter and weigh each chemical as active substance; allocate campaign and period sanitation. Keep each chemical atomic; allocate by documented sanitation driver; normalize to reference output | kg | Every sanitation event or shift | Representative production year | All included process areas | per 1 kg reference flow | Sanitation SOP; concentration certificate; meter and scale calibration |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | wastewater, sludge, treated effluent, COD, nitrogen, phosphorus, chloride | influent and effluent meter, composite sample, sludge scale | flow_volume; density; sludge_wet_mass; sludge_dry_matter; COD; total_nitrogen; total_phosphorus; chloride; discharge_route | Flow-proportional composite sampling and accredited analysis; calibrated flow meter. Concentration times flow for each pollutant; normalize to reference output; distinguish sewer transfer from direct discharge | kg | Flow continuously; composite samples at permit or representative frequency | Representative production year | Every on-site treatment plant | per 1 kg reference flow | Laboratory accreditation; chain of custody; meter calibration; discharge records |
 
 ### Calculation Rules
 

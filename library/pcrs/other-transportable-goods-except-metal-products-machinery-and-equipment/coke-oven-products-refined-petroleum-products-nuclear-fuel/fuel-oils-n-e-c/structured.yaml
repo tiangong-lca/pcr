@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 MJ of net calorific value."
   how_well: "The batch or reporting-period output meets its declared fuel-oil grade or contractual specification and reports sulfur content, density, viscosity with test temperature, water and sediment, net calorific value method, and route."
   how_long_or_cycle: "One production batch or one internally consistent reporting period, normally not longer than 12 months."
-  reference_flow_link: "The functional unit is realized by the Tiangong product flow 6908344a-d905-4a65-a5e6-9511198fde88, constrained by the CPC 33370 classification and all Required qualifiers below."
+  reference_flow_link: "fuel_oil_at_gate"
 system_boundary:
   rules:
     - rule_id: boundary_route_completeness
@@ -153,13 +153,13 @@ process_inventory:
           name: "Feed-specific Tiangong product flow selected for the declared crude oil or unfinished refinery stream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each feed crossing into the foreground separation system by source, grade, mass, density, and energy-content record where relevant."
+          description: "Record each feed crossing into the foreground separation system by source, grade, mass, density, and energy-content record where relevant. Source basis — per 1 MJ net calorific value of released fuel oil."
           amount:
             expression: "measured receipt plus opening inventory minus closing inventory for the reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 MJ net calorific value of released fuel oil"
+              text: "per 1 MJ reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -172,14 +172,14 @@ process_inventory:
           name: "Utility-specific Tiangong product flow selected for each metered utility"
           flow_type: "product"
           property_unit: "utility-specific property / metered unit"
-          description: "Record metered electricity, steam, process fuel, and water attributable to separation and residue production; do not include a shared utility twice."
+          description: "Record metered electricity, steam, process fuel, and water attributable to separation and residue production; do not include a shared utility twice. Source basis — per process output, subsequently normalized to 1 MJ released fuel oil."
           amount:
             expression: "measured or invoice-reconciled utility use allocated to the included unit operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per process output, subsequently normalized to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_primary_refining_records
@@ -197,14 +197,14 @@ process_inventory:
           name: "Component-specific Tiangong product flow selected from the declared refinery stream identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each separated residue or heavy gas-oil component by batch or tank transfer, including disposition to the reference product, another product, or inventory."
+          description: "Record each separated residue or heavy gas-oil component by batch or tank transfer, including disposition to the reference product, another product, or inventory. Source basis — per primary-refining process output."
           amount:
             expression: "measured transfer mass reconciled to feed, co-products, inventory change, wastes, and losses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per primary-refining process output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_primary_refining_records
@@ -218,14 +218,14 @@ process_inventory:
           name: "Waste-specific Tiangong waste flow selected during dataset construction"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record oily water, sludges, tank or desalter residues, and other wastes leaving the process by named waste stream and destination."
+          description: "Record oily water, sludges, tank or desalter residues, and other wastes leaving the process by named waste stream and destination. Source basis — per process output, subsequently normalized to 1 MJ released fuel oil."
           amount:
             expression: "measured transfer, treatment log, or documented mass-balance calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per process output, subsequently normalized to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_primary_refining_records
@@ -243,14 +243,14 @@ process_inventory:
           name: "Feed-specific Tiangong product flow selected for the declared refinery intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each residue, heavy fraction, or intermediate entering an included conversion or treating unit, preserving its source process and transfer mass."
+          description: "Record each residue, heavy fraction, or intermediate entering an included conversion or treating unit, preserving its source process and transfer mass. Source basis — per treated blend-component output."
           amount:
             expression: "measured unit feed reconciled to transfer and tank records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conversion_treating_records
@@ -262,14 +262,14 @@ process_inventory:
           name: "Substance- or utility-specific Tiangong product flow selected during dataset construction"
           flow_type: "product"
           property_unit: "material- or energy-specific property / recorded unit"
-          description: "Record hydrogen, treating chemicals, catalyst make-up, electricity, steam, and process fuel separately for every included unit."
+          description: "Record hydrogen, treating chemicals, catalyst make-up, electricity, steam, and process fuel separately for every included unit. Source basis — per treated blend-component output."
           amount:
             expression: "measured consumption, purchasing reconciliation, or catalyst make-up record attributable to the unit"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conversion_treating_records
@@ -287,14 +287,14 @@ process_inventory:
           name: "Component-specific Tiangong product flow selected for the declared treated refinery stream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the treated or converted component, its measured mass, sulfur and relevant quality changes, and the quantity transferred to blending."
+          description: "Record the treated or converted component, its measured mass, sulfur and relevant quality changes, and the quantity transferred to blending. Source basis — per conversion or treating process output."
           amount:
             expression: "measured transfer mass reconciled by unit mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per conversion or treating process output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conversion_treating_records
@@ -307,14 +307,14 @@ process_inventory:
           name: "Co-product-specific Tiangong product flow selected during dataset construction"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record saleable sulfur, gases, distillates, coke, or other co-products separately; retain measured quantities and the allocation decision."
+          description: "Record saleable sulfur, gases, distillates, coke, or other co-products separately; retain measured quantities and the allocation decision. Source basis — per treated blend-component output."
           amount:
             expression: "measured co-product output and inventory reconciliation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conversion_treating_records
@@ -327,14 +327,14 @@ process_inventory:
           name: "Waste-specific Tiangong waste flow selected during dataset construction"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent catalysts, sludges, spent caustic, and other named treatment wastes with treatment or recovery destination."
+          description: "Record spent catalysts, sludges, spent caustic, and other named treatment wastes with treatment or recovery destination. Source basis — per treated blend-component output."
           amount:
             expression: "measured dispatch or treatment record"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conversion_treating_records
@@ -349,14 +349,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from unit-specific monitoring or a documented carbon and fuel calculation; upstream electricity emissions remain upstream."
+          description: "Record direct fossil carbon dioxide from unit-specific monitoring or a documented carbon and fuel calculation; upstream electricity emissions remain upstream. Source basis — per treated blend-component output."
           amount:
             expression: "measured release or calculated value from collected fuel and carbon records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conversion_treating_records
@@ -370,14 +370,14 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct sulfur dioxide by emission point, distinguishing monitored releases from calculations and retaining sulfur-balance inputs."
+          description: "Record direct sulfur dioxide by emission point, distinguishing monitored releases from calculations and retaining sulfur-balance inputs. Source basis — per treated blend-component output."
           amount:
             expression: "measured release or calculated value from collected sulfur and control records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conversion_treating_records
@@ -391,14 +391,14 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Record direct nitrogen oxides from monitored points or documented unit-specific calculations."
+          description: "Record direct nitrogen oxides from monitored points or documented unit-specific calculations. Source basis — per treated blend-component output."
           amount:
             expression: "measured release or calculated value from collected operating and emission-control records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treated blend-component output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conversion_treating_records
@@ -414,14 +414,14 @@ process_inventory:
           name: "Component-specific Tiangong product flow selected for each declared blend component"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every on-site or purchased component by tank or batch, mass, density, net calorific value where used, and sulfur and viscosity contribution."
+          description: "Record every on-site or purchased component by tank or batch, mass, density, net calorific value where used, and sulfur and viscosity contribution. Source basis — per blending batch, subsequently normalized to 1 MJ released fuel oil."
           amount:
             expression: "measured batch charge or transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blending batch, subsequently normalized to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_release_records
@@ -434,14 +434,14 @@ process_inventory:
           name: "Material- or utility-specific Tiangong product flow selected during dataset construction"
           flow_type: "product"
           property_unit: "material- or energy-specific property / recorded unit"
-          description: "Record cutter stocks separately from additives and record metered heating, circulation, and pumping energy for the batch or reporting period."
+          description: "Record cutter stocks separately from additives and record metered heating, circulation, and pumping energy for the batch or reporting period. Source basis — per blending batch, subsequently normalized to 1 MJ released fuel oil."
           amount:
             expression: "measured batch charge, purchasing reconciliation, or metered utility use"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blending batch, subsequently normalized to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_release_records
@@ -462,13 +462,13 @@ process_inventory:
           flow_ref:
             uuid: "6908344a-d905-4a65-a5e6-9511198fde88"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Only saleable output passing the declared release specification is normalized to the reference flow. Off-specification material retained for rework is not saleable output."
+          description: "Only saleable output passing the declared release specification is normalized to the reference flow. Off-specification material retained for rework is not saleable output. Source basis — 1 MJ net calorific value of released fuel oil."
           amount:
             expression: "exactly 1 MJ after batch-matched saleable mass and net calorific value normalization"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 MJ net calorific value of released fuel oil"
+              text: "per 1 MJ reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -483,14 +483,14 @@ process_inventory:
           name: "Product-specific internal flow selected for the declared off-specification material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record material returned to blending or another process as an internal transfer; material leaving the product system must instead be recorded as a waste or co-product according to its disposition."
+          description: "Record material returned to blending or another process as an internal transfer; material leaving the product system must instead be recorded as a waste or co-product according to its disposition. Source basis — per blending batch."
           amount:
             expression: "measured rework transfer mass and inventory reconciliation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blending batch"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_release_records
@@ -512,14 +512,14 @@ process_inventory:
           flow_ref:
             uuid: "6908344a-d905-4a65-a5e6-9511198fde88"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record the released batch transferred to saleable storage and retain tank identity, mass or volume, density, and energy content."
+          description: "Record the released batch transferred to saleable storage and retain tank identity, mass or volume, density, and energy content. Source basis — per storage and transfer process output."
           amount:
             expression: "measured transfer energy calculated from batch mass and net calorific value"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per storage and transfer process output"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_storage_transfer_records
@@ -533,13 +533,13 @@ process_inventory:
           flow_ref:
             uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ or kWh within Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record tank heating, circulation, pumping, and loading energy attributable to the included product tanks and transfer period."
+          description: "Record tank heating, circulation, pumping, and loading energy attributable to the included product tanks and transfer period. Source basis — per 1 MJ fuel oil transferred at the facility gate."
           amount:
             expression: "submetered use or documented equipment-level allocation from collected operating records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 MJ fuel oil transferred at the facility gate"
+              text: "per 1 MJ reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -560,13 +560,13 @@ process_inventory:
           flow_ref:
             uuid: "6908344a-d905-4a65-a5e6-9511198fde88"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record net saleable energy transferred at the gate after inventory reconciliation, excluding downstream transport and user storage."
+          description: "Record net saleable energy transferred at the gate after inventory reconciliation, excluding downstream transport and user storage. Output measurement — exactly 1 MJ after gate-transfer and inventory-loss normalization."
           amount:
-            expression: "exactly 1 MJ after gate-transfer and inventory-loss normalization"
+            expression: "1 MJ"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1 MJ net calorific value transferred at the facility gate"
+              text: "per 1 MJ reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -580,13 +580,13 @@ process_inventory:
           name: "Waste-specific Tiangong waste flow selected during dataset construction"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record tank bottoms, drainage, oily water, spill recovery, and contaminated absorbents by measured quantity and destination."
+          description: "Record tank bottoms, drainage, oily water, spill recovery, and contaminated absorbents by measured quantity and destination. Source basis — per 1 MJ fuel oil transferred at the facility gate."
           amount:
             expression: "measured removal or documented inventory reconciliation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 MJ fuel oil transferred at the facility gate"
+              text: "per 1 MJ reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -600,13 +600,13 @@ process_inventory:
           name: "Substance-specific Tiangong elementary flow selected for each reported air emission"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record substance-specific measured or modelled breathing, working, loading, and fugitive emissions. Do not report one unidentified aggregate VOC flow when substance-resolved data are available."
+          description: "Record substance-specific measured or modelled breathing, working, loading, and fugitive emissions. Do not report one unidentified aggregate VOC flow when substance-resolved data are available. Source basis — per 1 MJ fuel oil transferred at the facility gate."
           amount:
             expression: "measured release or documented tank and transfer model calculated from collected throughput, tank, product, and control data"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 MJ fuel oil transferred at the facility gate"
+              text: "per 1 MJ reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -623,14 +623,14 @@ process_inventory:
           name: "Input-specific Tiangong product flow selected for each utility or treatment input"
           flow_type: "product"
           property_unit: "material- or energy-specific property / recorded unit"
-          description: "Record all inputs to included on-site utility and treatment systems, then allocate only the attributable service share to the foreground fuel-oil route."
+          description: "Record all inputs to included on-site utility and treatment systems, then allocate only the attributable service share to the foreground fuel-oil route. Source basis — per unit of utility or treatment service delivered."
           amount:
             expression: "metered, purchased, or stock-reconciled input assigned to delivered service"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per unit of utility or treatment service delivered"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_onsite_utility_treatment_records
@@ -648,14 +648,14 @@ process_inventory:
           name: "Service-specific Tiangong product flow selected during dataset construction"
           flow_type: "product"
           property_unit: "service-specific property / service unit"
-          description: "Record steam, heat, electricity, hydrogen, sulfur-recovery, wastewater-treatment, or other service delivered to each foreground process without double counting purchased supply."
+          description: "Record steam, heat, electricity, hydrogen, sulfur-recovery, wastewater-treatment, or other service delivered to each foreground process without double counting purchased supply. Source basis — per unit of service delivered."
           amount:
             expression: "metered service delivery or engineering calculation from collected operating records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per unit of service delivered"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_utility_treatment_records
@@ -668,14 +668,14 @@ process_inventory:
           name: "Waste-specific Tiangong waste flow selected during dataset construction"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record treated or untreated wastewater, sludge, ash, recovered residues, and final disposal flows separately with destination and treatment status."
+          description: "Record treated or untreated wastewater, sludge, ash, recovered residues, and final disposal flows separately with destination and treatment status. Source basis — per delivered utility or treatment service, then allocated to 1 MJ released fuel oil."
           amount:
             expression: "measured discharge, dispatch, or documented treatment mass balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per delivered utility or treatment service, then allocated to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_onsite_utility_treatment_records
@@ -690,14 +690,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record attributable direct fossil carbon dioxide from measured releases or calculations based on collected fuel and carbon records."
+          description: "Record attributable direct fossil carbon dioxide from measured releases or calculations based on collected fuel and carbon records. Source basis — per delivered utility service, then allocated to 1 MJ released fuel oil."
           amount:
             expression: "measured release or calculated value from collected fuel and carbon records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per delivered utility service, then allocated to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_utility_treatment_records
@@ -711,14 +711,14 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record attributable direct sulfur dioxide using monitored emissions or a documented sulfur and control calculation."
+          description: "Record attributable direct sulfur dioxide using monitored emissions or a documented sulfur and control calculation. Source basis — per delivered utility service, then allocated to 1 MJ released fuel oil."
           amount:
             expression: "measured release or calculated value from collected sulfur and control records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per delivered utility service, then allocated to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_utility_treatment_records
@@ -732,14 +732,14 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Record attributable direct nitrogen oxides from monitoring or a documented unit-specific calculation."
+          description: "Record attributable direct nitrogen oxides from monitoring or a documented unit-specific calculation. Source basis — per delivered utility service, then allocated to 1 MJ released fuel oil."
           amount:
             expression: "measured release or calculated value from collected operating and emission-control records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per delivered utility service, then allocated to 1 MJ released fuel oil"
-              kind: "process_output"
+              text: "per 1 MJ reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_utility_treatment_records
@@ -779,60 +779,60 @@ dataset_production:
       flow_role: "feeds, utilities, components, wastes"
       record_type: "meter, tank, laboratory, invoice, and waste records"
       raw_fields: "material id; source; opening and closing inventory; receipt; transfer; mass or volume; density; temperature; NCV; destination"
-      collection_method: "reconcile meters and tank movements to unit operating logs"
+      collection_method: "reconcile meters and tank movements to unit operating logs. sum by material and unit; calculate inventory-adjusted totals; normalize after allocation"
       unit: "recorded mass, volume, energy, and test units"
       frequency: "batch and monthly reconciliation"
       temporal_coverage: "same period as product output"
       site_scope: "included separation units and associated tanks"
-      aggregation_rule: "sum by material and unit; calculate inventory-adjusted totals; normalize after allocation"
+      aggregation_rule: "per 1 MJ reference flow"
       quality_evidence: "calibrated meters; tank tables; laboratory certificates; signed reconciliation"
     - protocol_id: cp_conversion_treating_records
       process_id: "conversion_and_treating"
       flow_role: "feeds, auxiliaries, outputs, wastes, direct emissions"
       record_type: "unit feed and output meters; chemical logs; catalyst records; continuous monitoring; stack tests; waste manifests"
       raw_fields: "unit id; operating hours; feed; output; hydrogen; utilities; sulfur; controls; emissions; waste"
-      collection_method: "reconcile unit records and emission calculations by operating campaign"
+      collection_method: "reconcile unit records and emission calculations by operating campaign. aggregate only homogeneous routes; retain unit-level calculations before allocation"
       unit: "recorded material, energy, concentration, and emission units"
       frequency: "continuous or batch records aggregated monthly"
       temporal_coverage: "same period as product output"
       site_scope: "each included conversion or treating unit"
-      aggregation_rule: "aggregate only homogeneous routes; retain unit-level calculations before allocation"
+      aggregation_rule: "per 1 MJ reference flow"
       quality_evidence: "calibration; laboratory data; monitoring QA; calculation worksheets; waste receipts"
     - protocol_id: cp_blending_release_records
       process_id: "blending_and_quality_control"
       flow_role: "components, auxiliaries, released product, rework"
       record_type: "blend ticket, tank transfer, laboratory release, meter, invoice"
       raw_fields: "batch id; component ids and quantities; density; viscosity and temperature; sulfur; water; sediment; NCV; specification; pass or fail"
-      collection_method: "reconcile batch recipe, tank movement, and release certificate"
+      collection_method: "reconcile batch recipe, tank movement, and release certificate. calculate saleable output only from passing batches; mass-weight reporting-period properties where valid"
       unit: "kg, recorded volume unit, MJ/kg, and property-specific test units"
       frequency: "every released batch"
       temporal_coverage: "all batches in reporting period"
       site_scope: "blending assets and release laboratory"
-      aggregation_rule: "calculate saleable output only from passing batches; mass-weight reporting-period properties where valid"
+      aggregation_rule: "per 1 MJ reference flow"
       quality_evidence: "controlled recipe; calibrated meter; accredited or documented test method; release approval"
     - protocol_id: cp_storage_transfer_records
       process_id: "storage_and_transfer"
       flow_role: "stored product, energy, gate output, wastes, air releases"
       record_type: "tank gauges, transfer meters, loading tickets, energy meters, maintenance and emission-model inputs"
       raw_fields: "tank id; opening and closing stock; receipts; dispatch; density; temperature; NCV; heating energy; waste removal; tank and control parameters"
-      collection_method: "reconcile stock and transfer records and apply documented substance-specific emission method"
+      collection_method: "reconcile stock and transfer records and apply documented substance-specific emission method. gate output equals dispatch adjusted to consistent mass and energy basis; allocate tank emissions by defensible throughput or causal driver"
       unit: "kg, recorded volume unit, MJ, kWh, and kg emission"
       frequency: "each transfer with monthly reconciliation"
       temporal_coverage: "same period as product output"
       site_scope: "included product tanks, pumps, and loading points"
-      aggregation_rule: "gate output equals dispatch adjusted to consistent mass and energy basis; allocate tank emissions by defensible throughput or causal driver"
+      aggregation_rule: "per 1 MJ reference flow"
       quality_evidence: "meter calibration; tank table; loading ticket; model input review; inventory sign-off"
     - protocol_id: cp_onsite_utility_treatment_records
       process_id: "onsite_utilities_and_treatment"
       flow_role: "utility inputs, services, treatment outputs, direct emissions"
       record_type: "fuel and utility meters, operating logs, monitoring, discharge records, waste manifests"
       raw_fields: "system id; inputs; service output; fuel composition; emission controls; emissions; wastewater; sludge; destination"
-      collection_method: "calculate service efficiencies and attributable outputs from reconciled operating records"
+      collection_method: "calculate service efficiencies and attributable outputs from reconciled operating records. allocate delivered service and residuals using section 7 hierarchy"
       unit: "recorded material, energy, service, discharge, and emission units"
       frequency: "continuous or shift records aggregated monthly"
       temporal_coverage: "same period as product output"
       site_scope: "included on-site support systems"
-      aggregation_rule: "allocate delivered service and residuals using section 7 hierarchy"
+      aggregation_rule: "per 1 MJ reference flow"
       quality_evidence: "calibrated instruments; laboratory and monitoring QA; operator sign-off; disposal receipts"
   calculation_rules:
     - id: calc_saleable_energy
@@ -876,6 +876,15 @@ dataset_production:
       output: "balanced mass and disclosed residual"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive transferred fuel energy in MJ on the declared calorific basis for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 MJ reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_technological
       applies_to: "route and equipment"
@@ -984,19 +993,19 @@ data_sources:
     used_for: "Mass reconciliation, liquid mass conversion control, saleable energy, reference normalization, and internal rework treatment."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:39342cf37c8a2003fc93ca187aa825a2f037a6e2b756eff2b25e427541417e5b"
+  source_sha256: "sha256:ca62d65a26a96c649967c9d5bd790089e64258b90b050900f80ad5d22236fd8d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6220"
+    - unit_id: "normative_6259"
       family: "system_boundary"
       span:
         start:
-          offset: 6220
-          line: 60
+          offset: 6259
+          line: 62
           column: 1
         end:
-          offset: 9190
-          line: 81
+          offset: 9229
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identify every starting feed or purchased component as crude or unfinished oil, refinery intermediate, residual stream, distillate cutter stock, additive, or market fuel component; state whether it is produced on site or received across the foreground boundary. |\n| starting_condition_role | The starting condition determines which separation, conversion, treating, and upstream supplier processes are foreground and which are linked upstream product systems. |\n| product_classification_scope | CPC 3.0:33370 only; another fuel category, unfinished intermediate, or non-fuel petroleum product must not be relabelled to use this PCR. |\n| recursive_input_rule | A purchased input that itself qualifies as CPC 33370 is recorded as a product input with its own upstream dataset and declared grade; its production is not recreated inside the receiving blending process. |\n| upstream_dataset_requirement | Link crude oil, refinery intermediates, hydrogen, electricity, heat, water, chemicals, additives, and transport to representative upstream datasets, preserving supplier-specific data when available. |\n| disclosure | Declare facility and geography, reporting period, product grade, feed and component basis, route units used, allocation approach, storage and transfer boundary, and any excluded refinery infrastructure or shared operation. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_completeness` | foreground route | Include every on-site operation needed to convert the declared starting condition into released fuel oil: applicable separation, conversion, treating, blending, quality control, storage, transfer, utilities, direct emissions, wastewater, and wastes. | `us-epa-ap42-petroleum-refining` |\n| `boundary_purchased_components` | received refinery streams and fuel components | Treat received components as product inputs with upstream datasets; do not claim cradle-to-gate coverage when their production is omitted. | `unsd-cpc-33370` |\n| `boundary_recursive_fuel_oil` | CPC 33370 input used in blending | Stop recursion at the received product input, retain its upstream dataset, and disclose the input and output grades so blending does not duplicate upstream production. | `mass-balance-identity` |\n| `boundary_downstream_exclusion` | downstream life cycle | Exclude transport beyond the facility gate, distributor or user storage, combustion, ash management, and end-use equipment unless the study explicitly extends the boundary and reports those stages separately. | `unsd-cpc-33370` |\n| `boundary_market_specification` | marine and other regulated grades | Apply market-specific quality and sulfur requirements only to the relevant declared grade; do not use a marine or heating-fuel specification to narrow the entire CPC category. | `iso-8217-2024`; `imo-sulphur-2020`; `astm-d396-21` |\n\n"
       headings:
@@ -1015,12 +1024,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6220
-              line: 60
+              offset: 6259
+              line: 62
               column: 1
             end:
-              offset: 6241
-              line: 60
+              offset: 6280
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1035,16 +1044,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34871"
+    - unit_id: "normative_35970"
       family: "allocation"
       span:
         start:
-          offset: 34871
-          line: 588
+          offset: 35970
+          line: 644
           column: 1
         end:
-          offset: 36416
-          line: 598
+          offset: 37515
+          line: 654
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared refinery and blending operations | First avoid allocation by unit-process subdivision, separate metering, batch or tank tracing, or expanding the system for a separately modelled function when justified. | `eu-recommendation-2021-2279` |\n| `allocation_physical` | unavoidable multi-output process | When subdivision or system expansion is not feasible, allocate using a demonstrated physical relationship that reflects how inputs and emissions change with the co-products, such as mass, energy content, or another causal process parameter. | `eu-recommendation-2021-2279` |\n| `allocation_other_relationship` | process without a defensible physical relationship | Use an economic or other relationship only after documenting why physical allocation is not representative; state prices, geography, period, currency basis, and perform sensitivity to a plausible physical alternative. | `eu-recommendation-2021-2279` |\n| `allocation_internal_rework` | off-specification internal return | Treat internal rework as an internal transfer without co-product credit; include the additional blending, utility, storage, and loss burdens incurred. | `mass-balance-identity` |\n| `allocation_disclosure` | all allocated burdens | Report each shared process, co-product, allocation key, denominator, assigned share, excluded flow, and sensitivity result so totals can be reproduced. | `eu-recommendation-2021-2279` |\n\n"
       headings:
@@ -1063,12 +1072,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34871
-              line: 588
+              offset: 35970
+              line: 644
               column: 1
             end:
-              offset: 34911
-              line: 588
+              offset: 36010
+              line: 644
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1083,16 +1092,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43415"
+    - unit_id: "normative_45385"
       family: "validation"
       span:
         start:
-          offset: 43415
-          line: 629
+          offset: 45385
+          line: 688
           column: 1
         end:
-          offset: 45857
-          line: 643
+          offset: 47827
+          line: 702
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_identity` | product and reference flow | Fail if the dataset lacks CPC 33370 identity and all Required qualifiers, or if the product is an unfinished stream or belongs to a more specific fuel category. | `unsd-cpc-33370`; `astm-d396-21`; `iso-8217-2024` |\n| `validate_reference_identity` | Tiangong reference flow | Require product flow `6908344a-d905-4a65-a5e6-9511198fde88`, NCV property `93a60a56-a3c8-11da-a746-0800200c9a66`, energy unit group `93a60a57-a3c8-11da-a746-0800200c9a66`, and reference unit MJ without embedded dataset version. |  |\n| `validate_route_completeness` | process map | Require both required processes and every conditional process triggered by the declared route; fail if a route unit, direct emission point, waste, or attributable utility is omitted without quantified justification. | `us-epa-ap42-petroleum-refining` |\n| `validate_energy_normalization` | reference output | Recalculate saleable MJ from passing-batch mass and NCV and confirm every inventory row uses the same allocated denominator. | `mass-balance-identity` |\n| `validate_mass_balance` | unit, blend, and storage balances | Recalculate the mass reconciliation; report the signed residual and fail when it exceeds the facility's reviewed measurement uncertainty without investigation and approval. | `mass-balance-identity` |\n| `validate_allocation` | co-products and shared systems | Confirm the allocation hierarchy, reproduce assigned shares, and require sensitivity when an economic or non-physical fallback is used. | `eu-recommendation-2021-2279` |\n| `validate_emission_resolution` | direct air and water releases | Require substance-specific flows, source or calculation method, control status, and no double counting between process units and on-site utilities. | `us-epa-ap42-petroleum-refining` |\n| `validate_market_requirements` | declared regulated grade | Apply the declared market specification and sulfur limit only to the relevant product; for marine fuel, verify declared MARPOL area and applicable sulfur requirement. | `iso-8217-2024`; `imo-sulphur-2020` |\n| `validate_data_quality` | foreground package | Report checks performed, checks skipped, findings, completeness, temporal and geographic fit, technological representativeness, precision, and unresolved evidence gaps. | `eu-recommendation-2021-2279` |\n\n"
       headings:
@@ -1111,12 +1120,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43415
-              line: 629
+              offset: 45385
+              line: 688
               column: 1
             end:
-              offset: 43437
-              line: 629
+              offset: 45407
+              line: 688
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1135,298 +1144,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 7746
-          line: 75
+          offset: 7785
+          line: 77
           column: 1
         end:
-          offset: 8085
-          line: 75
+          offset: 8124
+          line: 77
           column: 340
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_purchased_components"
       identity_kind: "explicit"
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 8086
-          line: 76
+          offset: 8125
+          line: 78
           column: 1
         end:
-          offset: 8329
-          line: 76
+          offset: 8368
+          line: 78
           column: 244
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_recursive_fuel_oil"
       identity_kind: "explicit"
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 8330
-          line: 77
+          offset: 8369
+          line: 79
           column: 1
         end:
-          offset: 8594
-          line: 77
+          offset: 8633
+          line: 79
           column: 265
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 8595
-          line: 78
+          offset: 8634
+          line: 80
           column: 1
         end:
-          offset: 8884
-          line: 78
+          offset: 8923
+          line: 80
           column: 290
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_market_specification"
       identity_kind: "explicit"
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 8885
-          line: 79
+          offset: 8924
+          line: 81
           column: 1
         end:
-          offset: 9188
-          line: 79
+          offset: 9227
+          line: 81
           column: 304
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_34871"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 34984
-          line: 592
+          offset: 36083
+          line: 648
           column: 1
         end:
-          offset: 35251
-          line: 592
+          offset: 36350
+          line: 648
           column: 268
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_34871"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 35252
-          line: 593
+          offset: 36351
+          line: 649
           column: 1
         end:
-          offset: 35587
-          line: 593
+          offset: 36686
+          line: 649
           column: 336
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_34871"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 35588
-          line: 594
+          offset: 36687
+          line: 650
           column: 1
         end:
-          offset: 35928
-          line: 594
+          offset: 37027
+          line: 650
           column: 341
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_rework"
       identity_kind: "explicit"
-      unit_id: "normative_34871"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 35929
-          line: 595
+          offset: 37028
+          line: 651
           column: 1
         end:
-          offset: 36176
-          line: 595
+          offset: 37275
+          line: 651
           column: 248
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_34871"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 36177
-          line: 596
+          offset: 37276
+          line: 652
           column: 1
         end:
-          offset: 36414
-          line: 596
+          offset: 37513
+          line: 652
           column: 238
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 43510
-          line: 633
+          offset: 45480
+          line: 692
           column: 1
         end:
-          offset: 43786
-          line: 633
+          offset: 45756
+          line: 692
           column: 277
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 43787
-          line: 634
+          offset: 45757
+          line: 693
           column: 1
         end:
-          offset: 44079
-          line: 634
+          offset: 46049
+          line: 693
           column: 293
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 44080
-          line: 635
+          offset: 46050
+          line: 694
           column: 1
         end:
-          offset: 44380
-          line: 635
+          offset: 46350
+          line: 694
           column: 301
     - pointer: "/validation_rules/3"
       rule_id: "validate_energy_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 44381
-          line: 636
+          offset: 46351
+          line: 695
           column: 1
         end:
-          offset: 44588
-          line: 636
+          offset: 46558
+          line: 695
           column: 208
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 44589
-          line: 637
+          offset: 46559
+          line: 696
           column: 1
         end:
-          offset: 44853
-          line: 637
+          offset: 46823
+          line: 696
           column: 265
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 44854
-          line: 638
+          offset: 46824
+          line: 697
           column: 1
         end:
-          offset: 45082
-          line: 638
+          offset: 47052
+          line: 697
           column: 229
     - pointer: "/validation_rules/6"
       rule_id: "validate_emission_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45083
-          line: 639
+          offset: 47053
+          line: 698
           column: 1
         end:
-          offset: 45334
-          line: 639
+          offset: 47304
+          line: 698
           column: 252
     - pointer: "/validation_rules/7"
       rule_id: "validate_market_requirements"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45335
-          line: 640
+          offset: 47305
+          line: 699
           column: 1
         end:
-          offset: 45603
-          line: 640
+          offset: 47573
+          line: 699
           column: 269
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45604
-          line: 641
+          offset: 47574
+          line: 700
           column: 1
         end:
-          offset: 45855
-          line: 641
+          offset: 47825
+          line: 700
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 6220
-          line: 60
+          offset: 6259
+          line: 62
           column: 1
         end:
-          offset: 6241
-          line: 60
+          offset: 6280
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6220"
+      unit_id: "normative_6259"
       source_span:
         start:
-          offset: 6269
-          line: 64
+          offset: 6308
+          line: 66
           column: 1
         end:
-          offset: 7673
-          line: 71
+          offset: 7712
+          line: 73
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34871"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 34871
-          line: 588
+          offset: 35970
+          line: 644
           column: 1
         end:
-          offset: 34911
-          line: 588
+          offset: 36010
+          line: 644
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43415"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 43415
-          line: 629
+          offset: 45385
+          line: 688
           column: 1
         end:
-          offset: 43437
-          line: 629
+          offset: 45407
+          line: 688
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1435,5 +1444,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:39342cf37c8a2003fc93ca187aa825a2f037a6e2b756eff2b25e427541417e5b"
-  generated_content_sha256: "sha256:fd19f85ab628188cb666b842934271fb7e1fe2fe6cb822444fcab1edd5baf9e5"
+    sha256: "sha256:ca62d65a26a96c649967c9d5bd790089e64258b90b050900f80ad5d22236fd8d"
+  generated_content_sha256: "sha256:103c4e577882ff1161525106ea813308f4a429a3ba19284bc18e648e47cac7e9"

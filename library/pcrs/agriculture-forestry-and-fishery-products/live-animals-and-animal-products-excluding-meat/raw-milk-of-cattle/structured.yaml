@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg fat-and-protein-corrected milk (FPCM), corrected to 4.0% fat and 3.3% true protein"
   how_well: "Raw whole cattle milk meeting the declared farm-gate specification, with measured physical mass, fat content, true-protein content, temperature, and saleable status"
   how_long_or_cycle: "One representative reporting year or another declared period covering seasonal variation and a stable herd production cycle"
-  reference_flow_link: "The physical raw-milk output is converted to FPCM with calc_fpcm; all inventory values are normalized to 1 kg FPCM delivered at the farm gate"
+  reference_flow_link: "raw_cattle_milk"
 system_boundary:
   rules:
     - rule_id: boundary_farm_gate
@@ -60,7 +60,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased feed, animal, energy carrier, material, and externally provided service crossing the boundary requires a representative upstream dataset or an explicit documented data gap; supplier-specific data are preferred when material."
   disclosure: "Declare farm geography, production system, reporting period, herd classes and inventory change, milk sold and internal use, milk composition, feed origins, manure systems, land management, allocation factors, excluded processes, data gaps, and any non-steady operational change."
 reference_flow_definition:
-  reference_amount: "1 kg FPCM"
+  reference_amount: "1"
   product_flow_ref:
     name: "Raw milk of cattle"
     uuid: "aa8aebbb-724a-417b-8372-2dccd499ce71"
@@ -81,6 +81,7 @@ reference_flow_definition:
     - "true-protein percentage"
     - "calculated FPCM mass"
     - "saleable milk status"
+    - "physical milk mass per 1 kg FPCM"
 reference_flows:
   []
 measurement_rules:
@@ -160,7 +161,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -186,7 +187,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -212,7 +213,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -236,7 +237,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -254,7 +255,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -281,7 +282,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -302,13 +303,13 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg CH4"
-          description: "Calculate CH4 from enteric fermentation for every represented cattle class using consistent activity, productivity, diet, and region-specific method parameters."
+          description: "Calculate CH4 from enteric fermentation for every represented cattle class using consistent activity, productivity, diet, and region-specific method parameters. Calculate emissions for the reporting period using calc_enteric_ch4."
           amount:
-            expression: "Apply calc_enteric_ch4 and normalize the period result by farm-gate FPCM."
+            expression: "Divide the emissions attributable to milk after allocation by the total saleable farm-gate FPCM for the same period. Normalize once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -339,7 +340,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -363,7 +364,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -390,7 +391,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -411,13 +412,13 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg CH4"
-          description: "Calculate manure CH4 by animal class, volatile solids, management system, climate, and methane conversion."
+          description: "Calculate manure CH4 by animal class, volatile solids, management system, climate, and methane conversion. Calculate emissions for the reporting period using calc_manure_ch4."
           amount:
-            expression: "Apply calc_manure_ch4 and normalize by farm-gate FPCM."
+            expression: "Divide the emissions attributable to milk after allocation by the total saleable farm-gate FPCM for the same period. Normalize once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -438,13 +439,13 @@ process_inventory:
           name: "Nitrous oxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg N2O"
-          description: "Calculate direct and applicable indirect N2O without double counting field-application emissions."
+          description: "Calculate direct and applicable indirect N2O without double counting field-application emissions. Calculate emissions for the reporting period using calc_manure_n2o."
           amount:
-            expression: "Apply calc_manure_n2o and normalize by farm-gate FPCM."
+            expression: "Divide the emissions attributable to milk after allocation by the total saleable farm-gate FPCM for the same period. Normalize once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -471,7 +472,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -502,7 +503,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -534,7 +535,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -563,7 +564,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -595,7 +596,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -617,19 +618,19 @@ process_inventory:
     outputs:
       product:
         - row_id: raw_cattle_milk
-          role: "Raw cattle milk at the farm gate"
+          role: "Raw cattle milk at the farm gate on an FPCM basis"
           name: "Raw milk of cattle"
           flow_type: "product"
           flow_ref:
             uuid: "aa8aebbb-724a-417b-8372-2dccd499ce71"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The final product is saleable raw whole cattle milk ready to leave on-farm storage. Physical mass and measured composition are retained alongside the FPCM-normalized result."
+          description: "The final product is saleable raw whole cattle milk ready to leave on-farm storage. Physical mass and measured composition are retained alongside the FPCM-normalized result. The 1 kg reported here is fat-and-protein-corrected milk (FPCM). Calculate the actual delivered mass using calc_physical_milk_per_fpcm. Never assume a fixed delivery of 1 kg of physical milk."
           amount:
-            expression: "Calculate the physical raw-milk mass corresponding to 1 kg FPCM with calc_fpcm."
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg FPCM at the farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -657,7 +658,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -684,7 +685,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg FPCM at farm gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -729,84 +730,84 @@ dataset_production:
       flow_role: "Herd structure, movements, live weight, mortality, and enteric parameters"
       record_type: "Animal register and herd-performance records"
       raw_fields: "animal_class; head_count; entry_date; exit_date; exit_reason; live_weight; body_weight; milk_yield; feed_digestibility; gross_energy_intake"
-      collection_method: "Farm register, calibrated scales or documented weight estimation, and herd-system export"
+      collection_method: "Farm register, calibrated scales or documented weight estimation, and herd-system export. Reconcile opening stock + births + purchases - sales - transfers - deaths = closing stock; aggregate animal-days."
       unit: "head; kg live weight; kg milk; MJ/head/day"
       frequency: "Continuous events, monthly summary"
       temporal_coverage: "At least one representative 12-month period; longer averaging when unstable"
       site_scope: "All cattle supporting reported milk"
-      aggregation_rule: "Reconcile opening stock + births + purchases - sales - transfers - deaths = closing stock; aggregate animal-days"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Register reconciliation, scale calibration or method, missing-event log, and system export"
     - protocol_id: cp_feed_records
       process_id: "herd_and_feed_management"
       flow_role: "Feed ration and bedding"
       record_type: "Purchase, mixing, inventory, grazing, and laboratory records"
       raw_fields: "material_id; origin; animal_class; as_fed_mass; dry_matter_fraction; opening_stock; closing_stock; feed_waste; bedding_mass"
-      collection_method: "Weighbridge, invoices, mixer logs, feed analyses, grazing estimate, and stock reconciliation"
+      collection_method: "Weighbridge, invoices, mixer logs, feed analyses, grazing estimate, and stock reconciliation. Inputs + opening stock - closing stock - losses; convert to dry matter and normalize by FPCM."
       unit: "kg as fed; kg dry matter; % dry matter"
       frequency: "Batch or daily, monthly summary"
       temporal_coverage: "Same representative period as milk and herd"
       site_scope: "All feed and bedding used by represented herd"
-      aggregation_rule: "Inputs + opening stock - closing stock - losses; convert to dry matter and normalize by FPCM"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, invoices, laboratory certificates, and reconciliation difference"
     - protocol_id: cp_herd_resource_records
       process_id: "herd_and_feed_management"
       flow_role: "Herd water and housing energy"
       record_type: "Meter, invoice, and equipment-operation records"
       raw_fields: "meter_id; carrier; opening_reading; closing_reading; invoice_quantity; equipment_hours; allocation_driver"
-      collection_method: "Sub-meter preferred; otherwise site reconciliation with physical allocation"
+      collection_method: "Sub-meter preferred; otherwise site reconciliation with physical allocation. Reconcile meters and invoices; preserve distinct carriers."
       unit: "kg water; kWh; MJ; kg or L fuel"
       frequency: "Monthly"
       temporal_coverage: "Same representative period as milk"
       site_scope: "Herd housing and service areas, excluding separately metered milking"
-      aggregation_rule: "Reconcile meters and invoices; preserve distinct carriers"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoices, conversion factors, and allocation worksheet"
     - protocol_id: cp_manure_records
       process_id: "manure_management"
       flow_role: "Manure quantity, composition, route, treatment, export, and emissions"
       record_type: "Manure-management and nutrient-balance records"
       raw_fields: "animal_class; volatile_solids; nitrogen_excretion; bedding; dilution_water; management_system; climate; storage_duration; treatment; exported_mass; destination"
-      collection_method: "Records, engineering balance, manure analysis, storage measurement, and method calculation"
+      collection_method: "Records, engineering balance, manure analysis, storage measurement, and method calculation. Reconcile generated, stored, treated, applied, exported, and disposed manure; calculate by route."
       unit: "kg manure; kg volatile solids; kg N; days; kg product"
       frequency: "Event or batch, monthly summary"
       temporal_coverage: "Same period as herd and milk"
       site_scope: "Every manure route for all represented herd classes"
-      aggregation_rule: "Reconcile generated, stored, treated, applied, exported, and disposed manure; calculate by route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Sampling, laboratory results, storage dimensions, receipts, balance closure, and factor provenance"
     - protocol_id: cp_on_farm_feed_records
       process_id: "on_farm_feed_production"
       flow_role: "Managed crop and pasture inputs, outputs, land, and nutrient losses"
       record_type: "Field-operation, harvest, grazing, and land records"
       raw_fields: "field_id; crop_or_pasture; area; seed; fertilizer; nutrient_content; manure_applied; crop_protection; fuel; electricity; irrigation; yield; dry_matter; residue; grazing_days; previous_land_use"
-      collection_method: "Field logs, invoices, calibrated application records, yield measurement, grazing records, and spatial evidence"
+      collection_method: "Field logs, invoices, calibrated application records, yield measurement, grazing records, and spatial evidence. Allocate field inputs to harvested or grazed dry matter; retain crop, field, and year."
       unit: "ha; kg; kg nutrient; MJ; kWh; kg water; kg dry matter"
       frequency: "Each operation and harvest"
       temporal_coverage: "Crop years supplying feed to milk period"
       site_scope: "All directly managed feed land and included contracted operations"
-      aggregation_rule: "Allocate field inputs to harvested or grazed dry matter; retain crop, field, and year"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Completeness, calibration, invoices, dry-matter tests, yield reconciliation, and land evidence"
     - protocol_id: cp_milking_records
       process_id: "milking_cooling_storage"
       flow_role: "Milking, cleaning, cooling, storage, water, energy, chemicals, and refrigerant"
       record_type: "Meter, dosing, service, and cleaning-cycle records"
       raw_fields: "electricity; fuel; water; cleaning_agent; dose; cleaning_cycles; refrigerant_type; refrigerant_added; tank_temperature"
-      collection_method: "Sub-meter, invoice, dosing logs, controller, service records, and water balance"
+      collection_method: "Sub-meter, invoice, dosing logs, controller, service records, and water balance. Directly assign measured milking/cooling loads to milk and reconcile with site totals."
       unit: "kWh; MJ; kg water; kg chemical; kg refrigerant; °C"
       frequency: "Daily or batch, monthly reconciliation"
       temporal_coverage: "Same period as milk output"
       site_scope: "All parlours, milk rooms, cooling, and farm storage"
-      aggregation_rule: "Directly assign measured milking/cooling loads to milk and reconcile with site totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, invoices, dosing checks, service certificates, temperature logs, and balance closure"
     - protocol_id: cp_milk_output_records
       process_id: "milking_cooling_storage"
       flow_role: "Physical milk, composition, internal use, rejected milk, wastewater, and saleable output"
       record_type: "Tank, processor receipt, laboratory, disposition, and water-balance records"
       raw_fields: "milk_mass; milk_volume; density; fat_percent; true_protein_percent; temperature; saleable_mass; calf_feed_mass; rejected_mass; wastewater; destination; timestamp"
-      collection_method: "Calibrated tank or weigh record linked to laboratory composition, processor receipt, and water balance"
+      collection_method: "Calibrated tank or weigh record linked to laboratory composition, processor receipt, and water balance. Reconcile produced = saleable + internal use + rejected + inventory change; calculate FPCM by batch or period."
       unit: "kg; L; kg/L; % by mass; °C"
       frequency: "Each pickup or batch; representative composition testing"
       temporal_coverage: "Same period as herd and resource records, including seasonality"
       site_scope: "All produced milk, every disposition, and related wastewater"
-      aggregation_rule: "Reconcile produced = saleable + internal use + rejected + inventory change; calculate FPCM by batch or period"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Tank calibration, laboratory QA, receipts, density method, and mass-balance closure"
   calculation_rules:
     - id: calc_fpcm
@@ -819,6 +820,16 @@ dataset_production:
       output: "kg FPCM"
       source_ids:
         - idf-dairy-carbon-footprint-2022
+    - id: calc_physical_milk_per_fpcm
+      applies_to: "raw_cattle_milk"
+      rule: "Divide measured total saleable raw milk mass by the positive sum of FPCM from calc_fpcm for the same lots and period. Use this physical equivalent for deliveries and mass balances. Count the output only once."
+      inputs:
+        - saleable_mass
+        - saleable_FPCM
+      output: "kg raw milk/kg FPCM"
+      source_ids:
+        - idf-dairy-carbon-footprint-2022
+        - mass-balance-identity
     - id: calc_saleable_milk_balance
       applies_to: "Milk dispositions"
       rule: "total physical milk produced = saleable farm-gate milk + internal milk use + rejected milk + closing inventory - opening inventory; investigate unexplained imbalance and normalize only saleable output."
@@ -1008,18 +1019,18 @@ data_sources:
     used_for: "Internal-flow cancellation, milk disposition balance, and QA bounds"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b181117e277be6dc967752150f9ab9f540c7a8e2e6b3b0fb9792d556192c275f"
+  source_sha256: "sha256:2fdf9aa72fa7d3466f7f6e5c982807195e0ac881496b9b8ec7243fe6a70f3bd0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5237"
+    - unit_id: "normative_5137"
       family: "system_boundary"
       span:
         start:
-          offset: 5237
+          offset: 5137
           line: 72
           column: 1
         end:
-          offset: 9121
+          offset: 9021
           line: 94
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_farm_gate` | Product system to farm gate | Include dairy herd maintenance and replacements, feed and bedding supply, enteric fermentation, manure collection/storage/treatment, directly managed feed production, input energy and water, milking, cleaning, cooling, refrigerant losses, and on-farm raw-milk storage up to milk ready to leave the farm. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `boundary_whole_herd` | Reporting herd | Represent lactating and dry cows, replacement animals, calves, culls, mortality, herd inventory change, and animal movements supporting reported milk output; do not model only lactating cows when other herd classes share burdens. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `boundary_upstream_inputs` | Purchased inputs | Link purchased feed, bedding, replacement animals, fuels, electricity, fertilizers, crop-protection products, cleaning agents, refrigerants, and other material inputs to geographically and technologically appropriate upstream datasets. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `boundary_feed_land` | Feed production and land | Include directly managed feed-crop and pasture inputs, yields, soil emissions, irrigation, and relevant land-use-change treatment; for externally supplied feed, retain origin and composition records and link upstream burdens without duplicating them on farm. | `idf-dairy-carbon-footprint-2022`; `fao-leap-animal-feed-2016` |\n| `boundary_direct_emissions` | Cattle, manure, and managed soils | Calculate enteric CH4, manure-management CH4 and N2O, and relevant managed-soil emissions with methods and factors appropriate to the declared region, animal category, productivity, diet, climate, and manure system; preserve activity data and factor sources. | `ipcc-2019-livestock-manure`; `fao-leap-nutrient-flows-2018` |\n| `boundary_exclusions` | Downstream life-cycle stages | Exclude transport after the farm gate, dairy processing, packaging, distribution, retail, consumption, and end of life; disclose any study-specific extension separately from the PCR result. | `idf-dairy-carbon-footprint-2022` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A dairy production system with the reporting herd, managed land, and production assets in service at the opening of the reporting period; herd replacement burdens and inventory changes are represented through period records and annualized calculations. |\n| starting_condition_role | Establishes a reproducible farm-accounting condition for a biologically continuous dairy system without treating the opening herd as burden-free. |\n| product_classification_scope | Raw cattle milk covered by CPC 3.0 code 02211; other animal milk and processed dairy products are outside the category. |\n| recursive_input_rule | Raw cattle milk produced and used internally, including milk fed to calves, is recorded as internal use and deducted from saleable farm-gate output rather than linked as an upstream raw-milk dataset. Externally purchased raw cattle milk is a separate product input with an upstream dataset and cannot be netted against output. |\n| upstream_dataset_requirement | Every purchased feed, animal, energy carrier, material, and externally provided service crossing the boundary requires a representative upstream dataset or an explicit documented data gap; supplier-specific data are preferred when material. |\n| disclosure | Declare farm geography, production system, reporting period, herd classes and inventory change, milk sold and internal use, milk composition, feed origins, manure systems, land management, allocation factors, excluded processes, data gaps, and any non-steady operational change. |\n\n"
@@ -1039,11 +1050,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5237
+              offset: 5137
               line: 72
               column: 1
             end:
-              offset: 5258
+              offset: 5158
               line: 72
               column: 22
           text: "## 5. System Boundary"
@@ -1059,16 +1070,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30885"
+    - unit_id: "normative_31279"
       family: "allocation"
       span:
         start:
-          offset: 30885
-          line: 609
+          offset: 31279
+          line: 613
           column: 1
         end:
-          offset: 32576
-          line: 618
+          offset: 32970
+          line: 622
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Separable farm activities and outputs | Subdivide directly attributable activities before allocation. Assign milking, milk cooling, and milk-storage burdens entirely to milk; separately accounted animal-rearing or exported crop/energy activities do not enter the shared dairy allocation pool. | `idf-dairy-carbon-footprint-2022` |\n| `allocation_milk_live_animals` | Shared dairy-herd burdens between milk and live cattle | Apply the IDF 2022 biophysical net-energy method: `AF_milk = (NE_L × M_FPCM) / ((NE_L × M_FPCM) + Σ(NE_G,i × M_liveweight,i))`; use consistent period FPCM and live-weight sales, class-specific net energy for growth when available, and disclose every factor. The remaining fraction is assigned to live animals. | `idf-dairy-carbon-footprint-2022` |\n| `allocation_manure` | Manure leaving the farm | Classify manure explicitly. Treat manure with essentially no value at the boundary as a residue using cut-off; if it is a co-product, use disclosed economic allocation; if it is waste, assign its treatment burdens to the dairy system without an avoided-product credit. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `allocation_internal_flows` | Internal milk, feed, and manure transfers | Cancel internal product transfers only after preserving their quantities and characteristics. Internal raw milk fed to calves reduces saleable output; internally produced feed and manure shall not receive duplicated upstream burdens. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n\n"
       headings:
@@ -1087,12 +1098,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30885
-              line: 609
+              offset: 31279
+              line: 613
               column: 1
             end:
-              offset: 30925
-              line: 609
+              offset: 31319
+              line: 613
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1107,16 +1118,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43524"
+    - unit_id: "normative_44481"
       family: "validation"
       span:
         start:
-          offset: 43524
-          line: 655
+          offset: 44481
+          line: 660
           column: 1
         end:
-          offset: 46104
-          line: 668
+          offset: 47061
+          line: 673
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail when the reference product is not cattle milk, is processed beyond raw on-farm cooling/storage, lacks the declared farm gate, or does not use the confirmed reference-flow identity. | `idf-dairy-carbon-footprint-2022` |\n| `validate_reference_flow` | Functional unit and reference flow | Fail when physical milk mass, fat percentage, true-protein percentage, FPCM calculation, saleable status, or normalization to exactly 1 kg FPCM is missing or inconsistent. | `idf-dairy-carbon-footprint-2022` |\n| `validate_period_herd` | Temporal and herd coverage | Fail when herd classes, animal movements, milk output, feed, manure, and resource records do not share a representative period or opening and closing herd inventories cannot be reconciled. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `validate_boundary` | Boundary completeness | Fail when material feed supply, directly managed feed production, enteric emissions, manure routes, managed-soil emissions, milking, cooling, water, energy, or milk losses are omitted without an applicability reason and data-gap disclosure. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `validate_emissions` | Direct emissions | Fail when enteric or manure methods omit region, cattle category, productivity, diet or feed-energy basis, manure system, climate, factor source, or calculation tier needed by the method. | `ipcc-2019-livestock-manure` |\n| `validate_allocation` | Co-products and residues | Fail when directly attributable activities are allocated, live-animal outputs are omitted, IDF net-energy allocation inputs or factors are missing, manure classification is undeclared, or fractions do not sum to one within tolerance. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n| `validate_internal_flows` | Internal milk, feed, and manure | Fail when internal flows are omitted before reconciliation, counted as both purchased and internally produced, or left in the aggregated inventory without cancellation. | `mass-balance-identity` |\n| `validate_quality_disclosure` | Dataset publication readiness | Fail when the package lacks geography, production system, period, herd structure, milk composition, feed origin, manure systems, allocation, source/factor versions, proxy disclosure, important QA-range exceptions, or material data gaps. | `idf-dairy-carbon-footprint-2022`; `fao-leap-large-ruminants-2016` |\n\n"
       headings:
@@ -1135,12 +1146,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43524
-              line: 655
+              offset: 44481
+              line: 660
               column: 1
             end:
-              offset: 43546
-              line: 655
+              offset: 44503
+              line: 660
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1159,285 +1170,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_farm_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 5331
+          offset: 5231
           line: 76
           column: 1
         end:
-          offset: 5760
+          offset: 5660
           line: 76
           column: 430
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_whole_herd"
       identity_kind: "explicit"
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 5761
+          offset: 5661
           line: 77
           column: 1
         end:
-          offset: 6104
+          offset: 6004
           line: 77
           column: 344
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 6105
+          offset: 6005
           line: 78
           column: 1
         end:
-          offset: 6461
+          offset: 6361
           line: 78
           column: 357
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_feed_land"
       identity_kind: "explicit"
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 6462
+          offset: 6362
           line: 79
           column: 1
         end:
-          offset: 6839
+          offset: 6739
           line: 79
           column: 378
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 6840
+          offset: 6740
           line: 80
           column: 1
         end:
-          offset: 7231
+          offset: 7131
           line: 80
           column: 392
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 7232
+          offset: 7132
           line: 81
           column: 1
         end:
-          offset: 7516
+          offset: 7416
           line: 81
           column: 285
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_30885"
+      unit_id: "normative_31279"
       source_span:
         start:
-          offset: 30998
-          line: 613
+          offset: 31392
+          line: 617
           column: 1
         end:
-          offset: 31363
-          line: 613
+          offset: 31757
+          line: 617
           column: 366
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_milk_live_animals"
       identity_kind: "explicit"
-      unit_id: "normative_30885"
+      unit_id: "normative_31279"
       source_span:
         start:
-          offset: 31364
-          line: 614
+          offset: 31758
+          line: 618
           column: 1
         end:
-          offset: 31803
-          line: 614
+          offset: 32197
+          line: 618
           column: 440
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_manure"
       identity_kind: "explicit"
-      unit_id: "normative_30885"
+      unit_id: "normative_31279"
       source_span:
         start:
-          offset: 31804
-          line: 615
+          offset: 32198
+          line: 619
           column: 1
         end:
-          offset: 32193
-          line: 615
+          offset: 32587
+          line: 619
           column: 390
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_flows"
       identity_kind: "explicit"
-      unit_id: "normative_30885"
+      unit_id: "normative_31279"
       source_span:
         start:
-          offset: 32194
-          line: 616
+          offset: 32588
+          line: 620
           column: 1
         end:
-          offset: 32574
-          line: 616
+          offset: 32968
+          line: 620
           column: 381
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 43619
-          line: 659
+          offset: 44576
+          line: 664
           column: 1
         end:
-          offset: 43891
-          line: 659
+          offset: 44848
+          line: 664
           column: 273
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 43892
-          line: 660
+          offset: 44849
+          line: 665
           column: 1
         end:
-          offset: 44168
-          line: 660
+          offset: 45125
+          line: 665
           column: 277
     - pointer: "/validation_rules/2"
       rule_id: "validate_period_herd"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 44169
-          line: 661
+          offset: 45126
+          line: 666
           column: 1
         end:
-          offset: 44484
-          line: 661
+          offset: 45441
+          line: 666
           column: 316
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 44485
-          line: 662
+          offset: 45442
+          line: 667
           column: 1
         end:
-          offset: 44844
-          line: 662
+          offset: 45801
+          line: 667
           column: 360
     - pointer: "/validation_rules/4"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 44845
-          line: 663
+          offset: 45802
+          line: 668
           column: 1
         end:
-          offset: 45109
-          line: 663
+          offset: 46066
+          line: 668
           column: 265
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 45110
-          line: 664
+          offset: 46067
+          line: 669
           column: 1
         end:
-          offset: 45467
-          line: 664
+          offset: 46424
+          line: 669
           column: 358
     - pointer: "/validation_rules/6"
       rule_id: "validate_internal_flows"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 45468
-          line: 665
+          offset: 46425
+          line: 670
           column: 1
         end:
-          offset: 45728
-          line: 665
+          offset: 46685
+          line: 670
           column: 261
     - pointer: "/validation_rules/7"
       rule_id: "validate_quality_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 45729
-          line: 666
+          offset: 46686
+          line: 671
           column: 1
         end:
-          offset: 46102
-          line: 666
+          offset: 47059
+          line: 671
           column: 374
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 5237
+          offset: 5137
           line: 72
           column: 1
         end:
-          offset: 5258
+          offset: 5158
           line: 72
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5237"
+      unit_id: "normative_5137"
       source_span:
         start:
-          offset: 7544
+          offset: 7444
           line: 85
           column: 1
         end:
-          offset: 9119
+          offset: 9019
           line: 92
           column: 296
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30885"
+      unit_id: "normative_31279"
       source_span:
         start:
-          offset: 30885
-          line: 609
+          offset: 31279
+          line: 613
           column: 1
         end:
-          offset: 30925
-          line: 609
+          offset: 31319
+          line: 613
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43524"
+      unit_id: "normative_44481"
       source_span:
         start:
-          offset: 43524
-          line: 655
+          offset: 44481
+          line: 660
           column: 1
         end:
-          offset: 43546
-          line: 655
+          offset: 44503
+          line: 660
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1446,5 +1457,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b181117e277be6dc967752150f9ab9f540c7a8e2e6b3b0fb9792d556192c275f"
-  generated_content_sha256: "sha256:85839987fd589da5e746d76dfc4a7120cb86d9c62b5e93edc9ba08be7575cad9"
+    sha256: "sha256:2fdf9aa72fa7d3466f7f6e5c982807195e0ac881496b9b8ec7243fe6a70f3bd0"
+  generated_content_sha256: "sha256:dbedfe030a768bc5feeef5dada7329c1d09b2339bba97674657dea797da577db"

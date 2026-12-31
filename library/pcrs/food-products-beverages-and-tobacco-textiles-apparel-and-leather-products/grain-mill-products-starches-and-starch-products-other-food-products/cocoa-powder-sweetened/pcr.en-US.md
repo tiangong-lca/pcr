@@ -35,11 +35,11 @@ Unsweetened cocoa powder, cocoa liquor, cocoa butter, solid chocolate, bulk or r
 | How much | 1 kg net mass of finished sweetened cocoa powder |
 | How well | Conforming to the declared recipe, cocoa-powder content, moisture or solids specification, particle or dispersibility specification when applicable, and destination-market sales description; an EU product sold as drinking chocolate, sweetened cocoa, or sweetened cocoa powder contains at least 25% cocoa powder |
 | How long or cycle | One production lot delivered at the factory gate; storage after the gate and product preparation are not included |
-| reference_flow_link | 1 kg of the declared finished reference product at the factory gate |
+| reference_flow_link | `sweetened_cocoa_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cocoa powder, sweetened `75c1ef5f-a7df-489a-8c49-07a90f6c4d66` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Unsweetened cocoa powder, cocoa liquor, cocoa butter, solid chocolate, bulk or r
 | Required qualifiers | cocoa-powder mass fraction; sugar or sweetener types; fat-reduced or conventional cocoa powder; alkalized or non-alkalized cocoa powder; optional ingredients and flavours; instantized or non-instantized route; moisture or solids specification; packaging format; destination market and applicable product specification; production geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of the declared finished reference product at the factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Purchased conventional or fat-reduced cocoa powder is the characterizing cocoa i
 - Amount rule: weighed mass issued to production, excluding internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished sweetened cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_materials`
@@ -119,7 +121,7 @@ Record each sugar or other declared sweetening ingredient separately so the reci
 - Amount rule: weighed mass issued to production, by ingredient and supplier lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished sweetened cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_materials`
@@ -134,7 +136,7 @@ Include flavours, salt, emulsifiers, milk ingredients, anti-caking agents, carri
 - Amount rule: weighed or metered amount issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished sweetened cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_materials`
@@ -146,10 +148,10 @@ Track primary, secondary, and tertiary packaging by material and format, includi
 
 - Selected flow: Packaging material, by material and format
 - Flow property / unit: Mass / kg
-- Amount rule: packaging units consumed multiplied by verified mass per unit
+- Amount rule: packaging units consumed multiplied by the verified mass of each component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished sweetened cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -172,7 +174,7 @@ Record transferred materials without duplicating their upstream burdens in the n
 - Amount rule: inventory issue mass reconciled with production receipts and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished sweetened cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recipe_materials`
@@ -189,7 +191,7 @@ Record material rejected or damaged after it crosses the site boundary, by waste
 - Amount rule: weighed rejection sent to recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished sweetened cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste`
@@ -207,13 +209,15 @@ Record material rejected or damaged after it crosses the site boundary, by waste
 
 Record cocoa powder, sugars, optional ingredients, and separately identified internal rework charged to each batch or campaign.
 
+Source basis — per 1 kg bulk blend output.
+
 - Selected flow: Recipe ingredients charged to blending
 - Flow property / unit: Mass / kg
 - Amount rule: sum of verified batch charge weights by ingredient; internal rework is reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg bulk blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_materials`
 - Sources:
@@ -222,13 +226,15 @@ Record cocoa powder, sugars, optional ingredients, and separately identified int
 
 Include electricity used by directly attributable conveying, weighing, dust extraction, and mixing equipment.
 
+Source basis — per 1 kg bulk blend output.
+
 - Selected flow: Electricity, supplier or grid mix
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or documented allocation from equipment hours and rated or metered demand
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg bulk blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `eu-pef-2021-2279`
@@ -245,13 +251,15 @@ Include electricity used by directly attributable conveying, weighing, dust extr
 
 Record the homogeneous bulk blend transferred to conditioning or finishing before packaging.
 
+Source basis — per 1 kg bulk blend output.
+
 - Selected flow: Bulk sweetened cocoa powder blend
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or batch mass balance after documented blend losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg bulk blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_yield_waste`
 - Sources:
@@ -262,13 +270,15 @@ Record the homogeneous bulk blend transferred to conditioning or finishing befor
 
 Separate returned internal rework from material that leaves the product system as waste.
 
+Source basis — per 1 kg bulk blend output.
+
 - Selected flow: Cocoa-and-sugar powder waste
 - Flow property / unit: Mass / kg
 - Amount rule: weighed mass by destination and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg bulk blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste`
 - Sources:
@@ -279,13 +289,15 @@ Separate returned internal rework from material that leaves the product system a
 
 Include direct particulate emissions from transfer and mixing after deducting material captured and recorded as product rework or waste.
 
+Source basis — per 1 kg bulk blend output.
+
 - Selected flow: Particulate matter to air, applicable size fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or documented engineering calculation from control-device and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg bulk blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources:
@@ -300,13 +312,15 @@ Include direct particulate emissions from transfer and mixing after deducting ma
 
 Include this input only when the declared route conditions, agglomerates, lecithinates, dries, or otherwise treats the blend.
 
+Source basis — per 1 kg conditioned powder output.
+
 - Selected flow: Bulk sweetened cocoa powder blend
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass fed to the conditioning step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste`
 - Sources:
@@ -315,13 +329,15 @@ Include this input only when the declared route conditions, agglomerates, lecith
 
 Record electricity, thermal energy, water, steam, compressed air, lecithin, or other additions separately when used.
 
+Source basis — per 1 kg conditioned powder output.
+
 - Selected flow: Conditioning input, by utility or ingredient
 - Flow property / unit: Energy or Mass / kWh, MJ, or kg as applicable
 - Amount rule: metered utility use and weighed additions attributable to the conditioning step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources:
@@ -338,13 +354,15 @@ Record electricity, thermal energy, water, steam, compressed air, lecithin, or o
 
 Record powder released from conditioning to finishing with declared moisture, bulk density, or dispersibility properties.
 
+Source basis — per 1 kg conditioned powder output.
+
 - Selected flow: Conditioned sweetened cocoa powder
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted conditioned output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_quality`
 - Sources:
@@ -355,13 +373,15 @@ Record powder released from conditioning to finishing with declared moisture, bu
 
 Record off-specification solids and wastewater separately by composition and treatment route when conditioning is included.
 
+Source basis — per 1 kg conditioned powder output.
+
 - Selected flow: Conditioning residue or wastewater, by route
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balanced quantity leaving the conditioning process as waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_yield_waste`
 - Sources:
@@ -372,13 +392,15 @@ Record off-specification solids and wastewater separately by composition and tre
 
 Record direct particulates and combustion emissions from onsite thermal equipment when applicable.
 
+Source basis — per 1 kg conditioned powder output.
+
 - Selected flow: Direct emission to air, by elementary flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or documented calculation from fuel and control-device records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources:
@@ -398,7 +420,7 @@ Record the accepted bulk blend or conditioned powder entering final screening an
 - Amount rule: measured mass entering finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste`
@@ -410,10 +432,10 @@ Record packaging by material and format, distinguishing reusable or returned ter
 
 - Selected flow: Packaging material, by material and format
 - Flow property / unit: Mass / kg
-- Amount rule: packaging units consumed multiplied by verified mass per unit
+- Amount rule: packaging units consumed multiplied by the verified mass of each component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -428,7 +450,7 @@ Include electricity for screening, magnets or metal detection, conveying, extrac
 - Amount rule: submetered use or documented allocation from equipment hours and rated or metered demand
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_utilities`
@@ -446,12 +468,14 @@ Include electricity for screening, magnets or metal detection, conveying, extrac
 
 This is the quantitative reference output after final quality release, excluding packaging mass.
 
+Output measurement — fixed reference amount of 1 kg net accepted finished product.
+
 - Selected flow: Cocoa powder, sweetened `75c1ef5f-a7df-489a-8c49-07a90f6c4d66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net accepted finished product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net accepted finished product at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_output_quality`
@@ -468,7 +492,7 @@ Record off-specification powder not returned as rework and rejected packaging by
 - Amount rule: weighed quantity transferred to recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste`
@@ -485,7 +509,7 @@ Include direct powder particulate released after accounting for captured powder 
 - Amount rule: measured emission or documented engineering calculation from control-device and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -506,12 +530,12 @@ Include direct powder particulate released after accounting for captured powder 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_recipe_materials` | `ingredient_receiving`; `dosing_blending` | recipe ingredients, internal rework, and materials issued | batch recipe, scale ticket, material issue, supplier lot | batch_id; product_code; ingredient_id; supplier_lot; gross_mass; tare_mass; net_mass; moisture_basis; rework_flag; timestamp | calibrated scales reconciled to approved recipe and inventory issues | kg | each batch or campaign | full declared production period | all included lines and products | sum fresh input and internal rework separately; divide by accepted net reference-product output | scale calibration; approved recipe; lot traceability; stock reconciliation |
-| `cp_energy_utilities` | `dosing_blending`; `conditioning`; `finishing_packaging` | electricity, fuels, heat, steam, compressed air, and process water | submeter, invoice, fuel receipt, equipment runtime | meter_id; start_reading; end_reading; unit; fuel_quantity; heating_value_basis; equipment_hours; allocation_driver; period | direct submetering preferred; otherwise documented engineering allocation tied to operating records | kWh; MJ; kg; m3 | meter interval and monthly reconciliation | full declared production period | all included equipment and shared services | subtract exports and unrelated loads; allocate shared use by the approved causal driver; normalize to process output and reference flow | meter calibration; invoices; runtime logs; conversion-factor record |
-| `cp_yield_waste` | all processes | intermediate outputs, accepted product, rework, losses, and wastes | scale ticket, production report, waste manifest, stock record | batch_id; input_mass; intermediate_output_mass; accepted_output_mass; rework_mass; waste_mass; waste_type; destination; stock_change | weigh outputs and wastes and reconcile batch, campaign, and reporting-period mass balance | kg | each batch or waste shipment with period reconciliation | full declared production period | all included lines and waste routes | keep internal rework inside the system; aggregate wastes by material and treatment route; report unexplained mass difference | scale calibration; production release; waste transfer evidence; reconciliation sign-off |
-| `cp_packaging_records` | `ingredient_receiving`; `finishing_packaging` | packaging material consumed | packaging bill of materials, unit-mass test, issue and return record | packaging_id; material; format; mass_per_unit; units_issued; units_returned; reuse_cycles; supplier_lot | weigh representative packaging units and reconcile issues, returns, and packed units | kg; item | each packaging format and production period | full declared production period | all primary, secondary, and tertiary packaging used | net units consumed multiplied by verified mass per unit, aggregated by material and normalized to net product mass | balance calibration; packaging specification; issue-return reconciliation |
-| `cp_direct_emissions` | `dosing_blending`; `conditioning`; `finishing_packaging` | particulate and combustion emissions to air | stack or workplace extraction measurement, fuel record, control-device log, engineering calculation | emission_point; pollutant; concentration; gas_flow; operating_time; fuel_use; control_efficiency; calculation_method | direct measurement where required; otherwise transparent calculation from activity and control records | kg; mg/m3; Nm3; h | regulatory or facility monitoring interval | full declared production period | all included direct emission points | calculate emitted mass for the declared period, subtracting captured material only when it is recorded as product or waste | laboratory report; instrument calibration; control-device maintenance; calculation review |
-| `cp_output_quality` | `conditioning`; `finishing_packaging` | conditioned powder and accepted reference product | certificate of analysis, release test, finished-goods record | lot_id; net_mass; cocoa_fraction; moisture_or_solids; fat_reduced_status; alkalization_status; particle_or_dispersibility_result; release_status | approved laboratory or quality-control method linked to production lot | kg; mass fraction; specification unit | each released lot | full declared production period | all reference-product lots included | include only accepted net output in the denominator; production that is not released is rework or waste | test method; laboratory QA; signed release; product specification |
+| `cp_recipe_materials` | `ingredient_receiving`; `dosing_blending` | recipe ingredients, internal rework, and materials issued | batch recipe, scale ticket, material issue, supplier lot | batch_id; product_code; ingredient_id; supplier_lot; gross_mass; tare_mass; net_mass; moisture_basis; rework_flag; timestamp | calibrated scales reconciled to approved recipe and inventory issues. sum fresh input and internal rework separately; divide by accepted net reference-product output | kg | each batch or campaign | full declared production period | all included lines and products | per 1 kg reference flow | scale calibration; approved recipe; lot traceability; stock reconciliation |
+| `cp_energy_utilities` | `dosing_blending`; `conditioning`; `finishing_packaging` | electricity, fuels, heat, steam, compressed air, and process water | submeter, invoice, fuel receipt, equipment runtime | meter_id; start_reading; end_reading; unit; fuel_quantity; heating_value_basis; equipment_hours; allocation_driver; period | direct submetering preferred; otherwise documented engineering allocation tied to operating records. subtract exports and unrelated loads; allocate shared use by the approved causal driver; normalize to process output and reference flow | kWh; MJ; kg; m3 | meter interval and monthly reconciliation | full declared production period | all included equipment and shared services | per 1 kg reference flow | meter calibration; invoices; runtime logs; conversion-factor record |
+| `cp_yield_waste` | all processes | intermediate outputs, accepted product, rework, losses, and wastes | scale ticket, production report, waste manifest, stock record | batch_id; input_mass; intermediate_output_mass; accepted_output_mass; rework_mass; waste_mass; waste_type; destination; stock_change | weigh outputs and wastes and reconcile batch, campaign, and reporting-period mass balance. keep internal rework inside the system; aggregate wastes by material and treatment route; report unexplained mass difference | kg | each batch or waste shipment with period reconciliation | full declared production period | all included lines and waste routes | per 1 kg reference flow | scale calibration; production release; waste transfer evidence; reconciliation sign-off |
+| `cp_packaging_records` | `ingredient_receiving`; `finishing_packaging` | packaging material consumed | packaging bill of materials, unit-mass test, issue and return record | packaging_id; material; format; mass_per_unit; units_issued; units_returned; reuse_cycles; supplier_lot | weigh representative packaging units and reconcile issues, returns, and packed units. net units consumed multiplied by verified mass per unit, aggregated by material and normalized to net product mass | kg; item | each packaging format and production period | full declared production period | all primary, secondary, and tertiary packaging used | per 1 kg reference flow | balance calibration; packaging specification; issue-return reconciliation |
+| `cp_direct_emissions` | `dosing_blending`; `conditioning`; `finishing_packaging` | particulate and combustion emissions to air | stack or workplace extraction measurement, fuel record, control-device log, engineering calculation | emission_point; pollutant; concentration; gas_flow; operating_time; fuel_use; control_efficiency; calculation_method | direct measurement where required; otherwise transparent calculation from activity and control records. calculate emitted mass for the declared period, subtracting captured material only when it is recorded as product or waste | kg; mg/m3; Nm3; h | regulatory or facility monitoring interval | full declared production period | all included direct emission points | per 1 kg reference flow | laboratory report; instrument calibration; control-device maintenance; calculation review |
+| `cp_output_quality` | `conditioning`; `finishing_packaging` | conditioned powder and accepted reference product | certificate of analysis, release test, finished-goods record | lot_id; net_mass; cocoa_fraction; moisture_or_solids; fat_reduced_status; alkalization_status; particle_or_dispersibility_result; release_status | approved laboratory or quality-control method linked to production lot. include only accepted net output in the denominator; production that is not released is rework or waste | kg; mass fraction; specification unit | each released lot | full declared production period | all reference-product lots included | per 1 kg reference flow | test method; laboratory QA; signed release; product specification |
 
 ### Calculation Rules
 
@@ -522,6 +546,7 @@ Include direct powder particulate released after accounting for captured powder 
 | `calc_energy_allocation` | shared energy and utility records | use direct submetered quantity; otherwise multiply shared quantity by the documented causal share for the included process, then normalize to accepted output | meter or invoice quantity; equipment hours, metered demand, mass throughput, or another approved driver; accepted output | kWh, MJ, kg, or m3 per kg reference product | `eu-pef-2021-2279` |
 | `calc_packaging_mass` | each packaging material | packaging mass = (units issued - documented returned reusable units) x verified mass per unit; divide by accepted net product mass | `cp_packaging_records`; `cp_output_quality` | kg packaging material/kg reference product | |
 | `calc_mass_reconciliation` | each process and reporting period | unexplained mass difference = total mass inputs + opening stock - product outputs - documented rework transfer - wastes - closing stock - quantified direct mass emissions; investigate rather than silently allocate the residual | recipe, stock, product, rework, waste, wastewater, and emission records | signed mass-balance reconciliation and disclosed residual | |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

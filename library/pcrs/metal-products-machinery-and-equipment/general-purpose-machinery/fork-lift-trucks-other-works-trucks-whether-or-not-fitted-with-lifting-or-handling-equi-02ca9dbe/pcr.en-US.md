@@ -31,11 +31,11 @@ This PCR covers cradle-to-gate production of new, complete fork-lift trucks, oth
 | How much | One complete truck |
 | How well | Conforming to the declared model specification, rated load or towing capacity, lift height where applicable, powertrain, tyre construction, attachments, and acceptance-test result |
 | How long or cycle | Factory-gate product; design life and warranted duty shall be disclosed for downstream use but are not normalized in this cradle-to-gate PCR |
-| reference_flow_link | Net mass of the same complete truck reported as the reference product output |
+| reference_flow_link | `ft_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one complete delivered truck |
+| Reference amount | M |
 | Reference product flow | Fork-lift trucks, other works trucks whether or not fitted with lifting or handling equipment, tractors of the type used on railway station platforms `16db3897-10b6-48ba-a91a-d4b4bc52f185` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,10 @@ This PCR covers cradle-to-gate production of new, complete fork-lift trucks, oth
 | Required qualifiers | model and configuration; industrial-truck function; rated load or towing capacity; lift height where applicable; operator or automation mode; powertrain and energy carrier; traction-battery chemistry, capacity, mass and inclusion; tyre construction; attachments; counterweight inclusion; hydraulic-fluid inclusion; initial-fuel inclusion; factory-gate geography; production period; net-mass method; acceptance-test status |
 
 Missing required qualifiers make a foreground data package incomplete.
+
+Product and gate — Net mass of the same complete truck reported as the reference product output
+
+Quantity basis — Measured net mass in kg of one complete delivered truck
 
 ## 4. Measurement and Unit Rules
 
@@ -52,6 +56,7 @@ Missing required qualifiers make a foreground data package incomplete.
 | `mu_count_to_mass` | item-count purchase records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass using lot-specific measured net mass or supplier documentation; retain the count, mass factor, lot and uncertainty. |
 | `mu_electricity` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; do not add upstream generation emissions as direct factory emissions. |
 | `mu_gas_volume` | gaseous inputs | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record meter reference temperature and pressure and convert all gaseous volumes to one disclosed reference condition. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -99,7 +104,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Net issued mass plus attributable cutting and forming losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mf_inputs`
@@ -114,7 +119,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Received cast-iron mass incorporated plus attributable rejected mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mf_inputs`
@@ -129,7 +134,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Issued wire less verified unused return, only when flux-cored welding is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mf_inputs`
@@ -144,7 +149,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Submetered electricity converted from kWh under `mu_electricity`.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mf_inputs`
@@ -159,7 +164,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Metered or cylinder-inventory oxygen only when oxy-fuel cutting is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mf_inputs`
@@ -198,7 +203,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Metered water mass used for cleaning, rinsing and bath make-up.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sf_inputs`
@@ -213,7 +218,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Active sodium-hydroxide mass charged, only when used in the declared bath recipe.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sf_inputs`
@@ -228,7 +233,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Coating issued less verified reusable return; declare formulation, solids and application route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf_inputs`
@@ -243,7 +248,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Submetered electricity converted from kWh.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sf_inputs`
@@ -258,7 +263,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Standardized metered volume only when natural-gas curing or bath heating is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf_inputs`
@@ -287,7 +292,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Measured stack mass or calculated fossil-carbon balance for on-site natural-gas combustion; exclude upstream electricity emissions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sf_emissions`
@@ -308,7 +313,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Submetered assembly electricity converted from kWh.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fa_inputs`
@@ -323,7 +328,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Net new hydraulic-fluid mass retained in the delivered truck plus attributable fill loss.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fa_inputs`
@@ -338,7 +343,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Delivered battery-pack mass, only for a configuration supplied with a lead-acid traction battery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fa_inputs`
@@ -353,7 +358,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Delivered battery-pack mass, only for a configuration supplied with a lithium-ion traction battery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fa_inputs`
@@ -368,7 +373,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Installed tyre mass, only for a configuration fitted with solid or cushion rubber tyres.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fa_inputs`
@@ -401,7 +406,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Metered charging and test-bench electricity converted from kWh, only for electrically tested configurations.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ft_inputs`
@@ -416,7 +421,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Net diesel consumed in factory acceptance testing, only for diesel configurations.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ft_inputs`
@@ -434,12 +439,14 @@ This card records one atomic exchange crossing the named foreground process boun
 
 This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol.
 
+Output measurement — Measured net mass of the accepted delivered configuration.
+
 - Selected flow: Fork-lift trucks, other works trucks whether or not fitted with lifting or handling equipment, tractors of the type used on railway station platforms `16db3897-10b6-48ba-a91a-d4b4bc52f185`
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net mass of the accepted delivered configuration.
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: One complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -458,7 +465,7 @@ This card records one atomic exchange crossing the named foreground process boun
 - Amount rule: Measured exhaust mass or calculated fossil-carbon balance for diesel consumed during factory testing.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per complete accepted truck
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ft_emissions`
@@ -479,13 +486,14 @@ This card records one atomic exchange crossing the named foreground process boun
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mf_inputs` | `metal_fabrication` | material and energy inputs | ERP issue/return, invoices, scales, gas and electricity meters | item id; lot; issued and returned quantity; net mass; kWh; gas volume; meter conditions; accepted units | Reconcile lot and submeter records to released fabricated assemblies | kg; kWh; m3 | each lot and monthly | representative 12 consecutive months | all controlled fabrication lines | Sum net consumption and divide by accepted configuration-equivalent trucks | calibrated scale/meter records; ERP reconciliation; scrap balance |
-| `cp_sf_inputs` | `surface_finishing` | water, chemical, coating and energy inputs | meters, bath make-up logs, coating issue/return and invoices | water volume; density; chemical concentration; solution mass; coating issue/return; kWh; gas volume; accepted units | Reconcile meters and recipe logs to finished bodies | kg; kWh; m3 | each batch and monthly | representative 12 consecutive months | all preparation and coating lines | Sum attributable inputs and divide by accepted trucks | meter calibration; recipe and inventory reconciliation |
-| `cp_sf_emissions` | `surface_finishing` | direct combustion emissions | stack measurements or fuel carbon-balance records | fuel volume; carbon content; oxidation factor; measured CO2; accepted units | Use verified stack data or documented carbon balance | kg | each test or monthly calculation | same period as inputs | all on-site finishing combustion | Sum direct fossil CO2 and divide by accepted trucks | analyzer calibration or signed calculation workbook |
-| `cp_fa_inputs` | `final_assembly` | assembly inputs | BOM, supplier declarations, issue/return, fill and electricity meters | component identity; count; net mass; chemistry; capacity; fluid mass; kWh; accepted units | Reconcile as-built serial-number BOM and meters | kg; kWh | each truck and monthly | representative 12 consecutive months | all assembly lines | Sum configuration-specific inputs and divide by accepted trucks | as-built BOM; supplier specification; calibrated fill and energy meters |
-| `cp_ft_inputs` | `factory_testing` | test energy inputs | test logs, chargers, fuel issue/return and meters | serial number; test cycle; kWh; fuel mass; rework; pass/fail | Link each test and retest to the truck serial number | kg; kWh | each test | same period as production | all test stations | Include all attributable tests and retests per accepted truck | signed acceptance log; calibrated meter; fuel reconciliation |
-| `cp_ft_emissions` | `factory_testing` | direct diesel-test emissions | exhaust measurements or fuel carbon-balance records | fuel mass; carbon content; oxidation factor; measured CO2; serial number | Use verified exhaust data or documented carbon balance | kg | each representative test or monthly | same period as testing | all combustion tests | Sum attributable fossil CO2 per accepted truck | analyzer calibration or signed calculation workbook |
+| `cp_mf_inputs` | `metal_fabrication` | material and energy inputs | ERP issue/return, invoices, scales, gas and electricity meters | item id; lot; issued and returned quantity; net mass; kWh; gas volume; meter conditions; accepted units | Reconcile lot and submeter records to released fabricated assemblies. Sum net consumption and divide by accepted configuration-equivalent trucks | kg; kWh; m3 | each lot and monthly | representative 12 consecutive months | all controlled fabrication lines | per reference flow | calibrated scale/meter records; ERP reconciliation; scrap balance |
+| `cp_sf_inputs` | `surface_finishing` | water, chemical, coating and energy inputs | meters, bath make-up logs, coating issue/return and invoices | water volume; density; chemical concentration; solution mass; coating issue/return; kWh; gas volume; accepted units | Reconcile meters and recipe logs to finished bodies. Sum attributable inputs and divide by accepted trucks | kg; kWh; m3 | each batch and monthly | representative 12 consecutive months | all preparation and coating lines | per reference flow | meter calibration; recipe and inventory reconciliation |
+| `cp_sf_emissions` | `surface_finishing` | direct combustion emissions | stack measurements or fuel carbon-balance records | fuel volume; carbon content; oxidation factor; measured CO2; accepted units | Use verified stack data or documented carbon balance. Sum direct fossil CO2 and divide by accepted trucks | kg | each test or monthly calculation | same period as inputs | all on-site finishing combustion | per reference flow | analyzer calibration or signed calculation workbook |
+| `cp_fa_inputs` | `final_assembly` | assembly inputs | BOM, supplier declarations, issue/return, fill and electricity meters | component identity; count; net mass; chemistry; capacity; fluid mass; kWh; accepted units | Reconcile as-built serial-number BOM and meters. Sum configuration-specific inputs and divide by accepted trucks | kg; kWh | each truck and monthly | representative 12 consecutive months | all assembly lines | per reference flow | as-built BOM; supplier specification; calibrated fill and energy meters |
+| `cp_ft_inputs` | `factory_testing` | test energy inputs | test logs, chargers, fuel issue/return and meters | serial number; test cycle; kWh; fuel mass; rework; pass/fail | Link each test and retest to the truck serial number. Include all attributable tests and retests per accepted truck | kg; kWh | each test | same period as production | all test stations | per reference flow | signed acceptance log; calibrated meter; fuel reconciliation |
+| `cp_ft_emissions` | `factory_testing` | direct diesel-test emissions | exhaust measurements or fuel carbon-balance records | fuel mass; carbon content; oxidation factor; measured CO2; serial number | Use verified exhaust data or documented carbon balance. Sum attributable fossil CO2 per accepted truck | kg | each representative test or monthly | same period as testing | all combustion tests | per reference flow | analyzer calibration or signed calculation workbook |
 | `cp_product_output` | `factory_testing` | reference product | final scale and release record | serial number; model; configuration; net mass; included battery, fluids, attachments and fuel; pass status | Weigh after final acceptance under `mu_reference_mass` | kg | each truck | same period as inputs | all release points | Report model-specific mean only when individual records are unavailable; retain distribution | scale calibration; signed release and configuration record |
+| `cp_accepted_unit_mass` | `factory_testing` | accepted net reference mass | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | weighing evidence matched to acceptance and configuration |
 
 ### Calculation Rules
 
@@ -495,6 +503,7 @@ This card records one atomic exchange crossing the named foreground process boun
 | `calc_water_mass` | `sf_process_water` | water mass = metered volume × measured or documented density at recorded conditions | volume; density; temperature | kg process water |  |
 | `calc_active_naoh` | `sf_sodium_hydroxide` | active NaOH mass = solution mass × measured concentration | solution mass; concentration | kg NaOH |  |
 | `calc_direct_co2` | `sf_co2_fossil`; `ft_co2_fossil` | Prefer measured CO2; otherwise apply the documented fuel carbon content and oxidation balance without adding upstream emissions | fuel quantity; carbon content; oxidation factor | kg fossil CO2 |  |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

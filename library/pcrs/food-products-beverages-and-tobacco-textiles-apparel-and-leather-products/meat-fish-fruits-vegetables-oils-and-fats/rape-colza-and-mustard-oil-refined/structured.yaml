@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net refined oil"
   how_well: "The declared oil identity, grade, refining route, and market specification are met; food-grade oil is linked to the applicable named-oil and food-safety specification"
   how_long_or_cycle: "One production batch or a representative production campaign whose dates and averaging period are declared"
-  reference_flow_link: "The reference output of the refining_train process"
+  reference_flow_link: "refined_named_oil"
 system_boundary:
   rules:
     - rule_id: boundary_refinery_gate
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "A traceable crude-oil dataset including cultivation and oil extraction as applicable, with its reference flow, geography, technology, allocation, and data quality disclosed"
   disclosure: "Declare crude-oil origin and pretreatment, refining route, included and bypassed unit operations, site integration with crushing, utility system, co-product destinations, wastewater treatment, packaging exclusion, production period, and any departures from the default refinery-gate boundary"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Rape, colza and mustard oil, refined"
     uuid: "e30cf6ff-7dfb-4972-affc-6cab3ae17283"
@@ -116,7 +116,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -136,14 +136,14 @@ process_inventory:
           name: "Site-specific process-water product flow; UUID to be selected for water source and treatment state"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Collect fresh and reused water separately for degumming, neutralisation washing, steam makeup, cleaning, and cooling. The range is an annual installation-level screen and shall not replace metered foreground data."
+          description: "Collect fresh and reused water separately for degumming, neutralisation washing, steam makeup, cleaning, and cooling. The range is an annual installation-level screen and shall not replace metered foreground data. Source basis — per 1 tonne net refined oil output."
           amount:
             expression: "Metered net water withdrawal allocated to the refining train, excluding recirculated volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 tonne net refined oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -164,14 +164,14 @@ process_inventory:
           name: "Site-specific sodium hydroxide or other alkali product flow; UUID to be selected for concentration and market state"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include sodium hydroxide or the actual alkali only when chemical neutralisation occurs; preserve concentration and convert the inventory to both solution mass and active-alkali mass."
+          description: "Include sodium hydroxide or the actual alkali only when chemical neutralisation occurs; preserve concentration and convert the inventory to both solution mass and active-alkali mass. Source basis — per 1 tonne oil processed through chemical neutralisation."
           amount:
             expression: "Measured solution consumption and calculated active-alkali mass from batch dosing records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 tonne oil processed through chemical neutralisation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_dosing
@@ -192,14 +192,14 @@ process_inventory:
           name: "Site-specific phosphoric-acid or citric-acid product flow; UUID to be selected for acid identity and concentration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include phosphoric acid or citric acid when used for acid degumming or pretreatment. Preserve acid identity and concentration; do not sum different acids without a separate calculation field."
+          description: "Include phosphoric acid or citric acid when used for acid degumming or pretreatment. Preserve acid identity and concentration; do not sum different acids without a separate calculation field. Source basis — per 1 tonne oil treated with the declared acid."
           amount:
             expression: "Measured acid solution consumption and calculated active-acid mass from dosing records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 tonne oil treated with the declared acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_dosing
@@ -220,14 +220,14 @@ process_inventory:
           name: "Site-specific bleaching-earth product flow; UUID to be selected for activated or non-activated grade"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record bleaching earth, activated carbon, and filter aid separately. This row covers the bleaching earth mass; additional media remain distinct product flows in the foreground record."
+          description: "Record bleaching earth, activated carbon, and filter aid separately. This row covers the bleaching earth mass; additional media remain distinct product flows in the foreground record. Source basis — per 1 tonne oil entering bleaching."
           amount:
             expression: "Measured bleaching-earth input from batch recipes or silo mass balance"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 tonne oil entering bleaching"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_dosing
@@ -248,14 +248,14 @@ process_inventory:
           name: "Site-specific electricity, steam, heat, and fuel product flows; UUIDs to be selected separately for each carrier"
           flow_type: "product"
           property_unit: "Carrier-native energy property / kWh or MJ"
-          description: "Collect electricity, steam, direct fuel, and purchased heat as separate carrier rows before calculating total final energy. The screening interval is a yearly stand-alone-refinery total and is not a default amount for an individual batch."
+          description: "Collect electricity, steam, direct fuel, and purchased heat as separate carrier rows before calculating total final energy. The screening interval is a yearly stand-alone-refinery total and is not a default amount for an individual batch. Source basis — per 1 tonne net refined oil output."
           amount:
             expression: "Metered or invoice-reconciled final energy assigned to refining, separated by carrier and converted with documented factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 tonne net refined oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_records
@@ -279,14 +279,14 @@ process_inventory:
           name: "Site-specific freshwater or other environmental water-compartment flow; UUID to be selected for source compartment"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Record only water taken directly from the environment as an elementary input. Purchased municipal or industrial water remains the product-flow input refinery_water."
+          description: "Record only water taken directly from the environment as an elementary input. Purchased municipal or industrial water remains the product-flow input refinery_water. Source basis — per 1 tonne net refined oil output."
           amount:
             expression: "Metered direct abstraction assigned to the refining train"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 tonne net refined oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -301,13 +301,13 @@ process_inventory:
           flow_ref:
             uuid: "e30cf6ff-7dfb-4972-affc-6cab3ae17283"
           property_unit: "Mass / kg"
-          description: "This is the quantitative reference output. It shall meet the declared oil identity, grade, and product specification and shall be measured after refining losses and before excluded retail packaging."
+          description: "This is the quantitative reference output. It shall meet the declared oil identity, grade, and product specification and shall be measured after refining losses and before excluded retail packaging. Output measurement — exactly 1 kg net refined oil as the normalized reference output."
           amount:
-            expression: "exactly 1 kg net refined oil as the normalized reference output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -334,7 +334,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -362,7 +362,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -383,14 +383,14 @@ process_inventory:
           name: "Site-specific wastewater flow; UUID to be selected for wastewater identity and treatment destination"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record process wastewater sent to on-site or off-site treatment separately from uncontaminated cooling-water discharge. Include flow, receiving treatment, and measured pollutant loads where applicable."
+          description: "Record process wastewater sent to on-site or off-site treatment separately from uncontaminated cooling-water discharge. Include flow, receiving treatment, and measured pollutant loads where applicable. Source basis — per 1 tonne net refined oil output."
           amount:
             expression: "Metered wastewater discharge assigned to the refining train, separated by stream and treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 tonne net refined oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -411,14 +411,14 @@ process_inventory:
           name: "Site-specific elementary flows to the actual air or water compartments; UUIDs to be selected for each measured substance and compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Quantify site emissions caused by the refining train, including combustion emissions and any residual volatile organic compounds from deodorisation or vacuum systems. Do not duplicate emissions already contained in purchased energy or off-site treatment datasets."
+          description: "Quantify site emissions caused by the refining train, including combustion emissions and any residual volatile organic compounds from deodorisation or vacuum systems. Do not duplicate emissions already contained in purchased energy or off-site treatment datasets. Source basis — per 1 tonne net refined oil output."
           amount:
             expression: "Measured emissions or calculations from measured activity data and a cited method factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 tonne net refined oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -454,84 +454,84 @@ dataset_production:
       flow_role: "Crude-oil input and internal oil transfers"
       record_type: "Weighbridge, calibrated tank gauge, batch sheet, and inventory reconciliation"
       raw_fields: "material identity; supplier; batch; opening stock; receipts; transfers; closing stock; net mass; temperature; moisture or volatile convention"
-      collection_method: "Reconcile calibrated mass or volume-and-density records to each batch and monthly inventory"
+      collection_method: "Reconcile calibrated mass or volume-and-density records to each batch and monthly inventory. Sum net input by oil identity and assign only to conforming output batches; document stock changes and rework"
       unit: "kg"
       frequency: "Each receipt and batch; monthly reconciliation"
       temporal_coverage: "At least 12 representative consecutive months or a declared complete campaign"
       site_scope: "All units supplying the reported refinery output"
-      aggregation_rule: "Sum net input by oil identity and assign only to conforming output batches; document stock changes and rework"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration certificates; tank tables; weigh tickets; signed reconciliation; specification or certificate of analysis"
     - protocol_id: cp_water_records
       process_id: "refining_train"
       flow_role: "Fresh water, reused water, cooling water, and direct abstraction"
       record_type: "Meter and water-balance record"
       raw_fields: "source; meter id; opening and closing reading; withdrawal; recirculation; discharge; purpose; batch or period"
-      collection_method: "Read source and sub-meters; reconcile fresh intake, reuse, evaporation, product carryover, and discharge"
+      collection_method: "Read source and sub-meters; reconcile fresh intake, reuse, evaporation, product carryover, and discharge. Net fresh water equals withdrawal minus exported or returned uncontaminated water; recirculated volume is disclosed separately"
       unit: "m3"
       frequency: "Daily or batch readings; monthly reconciliation"
       temporal_coverage: "Same period as product output"
       site_scope: "Whole refinery with sub-meter allocation to refining"
-      aggregation_rule: "Net fresh water equals withdrawal minus exported or returned uncontaminated water; recirculated volume is disclosed separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; utility invoice; water-balance sign-off"
     - protocol_id: cp_chemical_dosing
       process_id: "refining_train"
       flow_role: "Alkali, acid, bleaching earth, activated carbon, and filter aid"
       record_type: "Recipe, dosing meter, purchase, and stock record"
       raw_fields: "chemical identity; concentration; lot; gross solution mass; active fraction; batch; opening and closing stock"
-      collection_method: "Reconcile automated dosing or weighed batch additions with purchase and inventory records"
+      collection_method: "Reconcile automated dosing or weighed batch additions with purchase and inventory records. Calculate active reagent as solution mass multiplied by certified active fraction; retain each chemical separately"
       unit: "kg"
       frequency: "Each batch; monthly reconciliation"
       temporal_coverage: "Same period as product output"
       site_scope: "All refining lines in scope"
-      aggregation_rule: "Calculate active reagent as solution mass multiplied by certified active fraction; retain each chemical separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Dosing calibration; supplier certificate; batch recipe; stock reconciliation"
     - protocol_id: cp_energy_records
       process_id: "refining_train"
       flow_role: "Electricity, steam, purchased heat, and fuels"
       record_type: "Meter, invoice, boiler log, and energy-balance record"
       raw_fields: "carrier; meter id; quantity; unit; heating value; steam condition; generation efficiency; allocation key; period"
-      collection_method: "Read sub-meters where available and reconcile with invoices or fuel stocks"
+      collection_method: "Read sub-meters where available and reconcile with invoices or fuel stocks. Preserve carriers; convert to final energy with documented factors; assign shared utility use by metered demand before any allocation"
       unit: "kWh or MJ"
       frequency: "Continuous or daily; monthly reconciliation"
       temporal_coverage: "At least 12 representative consecutive months or a complete campaign"
       site_scope: "Refining train and declared shared utilities"
-      aggregation_rule: "Preserve carriers; convert to final energy with documented factors; assign shared utility use by metered demand before any allocation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoices; boiler logs; documented conversion factors; energy-balance review"
     - protocol_id: cp_output_and_residue_mass
       process_id: "refining_train"
       flow_role: "Refined oil, co-products, and solid or liquid residues"
       record_type: "Tank, scale, dispatch, sales, and waste-transfer record"
       raw_fields: "output identity; product or waste status; batch; net mass; moisture; oil content where relevant; destination; revenue or disposal route"
-      collection_method: "Reconcile production tanks, packaged bulk dispatch, co-product sales, and waste transfers"
+      collection_method: "Reconcile production tanks, packaged bulk dispatch, co-product sales, and waste transfers. Sum by identity and destination; keep marketable co-products separate from wastes and internal recycle"
       unit: "kg"
       frequency: "Each batch or dispatch; monthly reconciliation"
       temporal_coverage: "Same period as input and utility records"
       site_scope: "All output and residue handling areas in scope"
-      aggregation_rule: "Sum by identity and destination; keep marketable co-products separate from wastes and internal recycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales or tank tables; dispatch documents; sales records; waste transfer notes; laboratory oil-content result"
     - protocol_id: cp_wastewater_records
       process_id: "refining_train"
       flow_role: "Process wastewater and pollutant load"
       record_type: "Flow meter, composite sample, and treatment record"
       raw_fields: "stream; flow; COD; BOD; total suspended solids; total nitrogen; total phosphorus; oils and grease; pH; treatment destination"
-      collection_method: "Meter discharge and sample under the applicable permit or site monitoring plan"
+      collection_method: "Meter discharge and sample under the applicable permit or site monitoring plan. Calculate pollutant load as concentration multiplied by compatible measured flow; separate uncontaminated cooling water"
       unit: "m3 and kg pollutant"
       frequency: "Flow continuous or daily; laboratory frequency justified by variability"
       temporal_coverage: "Same period as product output and representative operating conditions"
       site_scope: "All refinery wastewater outlets in scope"
-      aggregation_rule: "Calculate pollutant load as concentration multiplied by compatible measured flow; separate uncontaminated cooling water"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; accredited laboratory report; chain of custody; treatment operator record"
     - protocol_id: cp_direct_emissions
       process_id: "refining_train"
       flow_role: "Direct air and water emissions"
       record_type: "Stack test, continuous monitor, leak record, and method calculation"
       raw_fields: "substance; compartment; concentration; flow; operating hours; fuel activity; factor; abatement status"
-      collection_method: "Use measured emission and gas-flow data where available; otherwise calculate from collected activity and cited factor"
+      collection_method: "Use measured emission and gas-flow data where available; otherwise calculate from collected activity and cited factor. Integrate measured rate over operating time or multiply measured activity by the cited factor; prevent double counting with energy datasets"
       unit: "kg"
       frequency: "Permit frequency and after material process change"
       temporal_coverage: "Same period as product output or a justified representative test"
       site_scope: "All direct emission points serving the refining train"
-      aggregation_rule: "Integrate measured rate over operating time or multiply measured activity by the cited factor; prevent double counting with energy datasets"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Accredited test report; monitor QA; activity record; factor reference; uncertainty statement"
   calculation_rules:
     - id: calc_normalize_reference
@@ -583,6 +583,15 @@ dataset_production:
       source_ids:
         - eu-pef-2021
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and crude-oil input"
@@ -680,19 +689,19 @@ data_sources:
     used_for: "Reference normalization, oil-phase closure, and physical mass allocation calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ce3c14793c5e40a062bec3a175216cfe8786ab628a823c4571694f6eb5eb865a"
+  source_sha256: "sha256:d6e7b22b051001603a05da7a0acf8f61546a36bac09296afc95656dadc5d4877"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5591"
+    - unit_id: "normative_5628"
       family: "system_boundary"
       span:
         start:
-          offset: 5591
-          line: 59
+          offset: 5628
+          line: 61
           column: 1
         end:
-          offset: 8338
-          line: 79
+          offset: 8375
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Named crude rape, colza, canola, or mustard fixed oil received at the refinery gate with mass, pretreatment state, quality, supplier geography, and upstream dataset reference declared |\n| starting_condition_role | Upstream product input to the stand-alone foreground refining train |\n| product_classification_scope | Refined fixed oils within CPC 3.0 subclass 21642; the canonical PCR meaning is not owned by CPC |\n| recursive_input_rule | Any refined named oil used as rework or blending input is recorded as a product input linked to a compatible upstream dataset; its production is not recursively reconstructed inside the same refining-train record |\n| upstream_dataset_requirement | A traceable crude-oil dataset including cultivation and oil extraction as applicable, with its reference flow, geography, technology, allocation, and data quality disclosed |\n| disclosure | Declare crude-oil origin and pretreatment, refining route, included and bypassed unit operations, site integration with crushing, utility system, co-product destinations, wastewater treatment, packaging exclusion, production period, and any departures from the default refinery-gate boundary |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_refinery_gate` | Foreground product system | Include receipt and storage losses, degumming or pretreatment, route-conditional neutralisation, bleaching, deodorisation, internal recirculation, utility use, direct emissions, residue handling, wastewater sent to treatment, and the bulk refined-oil output up to the refinery gate. | `eu-fdm-bref-2019` |\n| `boundary_route_declaration` | Chemical and physical refining | Declare the actual route. Chemical refining includes degumming or neutralisation, bleaching, and deodorisation; physical refining includes adequate degumming or pretreatment, bleaching, and distillative deacidification or deodorisation. Do not insert a route-conditional operation that did not occur. | `eu-fdm-bref-2019` |\n| `boundary_upstream_crude_oil` | Crude-oil input | Keep cultivation, crushing, pressing, and solvent extraction in the linked upstream crude-oil dataset unless an integrated-site study explicitly expands the boundary and reports the additional processes separately. | `eu-fdm-bref-2019` |\n| `boundary_material_completeness` | Listed material and emission flows | Collect all material flows listed by this PCR. Any omission shall be identified, quantified where possible, justified for environmental insignificance, and included in the quality disclosure; no omitted flow may be hidden by a generic cut-off statement. | `eu-pef-2021` |\n\n"
       headings:
@@ -711,12 +720,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5591
-              line: 59
+              offset: 5628
+              line: 61
               column: 1
             end:
-              offset: 5612
-              line: 59
+              offset: 5649
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -731,16 +740,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24025"
+    - unit_id: "normative_24401"
       family: "allocation"
       span:
         start:
-          offset: 24025
-          line: 374
+          offset: 24401
+          line: 394
           column: 1
         end:
-          offset: 25544
-          line: 383
+          offset: 25920
+          line: 403
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Refining train and shared utilities | First subdivide stage-level measurements and directly assign material and utility records to the refining train. Use system expansion only when the added function and substituted product can be represented consistently. | `eu-pef-2021` |\n| `allocation_output_status` | Gums, lecithin, soapstock, acid oil, deodoriser distillate, spent earth, and residues | Treat an output as a co-product only when it has a documented beneficial use or market and leaves the boundary as a product. Otherwise classify it as waste and include its treatment; do not change classification solely to obtain an allocation credit. | `eu-fdm-bref-2019` |\n| `allocation_physical_residual` | Unsubdivided burdens with multiple marketable oil-derived outputs | If subdivision and justified system expansion are not feasible, allocate the remaining shared burdens by measured dry or net mass among the refined oil and marketable oil-derived co-products. Exclude wastewater, recirculated water, and wastes from the denominator. | `eu-pef-2021`; `mass-balance-identity` |\n| `allocation_disclosure` | Published foreground package | Report output masses, allocation fractions, co-product status and destination, price period if an economic sensitivity is used, excluded waste-treatment burdens, and the change in results under a no-credit sensitivity. | `eu-pef-2021` |\n\n"
       headings:
@@ -759,12 +768,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24025
-              line: 374
+              offset: 24401
+              line: 394
               column: 1
             end:
-              offset: 24065
-              line: 374
+              offset: 24441
+              line: 394
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -779,16 +788,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34701"
+    - unit_id: "normative_35791"
       family: "validation"
       span:
         start:
-          offset: 34701
-          line: 418
+          offset: 35791
+          line: 439
           column: 1
         end:
-          offset: 37114
-          line: 430
+          offset: 38204
+          line: 451
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | The reference output UUID shall be `e30cf6ff-7dfb-4972-affc-6cab3ae17283`, its quantitative flow property shall be Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, and the normalized amount shall be exactly 1 kg. | |\n| `validation_product_scope` | Product identity | Reject a package that does not declare named oil source, grade, refining route, crude-oil pretreatment, geography, period, and bulk delivery state, or that represents a crude, hydrogenated, interesterified, volatile, blended, or biodiesel product outside this scope. | `codex-cxs-210-1999`; `unsd-cpc-v3-2025` |\n| `validation_route_inventory` | Process completeness | Chemical refining shall include collected records for degumming or neutralisation, bleaching, and deodorisation. Physical refining shall include collected records for adequate pretreatment or degumming, bleaching, and distillative deacidification or deodorisation. Bypassed steps require explicit justification. | `eu-fdm-bref-2019` |\n| `validation_mass_closure` | Oil-phase mass balance | Investigate oil-phase closure outside 95-105 percent; do not force closure by changing the fixed reference output or hiding unmeasured residues. The interval is a provisional QA tolerance, not a permitted process loss. | `mass-balance-identity` |\n| `validation_bat_screens` | Annual stand-alone refinery totals | Flag, but do not automatically reject, final energy outside 0.1-0.45 MWh/t oil or net water consumption outside 0.15-0.9 m3/t oil. Confirm installation type, boundary, route, and operating context before concluding that data are erroneous. | `eu-fdm-bat-2019` |\n| `validation_coproduct_allocation` | Co-products and wastes | Allocation fractions shall sum to 1 within rounding; every included co-product shall have measured mass and documented beneficial destination, while every excluded residue shall be linked to waste treatment without an allocation credit. | `eu-pef-2021`; `eu-fdm-bref-2019` |\n| `validation_no_double_count` | Upstream and downstream datasets | Do not duplicate seed cultivation, crushing or extraction burdens contained in the crude-oil dataset, direct emissions already represented in purchased-energy datasets, or wastewater treatment both on site and in an off-site treatment dataset. | `eu-pef-2021` |\n\n"
       headings:
@@ -807,12 +816,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34701
-              line: 418
+              offset: 35791
+              line: 439
               column: 1
             end:
-              offset: 34723
-              line: 418
+              offset: 35813
+              line: 439
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -831,246 +840,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_refinery_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5591"
+      unit_id: "normative_5628"
       source_span:
         start:
-          offset: 6948
-          line: 74
+          offset: 6985
+          line: 76
           column: 1
         end:
-          offset: 7310
-          line: 74
+          offset: 7347
+          line: 76
           column: 363
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_declaration"
       identity_kind: "explicit"
-      unit_id: "normative_5591"
+      unit_id: "normative_5628"
       source_span:
         start:
-          offset: 7311
-          line: 75
+          offset: 7348
+          line: 77
           column: 1
         end:
-          offset: 7700
-          line: 75
+          offset: 7737
+          line: 77
           column: 390
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_crude_oil"
       identity_kind: "explicit"
-      unit_id: "normative_5591"
+      unit_id: "normative_5628"
       source_span:
         start:
-          offset: 7701
-          line: 76
+          offset: 7738
+          line: 78
           column: 1
         end:
-          offset: 7990
-          line: 76
+          offset: 8027
+          line: 78
           column: 290
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_material_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5591"
+      unit_id: "normative_5628"
       source_span:
         start:
-          offset: 7991
-          line: 77
+          offset: 8028
+          line: 79
           column: 1
         end:
-          offset: 8336
-          line: 77
+          offset: 8373
+          line: 79
           column: 346
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_24025"
+      unit_id: "normative_24401"
       source_span:
         start:
-          offset: 24138
-          line: 378
+          offset: 24514
+          line: 398
           column: 1
         end:
-          offset: 24442
-          line: 378
+          offset: 24818
+          line: 398
           column: 305
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_output_status"
       identity_kind: "explicit"
-      unit_id: "normative_24025"
+      unit_id: "normative_24401"
       source_span:
         start:
-          offset: 24443
-          line: 379
+          offset: 24819
+          line: 399
           column: 1
         end:
-          offset: 24835
-          line: 379
+          offset: 25211
+          line: 399
           column: 393
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_residual"
       identity_kind: "explicit"
-      unit_id: "normative_24025"
+      unit_id: "normative_24401"
       source_span:
         start:
-          offset: 24836
-          line: 380
+          offset: 25212
+          line: 400
           column: 1
         end:
-          offset: 25246
-          line: 380
+          offset: 25622
+          line: 400
           column: 411
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_24025"
+      unit_id: "normative_24401"
       source_span:
         start:
-          offset: 25247
-          line: 381
+          offset: 25623
+          line: 401
           column: 1
         end:
-          offset: 25542
-          line: 381
+          offset: 25918
+          line: 401
           column: 296
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 34796
-          line: 422
+          offset: 35886
+          line: 443
           column: 1
         end:
-          offset: 35061
-          line: 422
+          offset: 36151
+          line: 443
           column: 266
     - pointer: "/validation_rules/1"
       rule_id: "validation_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 35062
-          line: 423
+          offset: 36152
+          line: 444
           column: 1
         end:
-          offset: 35423
-          line: 423
+          offset: 36513
+          line: 444
           column: 362
     - pointer: "/validation_rules/2"
       rule_id: "validation_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 35424
-          line: 424
+          offset: 36514
+          line: 445
           column: 1
         end:
-          offset: 35814
-          line: 424
+          offset: 36904
+          line: 445
           column: 391
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_closure"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 35815
-          line: 425
+          offset: 36905
+          line: 446
           column: 1
         end:
-          offset: 36116
-          line: 425
+          offset: 37206
+          line: 446
           column: 302
     - pointer: "/validation_rules/4"
       rule_id: "validation_bat_screens"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 36117
-          line: 426
+          offset: 37207
+          line: 447
           column: 1
         end:
-          offset: 36444
-          line: 426
+          offset: 37534
+          line: 447
           column: 328
     - pointer: "/validation_rules/5"
       rule_id: "validation_coproduct_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 36445
-          line: 427
+          offset: 37535
+          line: 448
           column: 1
         end:
-          offset: 36782
-          line: 427
+          offset: 37872
+          line: 448
           column: 338
     - pointer: "/validation_rules/6"
       rule_id: "validation_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 36783
-          line: 428
+          offset: 37873
+          line: 449
           column: 1
         end:
-          offset: 37112
-          line: 428
+          offset: 38202
+          line: 449
           column: 330
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5591"
+      unit_id: "normative_5628"
       source_span:
         start:
-          offset: 5591
-          line: 59
+          offset: 5628
+          line: 61
           column: 1
         end:
-          offset: 5612
-          line: 59
+          offset: 5649
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5591"
+      unit_id: "normative_5628"
       source_span:
         start:
-          offset: 5640
-          line: 63
+          offset: 5677
+          line: 65
           column: 1
         end:
-          offset: 6875
-          line: 70
+          offset: 6912
+          line: 72
           column: 309
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24025"
+      unit_id: "normative_24401"
       source_span:
         start:
-          offset: 24025
-          line: 374
+          offset: 24401
+          line: 394
           column: 1
         end:
-          offset: 24065
-          line: 374
+          offset: 24441
+          line: 394
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34701"
+      unit_id: "normative_35791"
       source_span:
         start:
-          offset: 34701
-          line: 418
+          offset: 35791
+          line: 439
           column: 1
         end:
-          offset: 34723
-          line: 418
+          offset: 35813
+          line: 439
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1079,5 +1088,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ce3c14793c5e40a062bec3a175216cfe8786ab628a823c4571694f6eb5eb865a"
-  generated_content_sha256: "sha256:f54cb41ed8e2a8a1bc657a567e4b505fc0d67440252c977d9d44b2cdf5f93fa3"
+    sha256: "sha256:d6e7b22b051001603a05da7a0acf8f61546a36bac09296afc95656dadc5d4877"
+  generated_content_sha256: "sha256:4a090dc8d2c4260a878c614dc1627fa676af31875fdef2312a74073d274d13a0"

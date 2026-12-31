@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 0.1 m3（1 hl） |
 | How well | 符合销售条件；声明啤酒类型、酒精体积分数及包装或散装发运形式 |
 | How long or cycle | 最低保质期至少一个月；连续 12 个月生产报告期 |
-| reference_flow_link | Beer `6da29594-9e39-48eb-82d1-c7a4484d3740` |
+| reference_flow_link | `beer_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 0.1 m3 |
+| 参考数量 | 0.1 |
 | 参考产品流 | 啤酒 `6da29594-9e39-48eb-82d1-c7a4484d3740` |
 | 参考流属性 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` |
 | 参考单位组 | Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 啤酒类型；酒精体积分数；包装或散装形式；包装材料及可重复使用性；啤酒厂场址；报告期；最低保质期 |
 
 构建前景数据包时，所有必需限定信息须在元数据或等效产品与过程字段中声明。天工 Beer 流处于有效状态（`state_code=100`）并具有精确 CPC 24310 分类。下游饮用啤酒画像采用 Beer PEFCR 默认 2% 损耗时，每 0.1 m3 饮用量对应 0.102 m3 销售量。仅在产品无法保持性质一个月时采用 7%，或以代表性证据替换默认值。下游缩放不改变厂门口参考流。
+
+产品及交付条件　Beer `6da29594-9e39-48eb-82d1-c7a4484d3740`
 
 ## 4. 计量与单位规则
 
@@ -100,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以一致的干基或收到状态记录每种配料，并核对采购、库存和配方使用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -124,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按采购基准分别记录每种啤酒花产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -139,7 +141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量工艺用水，本行不含清洗水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
@@ -163,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据分表或设备负荷与运行时间计算，并使用有记录的因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_meters`
@@ -185,13 +187,15 @@ sync_with: pcr.en-US.md
 
 冷却加酒花麦汁跨入发酵，其数量由转移体积及密度或浸出物记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：冷却加酒花麦汁
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：在测量温度记录，并核对蒸发、热凝固物和管线损耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wort_batch_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -200,13 +204,15 @@ sync_with: pcr.en-US.md
 
 啤酒糟离开麦汁分离进入利用或处理，其数量由称量、含水率和发运记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：湿啤酒糟
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：记录湿质量、含水率、去向和库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_coproduct_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -229,12 +235,14 @@ sync_with: pcr.en-US.md
 
 该中间体从麦汁制备跨入本过程，其数量由配对的批次转移记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：来自 `wort_production` 的冷却加酒花麦汁
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：扣除明确的转移损耗后，与配对的 `cooled_wort` 输出相等。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：N 输入（`n_input`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -249,7 +257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录鲜质量并区分新、扩培、回用和剩余酵母。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -264,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据分表或设备负荷、罐占用时间和运行时间计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_meters`
@@ -286,13 +294,15 @@ sync_with: pcr.en-US.md
 
 成品啤酒跨入灌装或散装准备，其数量由扣除过滤与转移损耗后的罐体转移体积确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：灌装前成品啤酒
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：在声明的测量温度记录，并核对罐体和过滤损耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -301,13 +311,15 @@ sync_with: pcr.en-US.md
 
 剩余酵母离开发酵进入回用、销售或处理，其数量由罐体和发运记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：剩余酵母
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：记录湿质量、干物质、内部回用和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_coproduct_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -318,13 +330,15 @@ sync_with: pcr.en-US.md
 
 生物源二氧化碳在未回收时跨入空气，其产生和排放量由浸出物转化及回收记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：排入空气的生物源二氧化碳
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分别报告产生、回收、内部回用、出售和排放量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fermentation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -347,12 +361,14 @@ sync_with: pcr.en-US.md
 
 成品啤酒从后处理跨入灌装，其数量由配对的罐体转移记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：来自 `fermentation_and_finishing` 的成品啤酒
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：扣除明确转移损耗后，与配对的 `finished_beer_before_filling` 输出相等。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：N 输入（`n_input`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -367,7 +383,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别记录每种材料与形式、工艺损耗和可重复使用容器周转次数。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -390,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电力、热、水、化学品和制冷剂按原生单位记录；仅在能源求和时换算，并另行记录泄漏。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_meters`
@@ -412,12 +428,14 @@ sync_with: pcr.en-US.md
 
 完成发运准备的产品作为定量参考输出跨越啤酒厂门口，其数量由合格体积固定。
 
+产出计量　固定为啤酒厂门口 0.1 m3 合格成品啤酒。
+
 - 选定流：啤酒 `6da29594-9e39-48eb-82d1-c7a4484d3740`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- 数量规则：固定为啤酒厂门口 0.1 m3 合格成品啤酒。
+- 数量规则：0.1 m3
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：啤酒厂门口 0.1 m3 成品啤酒
+- 归一化基准：每 0.1 m3 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -436,13 +454,15 @@ sync_with: pcr.en-US.md
 
 废水从啤酒厂操作跨入外部处理或排放，其数量由排水计量或水量平衡确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：外部处理前啤酒厂废水
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：核对取水、啤酒、蒸发、共产品含水、循环水和其他损耗；另行记录处理和污染物负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
 - 来源：`ec-jrc-fdm-bref-2019`; `eu-bat-fdm-2019`
@@ -460,13 +480,15 @@ sync_with: pcr.en-US.md
 
 包装损耗从灌装跨入回收或处理，其数量由材料核对和废物记录确定。
 
+原始记录基准　每啤酒厂门口 0.1 m3 成品啤酒。
+
 - 选定流：包装废物
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按材料和处理路线记录，并核对采购、库存、已包装产品和废物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每啤酒厂门口 0.1 m3 成品啤酒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 0.1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_coproduct_records`
 - 来源：`brewers-europe-beer-pefcr-2025`
@@ -494,12 +516,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `wort_production` | 酿造配料 | 采购、配方和库存记录 | material; form; mass; moisture; batch; stock change | 核对采购、转移、配方领用和库存 | kg | 每次收货及每批 | 连续 12 个月 | 啤酒厂及产品 | 年度净使用量除以合格产出 | 发票；配方系统；库存核对 |
-| `cp_wort_batch_records` | `wort_production` | 麦汁及残余物 | 糖化间批记录 | volume; temperature; extract; evaporation; residue; transfer loss | 采集糖化、煮沸、分离、冷却和转移记录 | m3; kg | 每批 | 连续 12 个月 | 糖化间及产品 | 汇总合格批次并归一化 | 校准仪器；批次核对 |
-| `cp_utility_meters` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | 水与能源 | 计量表及设备记录 | meter value; fuel; steam; heat; runtime; factor; scope | 读取校准计量表或依据设备负荷和记录运行时间计算 | native unit; MWh; m3 | 每日至每月 | 连续 12 个月 | 计量区域及啤酒厂 | 核对场址总量、细分、分配并归一化 | 校准；账单；计量图；计算表 |
-| `cp_fermentation_records` | `fermentation_and_finishing` | 麦汁、酵母、啤酒和二氧化碳 | 罐体及实验室记录 | volume; extract; temperature; yeast; transfer; loss; recovered CO2 | 核对进罐、发酵转化、转移、回收和成品体积 | m3; kg | 每罐或每批 | 连续 12 个月 | 发酵系列及产品 | 汇总合格生产并归一化 | 罐体日志；实验室结果；回收计量表 |
-| `cp_packaging_records` | `filling_and_packaging` | 啤酒与包装 | 灌装、材料清单及发运记录 | filled volume; rejects; material; package; trip count; loss | 核对灌装计数、包装领用、库存、废品和可销售产出 | m3; kg | 每次生产运行 | 连续 12 个月 | 生产线及产品 | 汇总合格运行并归一化 | 生产线计数；材料领用；发运核对 |
-| `cp_waste_coproduct_records` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | 共产品与废物 | 地磅、转移和处理记录 | quantity; moisture; destination; treatment; stock change | 核对实测发运、库存变化、销售、回用和处理 | kg; m3 | 每次移动及每月 | 连续 12 个月 | 啤酒厂 | 年度净输出除以合格啤酒 | 单据；合同；库存盘点；处理记录 |
+| `cp_material_receipts` | `wort_production` | 酿造配料 | 采购、配方和库存记录 | material; form; mass; moisture; batch; stock change | 核对采购、转移、配方领用和库存。年度净使用量除以合格产出 | kg | 每次收货及每批 | 连续 12 个月 | 啤酒厂及产品 | 每 0.1 m3 参考流 | 发票；配方系统；库存核对 |
+| `cp_wort_batch_records` | `wort_production` | 麦汁及残余物 | 糖化间批记录 | volume; temperature; extract; evaporation; residue; transfer loss | 采集糖化、煮沸、分离、冷却和转移记录。汇总合格批次并归一化 | m3; kg | 每批 | 连续 12 个月 | 糖化间及产品 | 每 0.1 m3 参考流 | 校准仪器；批次核对 |
+| `cp_utility_meters` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | 水与能源 | 计量表及设备记录 | meter value; fuel; steam; heat; runtime; factor; scope | 读取校准计量表或依据设备负荷和记录运行时间计算。核对场址总量、细分、分配并归一化 | native unit; MWh; m3 | 每日至每月 | 连续 12 个月 | 计量区域及啤酒厂 | 每 0.1 m3 参考流 | 校准；账单；计量图；计算表 |
+| `cp_fermentation_records` | `fermentation_and_finishing` | 麦汁、酵母、啤酒和二氧化碳 | 罐体及实验室记录 | volume; extract; temperature; yeast; transfer; loss; recovered CO2 | 核对进罐、发酵转化、转移、回收和成品体积。汇总合格生产并归一化 | m3; kg | 每罐或每批 | 连续 12 个月 | 发酵系列及产品 | 每 0.1 m3 参考流 | 罐体日志；实验室结果；回收计量表 |
+| `cp_packaging_records` | `filling_and_packaging` | 啤酒与包装 | 灌装、材料清单及发运记录 | filled volume; rejects; material; package; trip count; loss | 核对灌装计数、包装领用、库存、废品和可销售产出。汇总合格运行并归一化 | m3; kg | 每次生产运行 | 连续 12 个月 | 生产线及产品 | 每 0.1 m3 参考流 | 生产线计数；材料领用；发运核对 |
+| `cp_waste_coproduct_records` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | 共产品与废物 | 地磅、转移和处理记录 | quantity; moisture; destination; treatment; stock change | 核对实测发运、库存变化、销售、回用和处理。年度净输出除以合格啤酒 | kg; m3 | 每次移动及每月 | 连续 12 个月 | 啤酒厂 | 每 0.1 m3 参考流 | 单据；合同；库存盘点；处理记录 |
 
 ### 计算规则
 
@@ -512,6 +534,7 @@ sync_with: pcr.en-US.md
 | `calc_fermentation_co2` | 发酵 | 依据实测浸出物转化或有记录的化学计量计算产生量，并分别报告产生、回收、回用、出售和排放量 | 浸出物转化；回收及排放记录 | 按路线的 kg 生物源 CO2/hl | `ec-jrc-fdm-bref-2019` |
 | `calc_reusable_packaging` | 可重复使用容器 | 容器制造按有记录的预期周转次数分摊并包括清洗、报废和替换；测试不确定周转次数 | 周转池记录；包装及公用工程数据 | 每 hl 分配的包装与清洗 | `brewers-europe-beer-pefcr-2025` |
 | `calc_downstream_scaling` | 饮用啤酒生命周期画像 | 默认 2% 损耗时每 0.1 m3 饮用量使用 0.102 m3 销售量；仅在保质期条件下使用 7%，或以代表性证据替换 | 饮用量；损耗率 | 下游模型销售量 | `brewers-europe-beer-pefcr-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 0.1 / 同批次或同期的以 m3 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 0.1 m3 参考流的交换量 |  |
 
 ### 数据质量要求
 

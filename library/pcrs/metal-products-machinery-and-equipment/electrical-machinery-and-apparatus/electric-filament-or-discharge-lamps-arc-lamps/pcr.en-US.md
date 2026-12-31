@@ -41,7 +41,7 @@ The reference dataset is a cradle-to-factory-gate foreground production package.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Electric filament or discharge lamps, arc lamps `73b0a95f-d108-410a-ba2e-fac299a73970` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -109,7 +109,7 @@ Record accepted quantities of envelope glass or quartz, ceramic arc tubes, filam
 - Amount rule: Accepted mass from purchase, warehouse, and batch-issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_batch`
@@ -119,12 +119,14 @@ Record accepted quantities of envelope glass or quartz, ceramic arc tubes, filam
 
 Record supplier-to-site distance, mode, payload, and delivered mass for materials, components, subassemblies, fill materials, and packaging.
 
+Source basis — per 1 kg net saleable complete lamps.
+
 - Selected flow: Freight transport service
 - Flow property / unit: Transport service / tkm
 - Amount rule: Delivered tonnes multiplied by supplier-to-site distance for each mode and shipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport_records`
@@ -142,13 +144,15 @@ Record supplier-to-site distance, mode, payload, and delivered mass for material
 
 Accepted materials and components are transferred to the relevant preparation or assembly process without collapsing route identity.
 
+Source basis — per kg accepted material or component.
+
 - Selected flow: Accepted lamp materials and components
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted input mass net of receipt rejects and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted material or component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_component_batch`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -164,7 +168,7 @@ Record damaged envelopes, out-of-specification components, spill residues, and p
 - Amount rule: Weighed rejected mass by waste code and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
@@ -182,13 +186,15 @@ Record damaged envelopes, out-of-specification components, spill residues, and p
 
 Record glass bulbs, glass tubing, quartz envelopes, ceramic arc tubes, and related parts entering preparation, with material and route declared.
 
+Source basis — per kg prepared envelope or arc tube.
+
 - Selected flow: Glass or ceramic lamp envelope stock
 - Flow property / unit: Mass / kg
 - Amount rule: Batch-issued mass from production records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared envelope or arc tube
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_batch`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `ams-osram-xbo-short-arc-lca`
@@ -197,13 +203,15 @@ Record glass bulbs, glass tubing, quartz envelopes, ceramic arc tubes, and relat
 
 Record process water, deionized water, detergents, acids, solvents, binders, lacquers, tin compounds, silica coatings, and other consumed process materials; non-applicable materials are reported as not used, not as inferred zeroes.
 
+Source basis — per kg prepared envelope or arc tube.
+
 - Selected flow: Envelope preparation water and process chemicals
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or batch-issued amount by material and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared envelope or arc tube
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_batch`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -212,13 +220,15 @@ Record process water, deionized water, detergents, acids, solvents, binders, lac
 
 Record electricity and fuels used for forming, rinsing, drying, baking, annealing, coating, cleaning, and ventilation.
 
+Source basis — per kg prepared envelope or arc tube.
+
 - Selected flow: Electricity and thermal energy carriers
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Sub-metered consumption or documented equipment-energy calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared envelope or arc tube
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `us-epa-electrical-components-effluent-guidelines`
@@ -235,13 +245,15 @@ Record electricity and fuels used for forming, rinsing, drying, baking, annealin
 
 Record route-specific prepared, cleaned, and where applicable coated envelope mass released to assembly.
 
+Source basis — per kg prepared envelope or arc tube.
+
 - Selected flow: Prepared lamp envelope or arc tube
 - Flow property / unit: Mass / kg
 - Amount rule: Measured output mass accepted for assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared envelope or arc tube
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -252,13 +264,15 @@ Record route-specific prepared, cleaned, and where applicable coated envelope ma
 
 Record broken or rejected glass/ceramic, spent coating or cleaning solutions, filter residues, and wastewater separately by treatment destination.
 
+Source basis — per kg prepared envelope or arc tube.
+
 - Selected flow: Envelope preparation wastes and wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed solid waste and metered wastewater with concentration records retained separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared envelope or arc tube
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -269,13 +283,15 @@ Record broken or rejected glass/ceramic, spent coating or cleaning solutions, fi
 
 Record measured or permit-calculated releases from coating, drying, cleaning, acid treatment, combustion, and ventilation to air or water.
 
+Source basis — per kg prepared envelope or arc tube.
+
 - Selected flow: Substance-specific emissions to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: Monitored release or documented mass-balance/permit calculation by substance and compartment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared envelope or arc tube
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_monitoring`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -290,13 +306,15 @@ Record measured or permit-calculated releases from coating, drying, cleaning, ac
 
 Record the prepared envelope, tungsten filament or halogen filament assembly, electrodes, lead wires, mount, cap, getter, cement, and route-specific auxiliary materials.
 
+Source basis — per kg sealed filament-lamp assembly.
+
 - Selected flow: Filament-lamp assembly components
 - Flow property / unit: Mass / kg
 - Amount rule: Batch-issued mass by material and product model
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sealed filament-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_batch`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `welz-et-al-2011-lighting-lca`
@@ -305,13 +323,15 @@ Record the prepared envelope, tungsten filament or halogen filament assembly, el
 
 Record inert gases and halogen compounds actually charged; keep formulation and dose linked to the product route and batch.
 
+Source basis — per kg sealed filament-lamp assembly.
+
 - Selected flow: Filament-lamp fill gases and halogen compounds
 - Flow property / unit: Mass / kg
 - Amount rule: Charged mass from cylinder, dosing, and batch records net of inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sealed filament-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fill_dose`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -320,13 +340,15 @@ Record inert gases and halogen compounds actually charged; keep formulation and 
 
 Record electricity and fuels for mounting, evacuation, gas filling, flame sealing, annealing, ventilation, and in-process checks.
 
+Source basis — per kg sealed filament-lamp assembly.
+
 - Selected flow: Electricity and thermal energy carriers
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Sub-metered consumption or documented equipment-energy calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed filament-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -343,13 +365,15 @@ Record electricity and fuels for mounting, evacuation, gas filling, flame sealin
 
 Record accepted sealed incandescent or halogen lamp assemblies by subtype without combining them with discharge routes.
 
+Source basis — per kg sealed filament-lamp assembly.
+
 - Selected flow: Sealed filament lamp assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted output mass before common finishing and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sealed filament-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -360,13 +384,15 @@ Record accepted sealed incandescent or halogen lamp assemblies by subtype withou
 
 Record rejected filaments, mounts, sealed lamps, glass, metal, getter, cement, and captured residues by treatment route.
 
+Source basis — per kg sealed filament-lamp assembly.
+
 - Selected flow: Filament-route manufacturing waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste and reject mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed filament-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -383,13 +409,15 @@ Record rejected filaments, mounts, sealed lamps, glass, metal, getter, cement, a
 
 Record prepared glass tubes, phosphors and binders, electrode mounts, lead wires, exhaust tubes, starting devices, caps, cement, silicone or other coatings, and integrated parts by product subtype.
 
+Source basis — per kg sealed fluorescent-lamp assembly.
+
 - Selected flow: Fluorescent-lamp assembly components and coating materials
 - Flow property / unit: Mass / kg
 - Amount rule: Batch-issued mass by material, formulation, and product model
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sealed fluorescent-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_batch`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `us-doe-critical-materials-strategy-2011`; `welz-et-al-2011-lighting-lca`
@@ -398,13 +426,15 @@ Record prepared glass tubes, phosphors and binders, electrode mounts, lead wires
 
 Record inert-gas charge and mercury input from actual dosing records; retain product-contained mercury, recovered mercury, waste mercury, and unaccounted loss as separate balance terms.
 
+Source basis — per kg sealed fluorescent-lamp assembly.
+
 - Selected flow: Fluorescent-lamp fill gas and mercury
 - Flow property / unit: Mass / kg
 - Amount rule: Batch input net of inventory change, measured product dose, recovered material, and waste records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sealed fluorescent-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mercury_fill_balance`
 - Sources: `eu-ecodesign-light-sources-2019-2020`; `eu-mercury-regulation-2017-852-consolidated`; `us-epa-electrical-components-effluent-guidelines`
@@ -413,13 +443,15 @@ Record inert-gas charge and mercury input from actual dosing records; retain pro
 
 Record electricity and fuels for coating circulation, drying, baking, mount assembly, evacuation, filling, sealing, ventilation, and in-process checks.
 
+Source basis — per kg sealed fluorescent-lamp assembly.
+
 - Selected flow: Electricity and thermal energy carriers
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Sub-metered consumption or documented equipment-energy calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed fluorescent-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -436,13 +468,15 @@ Record electricity and fuels for coating circulation, drying, baking, mount asse
 
 Record accepted sealed fluorescent lamp assemblies by subtype and integrated-control-gear state.
 
+Source basis — per kg sealed fluorescent-lamp assembly.
+
 - Selected flow: Sealed fluorescent lamp assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted output mass before common finishing and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sealed fluorescent-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -453,13 +487,15 @@ Record accepted sealed fluorescent lamp assemblies by subtype and integrated-con
 
 Record off-specification lamps, phosphor residues, mercury-contaminated filters and cleaning materials, coating waste, glass, metals, electronics, and wastewater by hazardous classification and destination.
 
+Source basis — per kg sealed fluorescent-lamp assembly.
+
 - Selected flow: Fluorescent-lamp manufacturing waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste and reject mass by material, hazardous status, and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed fluorescent-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `us-epa-universal-waste-lamps`
@@ -470,13 +506,15 @@ Record off-specification lamps, phosphor residues, mercury-contaminated filters 
 
 Record mercury, solvent, combustion, coating, and wastewater releases by substance and environmental compartment; reconcile mercury releases to the batch balance.
 
+Source basis — per kg sealed fluorescent-lamp assembly.
+
 - Selected flow: Substance-specific emissions to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: Monitored release or documented calculation reconciled with fill-material and waste balances
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed fluorescent-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_monitoring`
 - Sources: `us-epa-mercury-emissions-lamp-manufacture`; `us-epa-electrical-components-effluent-guidelines`
@@ -491,13 +529,15 @@ Record mercury, solvent, combustion, coating, and wastewater releases by substan
 
 Record prepared glass, quartz or ceramic envelope/arc tube, electrodes, mounts, lead wires, caps, cements, getters, outer bulbs, reflectors supplied as part of the lamp, and route-specific components.
 
+Source basis — per kg sealed discharge or arc-lamp assembly.
+
 - Selected flow: Non-fluorescent discharge or arc-lamp assembly components
 - Flow property / unit: Mass / kg
 - Amount rule: Batch-issued mass by material, route, and product model
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sealed discharge or arc-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_batch`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `eu-mercury-products-inventory-2019`; `ams-osram-xbo-short-arc-lca`
@@ -506,13 +546,15 @@ Record prepared glass, quartz or ceramic envelope/arc tube, electrodes, mounts, 
 
 Record actual charge of noble gases, sodium, mercury, metal halides and other vapours or additives by route. Mercury-free xenon or other lamps report measured formulation evidence rather than inheriting a mercury value from another arc route.
 
+Source basis — per kg sealed discharge or arc-lamp assembly.
+
 - Selected flow: Route-specific discharge or arc fill materials
 - Flow property / unit: Mass / kg
 - Amount rule: Batch input net of inventory change, measured product dose, recovery, waste, and documented losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sealed discharge or arc-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mercury_fill_balance`
 - Sources: `eu-ecodesign-light-sources-2019-2020`; `eu-mercury-products-inventory-2019`; `eu-mercury-regulation-2017-852-consolidated`; `ams-osram-xbo-short-arc-lca`
@@ -521,13 +563,15 @@ Record actual charge of noble gases, sodium, mercury, metal halides and other va
 
 Record electricity and fuels for electrode production when foreground, arc-tube assembly, evacuation, dosing, sealing, annealing, cleaning, ventilation, and in-process testing.
 
+Source basis — per kg sealed discharge or arc-lamp assembly.
+
 - Selected flow: Electricity and thermal energy carriers
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Sub-metered consumption or documented equipment-energy calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed discharge or arc-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `ams-osram-xbo-short-arc-lca`
@@ -544,13 +588,15 @@ Record electricity and fuels for electrode production when foreground, arc-tube 
 
 Record accepted assemblies separately for mercury vapour, metal halide, sodium, xenon, other discharge, and other arc subtypes.
 
+Source basis — per kg sealed discharge or arc-lamp assembly.
+
 - Selected flow: Sealed non-fluorescent discharge or arc-lamp assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted output mass before common finishing and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sealed discharge or arc-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
 - Sources: `us-epa-electrical-components-effluent-guidelines`
@@ -561,13 +607,15 @@ Record accepted assemblies separately for mercury vapour, metal halide, sodium, 
 
 Record rejected arc tubes and lamps, fill-material residues, contaminated cleaning media and filters, glass/quartz/ceramic, metals, and other wastes by hazardous classification and treatment destination.
 
+Source basis — per kg sealed discharge or arc-lamp assembly.
+
 - Selected flow: Discharge or arc-lamp manufacturing waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste and reject mass by material, hazardous status, and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed discharge or arc-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
 - Sources: `us-epa-electrical-components-effluent-guidelines`; `us-epa-universal-waste-lamps`
@@ -578,13 +626,15 @@ Record rejected arc tubes and lamps, fill-material residues, contaminated cleani
 
 Record fill-material, cleaning, combustion, acid-treatment, and ventilation releases by substance and compartment; reconcile mercury-bearing routes to their batch balance.
 
+Source basis — per kg sealed discharge or arc-lamp assembly.
+
 - Selected flow: Substance-specific emissions to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: Monitored release or documented calculation reconciled with fill-material and waste balances
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sealed discharge or arc-lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_monitoring`
 - Sources: `us-epa-mercury-emissions-lamp-manufacture`; `us-epa-electrical-components-effluent-guidelines`
@@ -599,13 +649,15 @@ Record fill-material, cleaning, combustion, acid-treatment, and ventilation rele
 
 Record ballast or control electronics, magnetic components, printed circuit boards, wiring, housing, potting, and other parts only when physically integrated into the complete lamp.
 
+Source basis — per kg integrated lamp assembly.
+
 - Selected flow: Integrated lamp control-gear components
 - Flow property / unit: Mass / kg
 - Amount rule: Batch-issued component mass for integrated-lamp models
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_batch`
 - Sources: `eu-ecodesign-light-sources-2019-2020`; `welz-et-al-2011-lighting-lca`
@@ -614,13 +666,15 @@ Record ballast or control electronics, magnetic components, printed circuit boar
 
 Record electricity and thermal energy for electronics assembly, soldering, potting, housing assembly, and in-process electrical checks.
 
+Source basis — per kg integrated lamp assembly.
+
 - Selected flow: Electricity and thermal energy carriers
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Sub-metered consumption or documented equipment-energy calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -637,13 +691,15 @@ Record electricity and thermal energy for electronics assembly, soldering, potti
 
 Record the complete pre-finish lamp assembly including physically integrated control gear and its mass.
 
+Source basis — per kg integrated lamp assembly.
+
 - Selected flow: Integrated complete lamp assembly before finishing
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted output mass including integrated control gear
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
 - Sources: `eu-ecodesign-light-sources-2019-2020`
@@ -654,13 +710,15 @@ Record the complete pre-finish lamp assembly including physically integrated con
 
 Record rejected components, soldering residues, offcuts, potting waste, and failed integrated assemblies by treatment destination.
 
+Source basis — per kg integrated lamp assembly.
+
 - Selected flow: Integrated control-gear manufacturing waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste and reject mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated lamp assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -682,7 +740,7 @@ Record accepted assemblies from the applicable route process and retain route an
 - Amount rule: Accepted transferred mass by route and product model
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
@@ -697,7 +755,7 @@ Record caps or interfaces not previously attached, cement and finishing material
 - Amount rule: Batch-issued materials and packaging plus metered or calculated test energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_test_packaging`
@@ -715,12 +773,14 @@ Record caps or interfaces not previously attached, cement and finishing material
 
 This is the PCR reference product. Report net lamp mass separately from supplied packaging and retain route-stratified mass and count.
 
+Output measurement — 1 kg net saleable complete lamp output by reference-flow normalization.
+
 - Selected flow: Electric filament or discharge lamps, arc lamps `73b0a95f-d108-410a-ba2e-fac299a73970`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable complete lamp output by reference-flow normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -734,7 +794,7 @@ Report primary and secondary packaging supplied with the 1 kg net lamp output as
 - Amount rule: Measured packaging mass supplied with the reference output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_test_packaging`
@@ -751,7 +811,7 @@ Record failed lamps, broken envelopes, spent test items, finishing residues, and
 - Amount rule: Weighed waste and reject mass by material, route, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_log`
@@ -768,7 +828,7 @@ Record measured releases from lamp breakage, burn-in, ageing, test ventilation, 
 - Amount rule: Monitored release or documented calculation by substance and compartment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable complete lamps
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_monitoring`
@@ -789,16 +849,16 @@ Record measured releases from lamp breakage, burn-in, ageing, test ventilation, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_batch` | `component_supply`; `envelope_preparation`; route assembly processes; `control_gear_integration` | material and component input/output | purchase, warehouse, bill-of-material, and batch issue records | item id; route; supplier; opening/closing inventory; purchased; issued; returned; rejected; measured mass; lot | Reconcile warehouse and batch records to production orders and weigh representative components where records are count-based | kg and item | Each batch, aggregated for reporting period | Same reporting period as reference output | Every included production site and outsourced foreground operation | Sum net accepted or issued mass by material, route, model, and site; normalize by route output mass | Calibrated scale records; inventory reconciliation; supplier specification; production order |
-| `cp_transport_records` | `component_supply` | inbound transport | shipment and freight records | origin; destination; mode; distance; delivered mass; payload; empty return rule | Use shipment documents and route distance evidence; separate modes and suppliers | tkm | Each shipment, aggregated for reporting period | Same reporting period as material receipt | All inbound flows included in foreground boundary | Sum delivered tonnes multiplied by distance for each mode | Freight invoice; bill of lading; route evidence |
-| `cp_water_chemical_batch` | `envelope_preparation` | process water and chemicals | meter, purchase, tank, and batch records | substance; concentration; opening/closing stock; purchased; charged; recovered; discarded; meter reading | Reconcile meters and material balances to preparation batches | kg, m3, or L with density/concentration | Each batch or meter interval | Representative operating period covering included routes | Each preparation line and site | Convert to substance mass; aggregate by route and normalize by prepared output mass | Calibrated meter; batch sheet; laboratory concentration; stock reconciliation |
-| `cp_energy_meter` | all foreground processes | electricity, fuel, and thermal energy | sub-meter, utility, fuel, and equipment operating records | carrier; meter start/end; fuel quantity; operating time; load; allocation driver; site | Prefer sub-metering; otherwise calculate from documented rated load and measured operating time with shared loads allocated causally | kWh or MJ | Meter interval or production batch | Representative operating period covering production variability | Each included site and process line | Sum by carrier, process, route, and site; normalize by corresponding output | Meter calibration; utility invoice reconciliation; equipment log |
-| `cp_fill_dose` | `filament_lamp_assembly` | inert gas and halogen charge | cylinder, dosing, and batch records | substance; cylinder/tank mass; opening/closing stock; charged quantity; recovered quantity; batch; model | Gravimetric or validated dosing-system balance | kg, g, or mg converted to kg | Each batch | Same reporting period as route output | Each dosing line and site | Net charged mass divided by accepted route output mass | Dosing calibration; cylinder weigh ticket; batch reconciliation |
-| `cp_mercury_fill_balance` | `fluorescent_lamp_assembly`; `discharge_arc_lamp_assembly` | mercury and other fill-material input, product content, recovery, waste, and loss | secure inventory, dosing, product test, recovery, waste, and release records | substance; opening/closing inventory; purchased; charged; product-contained; recovered; waste; air release; water release; unaccounted balance; batch; route | Closed material balance with calibrated dosing and independent waste/release records | kg, g, or mg converted to kg | Each batch with period reconciliation | Same reporting period as route output | Every included mercury or metal-vapour dosing operation | Input plus opening stock minus closing stock equals product content plus recovery, waste, and environmental releases; investigate residual | Dosing calibration; secure inventory; product assay or engineering dose verification; waste manifest; release monitoring |
-| `cp_production_output` | all foreground processes | accepted intermediate and saleable output | production order, count, mass, quality release, and transfer records | route; subtype; model; count; gross/net mass; packaging mass; accepted; rejected; transfer; release status | Weigh output or apply a validated route/model count-to-mass factor with periodic re-weighing | kg and item | Each batch or shift | Same reporting period as inventory inputs | Every included site and route | Sum accepted net mass by route/model; retain reject mass and reconcile transfers | Calibrated scale; release record; count-to-mass sample |
-| `cp_waste_log` | all foreground processes | waste and rejects | waste log, scale ticket, hazardous-waste manifest, and treatment receipt | process; route; substance/material; hazardous code; mass; destination; recovery/treatment; date | Weigh at hand-off and reconcile internal reject records to external receipts | kg | Each waste movement, aggregated for reporting period | Same reporting period as production | Every included site and contractor hand-off | Sum by process, route, material, hazard class, and destination | Scale ticket; manifest; contractor receipt; internal reject record |
-| `cp_release_monitoring` | `envelope_preparation`; fluorescent/discharge/arc assembly; `finishing_testing_packaging` | emissions to air and water | stack, workplace capture, wastewater, permit, incident, and mass-balance records | substance; compartment; concentration; flow; duration; method; detection limit; incident quantity; calculation inputs | Use direct monitoring where required; otherwise apply a documented calculation to collected activity records and reconcile mercury-bearing releases | kg substance | Monitoring event, batch, or permit interval | Same reporting period as production | Every included direct emission point and incident | Sum mass by substance, compartment, process, route, and site | Laboratory report; calibrated monitor; permit report; incident record; calculation audit |
-| `cp_finishing_test_packaging` | `finishing_testing_packaging` | finishing material, test energy, packaging, and release performance | bill of material, packaging specification, meter, test, ageing, and quality-release records | model; route; finishing material; packaging material/mass; test electricity; burn-in time; rated power; luminous flux; CRI; CCT/spectrum; rated life; cap/interface; pass/fail | Link finishing and test records to released production lots and weigh supplied packaging separately | kg, kWh, W, lm, h, K, and declared test units | Each lot, aggregated for reporting period | Same reporting period as saleable output | Every finishing and release-test operation | Sum inventory flows by lot and mass-weight performance qualifiers only when a mix is explicitly reported | Test equipment calibration; packaging weigh record; release certificate; product specification |
+| `cp_material_component_batch` | `component_supply`; `envelope_preparation`; route assembly processes; `control_gear_integration` | material and component input/output | purchase, warehouse, bill-of-material, and batch issue records | item id; route; supplier; opening/closing inventory; purchased; issued; returned; rejected; measured mass; lot | Reconcile warehouse and batch records to production orders and weigh representative components where records are count-based. Sum net accepted or issued mass by material, route, model, and site; normalize by route output mass | kg and item | Each batch, aggregated for reporting period | Same reporting period as reference output | Every included production site and outsourced foreground operation | per 1 kg reference flow | Calibrated scale records; inventory reconciliation; supplier specification; production order |
+| `cp_transport_records` | `component_supply` | inbound transport | shipment and freight records | origin; destination; mode; distance; delivered mass; payload; empty return rule | Use shipment documents and route distance evidence; separate modes and suppliers. Sum delivered tonnes multiplied by distance for each mode | tkm | Each shipment, aggregated for reporting period | Same reporting period as material receipt | All inbound flows included in foreground boundary | per 1 kg reference flow | Freight invoice; bill of lading; route evidence |
+| `cp_water_chemical_batch` | `envelope_preparation` | process water and chemicals | meter, purchase, tank, and batch records | substance; concentration; opening/closing stock; purchased; charged; recovered; discarded; meter reading | Reconcile meters and material balances to preparation batches. Convert to substance mass; aggregate by route and normalize by prepared output mass | kg, m3, or L with density/concentration | Each batch or meter interval | Representative operating period covering included routes | Each preparation line and site | per 1 kg reference flow | Calibrated meter; batch sheet; laboratory concentration; stock reconciliation |
+| `cp_energy_meter` | all foreground processes | electricity, fuel, and thermal energy | sub-meter, utility, fuel, and equipment operating records | carrier; meter start/end; fuel quantity; operating time; load; allocation driver; site | Prefer sub-metering; otherwise calculate from documented rated load and measured operating time with shared loads allocated causally. Sum by carrier, process, route, and site; normalize by corresponding output | kWh or MJ | Meter interval or production batch | Representative operating period covering production variability | Each included site and process line | per 1 kg reference flow | Meter calibration; utility invoice reconciliation; equipment log |
+| `cp_fill_dose` | `filament_lamp_assembly` | inert gas and halogen charge | cylinder, dosing, and batch records | substance; cylinder/tank mass; opening/closing stock; charged quantity; recovered quantity; batch; model | Gravimetric or validated dosing-system balance. Net charged mass divided by accepted route output mass | kg, g, or mg converted to kg | Each batch | Same reporting period as route output | Each dosing line and site | per 1 kg reference flow | Dosing calibration; cylinder weigh ticket; batch reconciliation |
+| `cp_mercury_fill_balance` | `fluorescent_lamp_assembly`; `discharge_arc_lamp_assembly` | mercury and other fill-material input, product content, recovery, waste, and loss | secure inventory, dosing, product test, recovery, waste, and release records | substance; opening/closing inventory; purchased; charged; product-contained; recovered; waste; air release; water release; unaccounted balance; batch; route | Closed material balance with calibrated dosing and independent waste/release records. Input plus opening stock minus closing stock equals product content plus recovery, waste, and environmental releases; investigate residual | kg, g, or mg converted to kg | Each batch with period reconciliation | Same reporting period as route output | Every included mercury or metal-vapour dosing operation | per 1 kg reference flow | Dosing calibration; secure inventory; product assay or engineering dose verification; waste manifest; release monitoring |
+| `cp_production_output` | all foreground processes | accepted intermediate and saleable output | production order, count, mass, quality release, and transfer records | route; subtype; model; count; gross/net mass; packaging mass; accepted; rejected; transfer; release status | Weigh output or apply a validated route/model count-to-mass factor with periodic re-weighing. Sum accepted net mass by route/model; retain reject mass and reconcile transfers | kg and item | Each batch or shift | Same reporting period as inventory inputs | Every included site and route | per 1 kg reference flow | Calibrated scale; release record; count-to-mass sample |
+| `cp_waste_log` | all foreground processes | waste and rejects | waste log, scale ticket, hazardous-waste manifest, and treatment receipt | process; route; substance/material; hazardous code; mass; destination; recovery/treatment; date | Weigh at hand-off and reconcile internal reject records to external receipts. Sum by process, route, material, hazard class, and destination | kg | Each waste movement, aggregated for reporting period | Same reporting period as production | Every included site and contractor hand-off | per 1 kg reference flow | Scale ticket; manifest; contractor receipt; internal reject record |
+| `cp_release_monitoring` | `envelope_preparation`; fluorescent/discharge/arc assembly; `finishing_testing_packaging` | emissions to air and water | stack, workplace capture, wastewater, permit, incident, and mass-balance records | substance; compartment; concentration; flow; duration; method; detection limit; incident quantity; calculation inputs | Use direct monitoring where required; otherwise apply a documented calculation to collected activity records and reconcile mercury-bearing releases. Sum mass by substance, compartment, process, route, and site | kg substance | Monitoring event, batch, or permit interval | Same reporting period as production | Every included direct emission point and incident | per 1 kg reference flow | Laboratory report; calibrated monitor; permit report; incident record; calculation audit |
+| `cp_finishing_test_packaging` | `finishing_testing_packaging` | finishing material, test energy, packaging, and release performance | bill of material, packaging specification, meter, test, ageing, and quality-release records | model; route; finishing material; packaging material/mass; test electricity; burn-in time; rated power; luminous flux; CRI; CCT/spectrum; rated life; cap/interface; pass/fail | Link finishing and test records to released production lots and weigh supplied packaging separately. Sum inventory flows by lot and mass-weight performance qualifiers only when a mix is explicitly reported | kg, kWh, W, lm, h, K, and declared test units | Each lot, aggregated for reporting period | Same reporting period as saleable output | Every finishing and release-test operation | per 1 kg reference flow | Test equipment calibration; packaging weigh record; release certificate; product specification |
 
 ### Calculation Rules
 
@@ -811,6 +871,7 @@ Record measured releases from lamp breakage, burn-in, ageing, test ventilation, 
 | `calc_route_mix` | mixed category dataset | Mixed amount = sum(route normalized amount × route net saleable mass) / sum(route net saleable mass). Publish route weights and separate route results with the aggregate. | Route-specific normalized results; route net saleable masses | Mass-weighted category production mix | pep-ecopassport-pcr-ed4-2021; welz-et-al-2011-lighting-lca |
 | `calc_transport_service` | inbound transport | Transport service = delivered mass in tonnes × route distance in km for each mode and shipment; sum by mode. | Shipment mass; distance; mode | tkm by transport mode | pep-ecopassport-pcr-ed4-2021 |
 | `calc_emission_from_monitoring` | monitored releases | Released mass = measured concentration × measured flow × duration, with unit conversions and below-detection treatment declared; incident quantities are added separately. | Concentration; flow; duration; detection limit; incident record | kg substance by compartment | us-epa-mercury-emissions-lamp-manufacture; us-epa-electrical-components-effluent-guidelines |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

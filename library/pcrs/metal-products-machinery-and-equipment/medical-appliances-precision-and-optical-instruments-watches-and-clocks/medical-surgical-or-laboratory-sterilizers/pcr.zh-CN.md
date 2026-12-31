@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品灭菌器净重，不含可拆卸运输包装 |
 | How well | 符合所声明预期用途、灭菌技术、经验证的工厂测试计划和适用市场要求 |
 | How long or cycle | 一次工厂大门产品交付；设计寿命和额定周期能力属于元数据，不摊入本参考流 |
-| reference_flow_link | 参考产品输出行 `finished_sterilizer` |
+| reference_flow_link | `finished_sterilizer` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品灭菌器净重 |
+| 参考数量 | 1 |
 | 参考产品流 | 医疗、外科或实验室用灭菌器（Tiangong UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 灭菌技术和灭菌因子；预期应用和经验证负载；型号和可用腔体容积；压力容器和主要材料；内置或外部公用工程发生方式；已安装选件和随附附件；净重；工厂地域和年份；包装纳入与复用基准 |
 
 构建前景数据包时，所有`必需限定信息`必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。
+
+产品及交付条件　参考产品输出行 `finished_sterilizer`
+
+计量口径　1 kg 成品灭菌器净重
 
 ## 4. 计量与单位规则
 
@@ -103,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放给产品的采购质量，包括计量的制造废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass`
@@ -118,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放给产品的采购质量，包括计量的铝废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass`
@@ -133,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放给场内成型的外购 ABS 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重；不存在时以零记录并说明不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass`
@@ -148,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在所声明控制配置中的 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass`
@@ -163,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装的下料清单或 BOM 长度；保留导体和绝缘规格
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cable_length`
@@ -178,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或按因果关系分配并从 kWh 换算的工厂电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_electricity`
@@ -193,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的纳入制造、清洁和工厂测试用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_water`
@@ -208,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入切割或钎焊作业使用的外购或计量氧气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重；不存在时以零记录并说明不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gases`
@@ -223,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：作为焊接保护气消耗的钢瓶或散装采购质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重；不存在时以零记录并说明不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gases`
@@ -238,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：托盘干重除以有记录的复用次数，并按损耗调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
@@ -253,7 +257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：随产品交付的实测或按规格计算的纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -271,12 +275,14 @@ sync_with: pcr.en-US.md
 
 参考产品为在工厂大门处放行的完整灭菌器净重，不含可拆卸运输包装。
 
+产出计量　按参考流定义为 1 kg 成品灭菌器净重。
+
 - 选定流：医疗、外科或实验室用灭菌器（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
-- 数量规则：按参考流定义为 1 kg 成品灭菌器净重
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 成品灭菌器净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 采集协议：
@@ -293,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量的分类废料，外送回收
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重；不锈钢制造在场外时以零记录并说明不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_waste`
@@ -308,7 +314,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量的分类铝废料，外送出厂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重；铝制造在场外时以零记录并说明不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_waste`
@@ -323,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入清洗的计量排放量或水量平衡结果
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品灭菌器净重；无湿法清洗排放时以零记录并说明不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -342,18 +348,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass` | `sterilizer_manufacturing` | 基于质量的 BOM 投入和成品 | 批准 BOM 和领料记录 | 型号；版本；材料；采购、领用和安装质量；产品净重；数量 | 核对 BOM、采购、领料和产品称量 | kg | 每次版本和批次 | 代表年份 | 工厂及声明供应商 | 原子流质量除以成品总净重 | 批准 BOM、发票、称量票、校准 |
-| `cp_cable_length` | `sterilizer_manufacturing` | 低压电缆 | 电缆下料清单和 BOM | 规格；导体；绝缘；电压；安装长度；数量 | 核对下料清单和安装长度 | m | 每次版本和批次 | 代表年份 | 工厂 | 安装长度除以成品净重 | 批准下料清单和领料记录 |
-| `cp_factory_electricity` | `sterilizer_manufacturing` | 电力 | 电表和生产记录 | 电表读数；kWh；区域；测试周期；数量；净重 | 专用电表或按因果关系分配的总表核算 | kWh | 每月 | 一个完整且有代表性的生产年度 | 纳入的工厂作业 | 扣除排除负荷、分配、换算 MJ 并归一化 | 校准、发票、分配核对 |
-| `cp_factory_water` | `sterilizer_manufacturing` | 工艺用水 | 水表、批次和测试记录 | 体积或质量；来源；水质；作业；密度；净重 | 计量或核对发票和批次记录 | kg 或 m3 | 每月及测试活动 | 一个完整且有代表性的生产年度 | 纳入的工厂作业 | 分配纳入用水、换算质量并归一化 | 校准、发票、批次日志、密度证据 |
-| `cp_process_gases` | `sterilizer_manufacturing` | 氧气和二氧化碳保护气 | 钢瓶/散装和作业记录 | 气体；纯度；交付；库存变化；作业；参考条件 | 将供应量和库存变化核对至作业 | kg 或 m3 | 每次交付和批次 | 代表年份 | 场内制造 | 可归属消耗量除以产品净重 | 合格证、发票、钢瓶日志 |
-| `cp_packaging_mass` | `sterilizer_manufacturing` | 托盘和瓦楞纸箱 | 规格和发运记录 | 标识；干重；型号；数量；周转；损耗 | 称量或采用经核验包装规格 | kg | 每次设计变更和抽样 | 代表年份 | 最终包装 | 净耗用质量除以产品净重 | 图纸、校准、发运和复用证据 |
-| `cp_factory_waste` | `sterilizer_manufacturing` | 金属废料 | 分类发运记录 | 合金；毛重/皮重；去向；批次；净重 | 地磅或容器称量并核对转移单据 | kg | 每次发运 | 一个完整且有代表性的生产年度 | 工厂 | 纳入原子废物除以产品净重 | 称量票、转移记录、分类 |
-| `cp_cleaning_wastewater` | `sterilizer_manufacturing` | 清洗废水 | 排放和清洗记录 | 用水；排放；残留水；损失；化学组成；去向；净重 | 计量或计算水量平衡 | kg 或 m3 | 每次活动并按月汇总 | 一个完整且有代表性的生产年度 | 清洗作业 | 将废水与用水核对并归一化 | 校准、平衡、分析、处理凭证 |
+| `cp_bom_mass` | `sterilizer_manufacturing` | 基于质量的 BOM 投入和成品 | 批准 BOM 和领料记录 | 型号；版本；材料；采购、领用和安装质量；产品净重；数量 | 核对 BOM、采购、领料和产品称量。原子流质量除以成品总净重 | kg | 每次版本和批次 | 代表年份 | 工厂及声明供应商 | 每 1 kg 参考流 | 批准 BOM、发票、称量票、校准 |
+| `cp_cable_length` | `sterilizer_manufacturing` | 低压电缆 | 电缆下料清单和 BOM | 规格；导体；绝缘；电压；安装长度；数量 | 核对下料清单和安装长度。安装长度除以成品净重 | m | 每次版本和批次 | 代表年份 | 工厂 | 每 1 kg 参考流 | 批准下料清单和领料记录 |
+| `cp_factory_electricity` | `sterilizer_manufacturing` | 电力 | 电表和生产记录 | 电表读数；kWh；区域；测试周期；数量；净重 | 专用电表或按因果关系分配的总表核算。扣除排除负荷、分配、换算 MJ 并归一化 | kWh | 每月 | 一个完整且有代表性的生产年度 | 纳入的工厂作业 | 每 1 kg 参考流 | 校准、发票、分配核对 |
+| `cp_factory_water` | `sterilizer_manufacturing` | 工艺用水 | 水表、批次和测试记录 | 体积或质量；来源；水质；作业；密度；净重 | 计量或核对发票和批次记录。分配纳入用水、换算质量并归一化 | kg 或 m3 | 每月及测试活动 | 一个完整且有代表性的生产年度 | 纳入的工厂作业 | 每 1 kg 参考流 | 校准、发票、批次日志、密度证据 |
+| `cp_process_gases` | `sterilizer_manufacturing` | 氧气和二氧化碳保护气 | 钢瓶/散装和作业记录 | 气体；纯度；交付；库存变化；作业；参考条件 | 将供应量和库存变化核对至作业。可归属消耗量除以产品净重 | kg 或 m3 | 每次交付和批次 | 代表年份 | 场内制造 | 每 1 kg 参考流 | 合格证、发票、钢瓶日志 |
+| `cp_packaging_mass` | `sterilizer_manufacturing` | 托盘和瓦楞纸箱 | 规格和发运记录 | 标识；干重；型号；数量；周转；损耗 | 称量或采用经核验包装规格。净耗用质量除以产品净重 | kg | 每次设计变更和抽样 | 代表年份 | 最终包装 | 每 1 kg 参考流 | 图纸、校准、发运和复用证据 |
+| `cp_factory_waste` | `sterilizer_manufacturing` | 金属废料 | 分类发运记录 | 合金；毛重/皮重；去向；批次；净重 | 地磅或容器称量并核对转移单据。纳入原子废物除以产品净重 | kg | 每次发运 | 一个完整且有代表性的生产年度 | 工厂 | 每 1 kg 参考流 | 称量票、转移记录、分类 |
+| `cp_cleaning_wastewater` | `sterilizer_manufacturing` | 清洗废水 | 排放和清洗记录 | 用水；排放；残留水；损失；化学组成；去向；净重 | 计量或计算水量平衡。将废水与用水核对并归一化 | kg 或 m3 | 每次活动并按月汇总 | 一个完整且有代表性的生产年度 | 清洗作业 | 每 1 kg 参考流 | 校准、平衡、分析、处理凭证 |
 
 ### 计算规则
 
